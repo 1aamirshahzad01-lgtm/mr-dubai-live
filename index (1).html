@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b1030"><title>MR DUBAI LIVE – Version 4 Demo</title>
+<style>
+:root{--bg:#160d29;--panel:#291943;--gold:#edca73;--muted:#c2b5d2;--white:#fff8eb}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(155deg,#281344,#10091d 68%);color:var(--white);font-family:Arial,sans-serif}
+header{padding:20px 17px 12px;display:flex;justify-content:space-between;align-items:center}.brand{font-size:19px;font-weight:900;letter-spacing:1px;color:var(--gold)}.sub{font-size:10px;color:var(--muted);margin-top:4px}.coins{border:1px solid #8b6b35;color:var(--gold);padding:8px 11px;border-radius:22px;font-size:13px}
+main{max-width:560px;margin:auto;padding:8px 16px 100px}h1{font-size:24px;margin:20px 0 7px}p{font-size:13px;line-height:1.5;color:var(--muted)}
+.card{background:linear-gradient(145deg,#33204f,#211332);border:1px solid #624a7d;border-radius:19px;padding:16px;margin:14px 0}.gold{color:var(--gold)}
+button{cursor:pointer;font:inherit}.btn{border:0;border-radius:13px;padding:12px 15px;font-weight:700;background:linear-gradient(135deg,#f4d98e,#c18d35);color:#251532}.btn2{border:1px solid #735a37;border-radius:13px;padding:11px 13px;background:#35224f;color:#f8eac9;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.roomcard{padding:15px;border-radius:17px;background:#2b1b42;border:1px solid #604879}.roomcard strong{font-size:28px;color:var(--gold)}.roomcard h3{margin:5px 0}.muted{font-size:12px;color:var(--muted)}
+.roomhead{display:flex;justify-content:space-between;align-items:center;margin:18px 0}.pill{font-size:11px;border:1px solid #806337;border-radius:20px;padding:6px 9px;color:var(--gold)}
+.seats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.seat{aspect-ratio:1;border:1px dashed #806b99;border-radius:16px;background:#2c1c43;color:var(--muted);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;font-size:11px;padding:3px}.seat .avatar{width:39px;height:39px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f3d98d,#ad7a2b);color:#241333;font-size:20px}.seat.mine{border-style:solid;color:white}.seat.taken{border-style:solid;border-color:#806337}.seat small{font-size:9px;color:var(--gold)}
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:17px 0}.controls button{border:1px solid #725739;border-radius:13px;background:#33204b;color:#f8eac9;padding:12px 3px;font-size:13px;font-weight:700}.controls button.active{background:var(--gold);color:#251532}
+.panel{background:#211431;border-radius:15px;padding:13px;margin:13px 0}.hidden{display:none!important}.chatlog{height:120px;overflow:auto;font-size:13px;line-height:1.5}.chatline{padding:5px 0;border-bottom:1px solid #3d2a50}.chatline b{color:var(--gold)}.sendrow{display:flex;gap:7px;margin-top:10px}.sendrow input{min-width:0;flex:1;border:1px solid #69527e;border-radius:11px;background:#160d29;color:white;padding:11px}
+.giftgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.gift{border:1px solid #69517e;border-radius:13px;background:#35224e;color:#fff4d7;padding:10px 3px;font-size:12px}.gift span{display:block;font-size:24px;margin-bottom:5px}.gift small{color:var(--gold)}
+.adminlist{display:grid;gap:8px;margin-top:10px}.adminrow{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#302044;border-radius:12px;padding:9px;font-size:12px}.adminrow button{font-size:11px;padding:7px 8px}.raise{font-size:12px;color:var(--gold);margin-top:8px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#160d29f2;border-top:1px solid #4b365f;display:flex;justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom))}nav button{border:0;background:none;color:var(--muted);font-size:11px;padding:5px}nav span{display:block;font-size:20px;margin-bottom:3px}nav .active{color:var(--gold)}
+.note{font-size:11px;text-align:center;color:var(--muted);margin:20px 0}
+
+.login-wrap{max-width:430px;margin:24px auto;padding:0 16px}
+.login-card{background:linear-gradient(145deg,#33204f,#211332);border:1px solid #624a7d;border-radius:20px;padding:20px}
+.login-card h1{margin:4px 0 8px;color:var(--gold)}
+.login-field{width:100%;margin:7px 0 12px;padding:13px;border-radius:11px;border:1px solid #69527e;background:#160d29;color:white;font-size:14px}
+.login-wide{width:100%;margin:6px 0}
+.login-divider{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:11px;margin:14px 0}
+.login-divider:before,.login-divider:after{content:"";height:1px;background:#604879;flex:1}
+#appShell.login-locked main,#appShell.login-locked nav{display:none}
+#appShell.login-locked header{display:none}
+</style></head>
+<body>
+<div id="loginGate" class="login-wrap">
+  <div class="login-card">
+    <div class="brand">✦ MR DUBAI LIVE</div>
+    <h1>Welcome Back</h1>
+    <p>Sign in to continue to your party community.</p>
+    <label class="muted" for="loginEmail">Email address</label>
+    <input class="login-field" id="loginEmail" type="email" autocomplete="email" placeholder="you@example.com">
+    <label class="muted" for="loginPassword">Password</label>
+    <input class="login-field" id="loginPassword" type="password" autocomplete="current-password" placeholder="At least 6 characters">
+    <button class="btn login-wide" onclick="firebaseEmailLogin()">Sign in with Email</button>
+    <button class="btn2 login-wide" onclick="firebaseEmailSignup()">Create Email Account</button>
+    <button class="btn2 login-wide" onclick="firebasePasswordReset()">Forgot Password?</button>
+    <div class="login-divider">OR</div>
+    <button class="btn2 login-wide" onclick="firebaseGoogleLogin()">Continue with Google</button>
+    <div class="login-divider">PHONE OTP</div>
+    <label class="muted" for="loginPhone">Phone number (include country code, e.g. +971...)</label>
+    <input class="login-field" id="loginPhone" type="tel" autocomplete="tel" placeholder="+971501234567">
+    <div id="recaptcha-container"></div>
+    <button class="btn2 login-wide" onclick="firebaseSendPhoneCode()">Send SMS Code</button>
+    <label class="muted" for="phoneOtp">SMS verification code</label>
+    <input class="login-field" id="phoneOtp" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="Enter code">
+    <button class="btn login-wide" onclick="firebaseVerifyPhoneCode()">Verify & Sign In</button>
+    <p id="loginMessage" class="muted" aria-live="polite">Connecting securely…</p>
+  </div>
+</div>
+<div id="appShell" class="login-locked">
+
+<header><div><div class="brand">✦ MR DUBAI LIVE</div><div class="sub">SOCIAL AUDIO • PARTY • FRIENDS</div></div><div class="coins">🪙 <b id="balance">1,000</b></div></header>
+<main>
+<section id="home"><h1>Welcome to the Party</h1><p>Meet friends, join audio rooms and enjoy the community.</p>
+<div class="card"><h2 class="gold">Your room. Your people.</h2><p>Choose a 4-seat or 8-seat room. Version 3 adds demo host controls, seat management and hand-raise interaction. Live voice is not connected yet.</p></div>
+<div class="roomhead"><b>Choose a Party Room</b><span class="muted">DEMO</span></div>
+<div class="grid"><div class="roomcard"><strong>4</strong><h3>4 Seat Room</h3><p>Small group chat</p><button class="btn2" onclick="enterRoom(4)">Enter Room</button></div><div class="roomcard"><strong>8</strong><h3>8 Seat Room</h3><p>Party with friends</p><button class="btn2" onclick="enterRoom(8)">Enter Room</button></div></div></section>
+<section id="party" class="hidden"><div class="roomhead"><div><h2 id="roomtitle">4 Seat Party</h2><div class="muted">MR DUBAI FAMILY • Demo room</div></div><span class="pill">● DEMO</span></div>
+<div class="seats" id="seats"></div>
+<div class="controls"><button id="mic" onclick="micToggle()">🎙 Mic Off</button><button onclick="togglePanel('gifts')">🎁 Gifts</button><button onclick="togglePanel('chat')">💬 Chat</button></div>
+<div class="row" style="display:flex;gap:8px"><button class="btn2" style="flex:1" onclick="raiseHand()">✋ Raise Hand</button><button class="btn2" style="flex:1" onclick="togglePanel('hostpanel')">⚙ Host Tools</button></div>
+<div id="gifts" class="panel hidden"><b class="gold">Send a Gift</b><p>Demo gifts use demo coins only.</p><div class="giftgrid"><button class="gift" onclick="sendGift('Rose',10,'🌹')"><span>🌹</span>Rose<small>10</small></button><button class="gift" onclick="sendGift('Heart',20,'💖')"><span>💖</span>Heart<small>20</small></button><button class="gift" onclick="sendGift('Crown',100,'👑')"><span>👑</span>Crown<small>100</small></button><button class="gift" onclick="sendGift('Diamond',200,'💎')"><span>💎</span>Diamond<small>200</small></button></div></div>
+<div id="chat" class="panel hidden"><b class="gold">Room Chat</b><div id="chatlog" class="chatlog"><div class="chatline"><b>MR DUBAI:</b> Welcome to the room!</div></div><div class="sendrow"><input id="message" maxlength="160" placeholder="Write a message..." onkeydown="if(event.key==='Enter')sendMessage()"><button class="btn" onclick="sendMessage()">Send</button></div></div>
+<div id="hostpanel" class="panel hidden"><b class="gold">Room Owner Tools</b><p>Local demo controls for seats in this room.</p><div class="adminlist" id="adminlist"></div><p class="muted">In a real app, only the verified room owner/admin can use these controls.</p></div>
+<div class="panel" id="status">Choose an empty seat to join the room.</div><button class="btn2" style="margin-top:13px" onclick="show('home')">← Back to Home</button></section>
+<section id="wallet" class="hidden">
+<h1>My Wallet</h1>
+<div class="card"><div class="muted">SIMULATED REWARD BALANCE</div><h2 class="gold">◎ <span id="earnbal">0.00</span> USDT</h2><p>Demo display only. No cash value, crypto wallet, or transfers.</p></div>
+<div class="card"><h3 class="gold">🪙 Coin Wallet</h3><h2><span id="walletbal">1,000</span> Demo Coins</h2><p>Demo balance only.</p></div>
+<div class="card"><h3 class="gold">Test Gift Earnings</h3><p>Preview a received-gift reward in the demo wallet.</p><button class="btn2" onclick="addDemoReward()">＋ Add Test Gift Reward</button></div>
+<div class="card"><h3 class="gold">Demo Withdrawal Request</h3><p>Simulation only. Do not enter a real wallet address.</p><input id="withdrawamount" type="number" min="0.01" step="0.01" placeholder="Amount in demo USDT" style="width:100%;margin:8px 0;padding:12px;border-radius:10px;border:1px solid #69527e;background:#160d29;color:white"><button class="btn" onclick="requestDemoWithdrawal()">Submit Demo Request</button><div id="withdrawstatus" class="raise" aria-live="polite">No demo requests yet.</div></div>
+<div class="card"><h3 class="gold">Reward Activity</h3><div id="rewardhistory" class="muted">No demo rewards yet.</div></div>
+</section>
+<section id="profile" class="hidden"><h1>My Profile</h1>
+<div class="card">
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px">
+    <div style="width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f3d98d,#ad7a2b);color:#241333;font-size:30px">👤</div>
+    <div><h2 class="gold" id="profileName" style="margin:0 0 5px">MR Dubai Member</h2><div class="muted">MEMBER PROFILE</div></div>
+  </div>
+  <p style="margin:8px 0 4px">Signed-in account</p><p id="profileEmail" style="color:#fff8eb;overflow-wrap:anywhere">Checking account…</p>
+  <p style="margin:8px 0 4px">Login method</p><p id="profileProvider" style="color:#fff8eb">Firebase Authentication</p>
+  <button class="btn2 login-wide" onclick="firebaseLogout()">Log Out</button>
+  <p id="logoutMessage" class="muted" aria-live="polite">Log out to return to the login screen.</p>
+</div></section>
+<p class="note">Prototype only • USDT balance and withdrawal requests are simulations. No crypto wallet, blockchain, real payments or transfers are connected.</p></main>
+<nav><button class="active" onclick="show('home',this)"><span>⌂</span>Home</button><button onclick="show('party',this)"><span>🎙</span>Party</button><button onclick="show('wallet',this)"><span>🪙</span>Wallet</button><button onclick="show('profile',this)"><span>♙</span>Profile</button></nav>
+<script>
+let count=4,joined=false,muted=true,coins=1000,seatState=[],demoEarn=0,demoRequestCount=0;
+function show(id,el){['home','party','wallet','profile'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));if(el)el.classList.add('active')}
+function enterRoom(n){count=n;joined=false;muted=true;seatState=Array(n).fill(null);document.getElementById('roomtitle').textContent=n+' Seat Party';document.getElementById('mic').textContent='🎙 Mic Off';document.getElementById('mic').classList.remove('active');['gifts','chat','hostpanel'].forEach(x=>document.getElementById(x).classList.add('hidden'));renderSeats();show('party',document.querySelectorAll('nav button')[1]);document.getElementById('status').textContent='Tap an empty seat to join. Seat 1 is the room owner in this demo.'}
+function renderSeats(){let s=document.getElementById('seats');s.innerHTML='';seatState.forEach((v,i)=>{let d=document.createElement('button');d.className='seat'+(v?' taken':'')+(v==='You'?' mine':'');d.innerHTML='<div class="avatar">'+(v?'👤':'＋')+'</div><span>'+(v||('Seat '+(i+1)))+'</span>'+(i===0?'<small>OWNER</small>':'');d.onclick=()=>{if(!v)join(i);else document.getElementById('status').textContent='Seat '+(i+1)+' is occupied by '+v+'.'};s.appendChild(d)});renderAdmin()}
+function join(i){if(joined){document.getElementById('status').textContent='You already joined a seat in this demo room.';return}joined=true;seatState[i]='You';renderSeats();document.getElementById('status').textContent='You joined Seat '+(i+1)+'. This is a local demo seat.'}
+function renderAdmin(){let a=document.getElementById('adminlist');if(!a)return;a.innerHTML='';seatState.forEach((v,i)=>{if(!v)return;let row=document.createElement('div');row.className='adminrow';let label=document.createElement('span');label.textContent='Seat '+(i+1)+' • '+v;row.appendChild(label);if(v!=='You'){let b=document.createElement('button');b.className='btn2';b.textContent='Remove';b.onclick=()=>{seatState[i]=null;renderSeats();document.getElementById('status').textContent='Removed demo occupant from Seat '+(i+1)+'.'};row.appendChild(b)}else{let tag=document.createElement('span');tag.className='gold';tag.textContent='Owner';row.appendChild(tag)}a.appendChild(row)})}
+function micToggle(){muted=!muted;let b=document.getElementById('mic');b.textContent=muted?'🎙 Mic Off':'🎙 Mic On';b.classList.toggle('active',!muted);document.getElementById('status').textContent=muted?'Demo microphone control is off.':'Demo mic button is on; live audio is not connected.'}
+function togglePanel(id){document.getElementById(id).classList.toggle('hidden');if(id==='hostpanel')renderAdmin()}
+function raiseHand(){document.getElementById('status').textContent='✋ Your hand is raised (demo). The room owner can see this request in a future online version.'}
+function sendMessage(){let input=document.getElementById('message'),v=input.value.trim();if(!v)return;let line=document.createElement('div');line.className='chatline';let b=document.createElement('b');b.textContent='You: ';line.appendChild(b);line.appendChild(document.createTextNode(v));document.getElementById('chatlog').appendChild(line);input.value='';document.getElementById('chatlog').scrollTop=9999}
+function sendGift(name,cost,emoji){if(coins<cost){document.getElementById('status').textContent='Not enough demo coins.';return}coins-=cost;document.getElementById('balance').textContent=coins.toLocaleString();document.getElementById('walletbal').textContent=coins.toLocaleString();document.getElementById('status').textContent='You sent '+emoji+' '+name+' for '+cost+' demo coins.'}
+function addDemoReward(){const reward=0.50;demoEarn+=reward;document.getElementById('earnbal').textContent=demoEarn.toFixed(2);const h=document.getElementById('rewardhistory');if(h.textContent==='No demo rewards yet.')h.textContent='';const row=document.createElement('div');row.className='chatline';row.textContent='Test received gift • +'+reward.toFixed(2)+' demo USDT';h.prepend(row)}
+function requestDemoWithdrawal(){const input=document.getElementById('withdrawamount'),amount=Number(input.value),status=document.getElementById('withdrawstatus');if(!Number.isFinite(amount)||amount<=0){status.textContent='Enter a valid demo amount.';return}if(amount>demoEarn){status.textContent='Amount is greater than your simulated reward balance.';return}demoEarn-=amount;demoRequestCount++;document.getElementById('earnbal').textContent=demoEarn.toFixed(2);status.textContent='Demo request #'+demoRequestCount+' • '+amount.toFixed(2)+' USDT • Pending (simulation only; no transfer occurs).';input.value=''}
+
+// Real Firebase authentication handlers are defined in the module below.
+function demoEmailLogin(){document.getElementById('loginMessage').textContent='Please use the Firebase sign-in buttons.';}
+function demoGoogleLogin(){document.getElementById('loginMessage').textContent='Please use Continue with Google.';}
+function unlockDemoApp(email){
+  document.getElementById('loginGate').classList.add('hidden');
+  const shell=document.getElementById('appShell');shell.classList.remove('login-locked');
+  const profile=document.querySelector('#profile .card p');
+  if(profile)profile.textContent='Signed in for this browser demo as '+email+'. Real account authentication is not connected.';
+  show('home',document.querySelector('nav button'));
+}
+
+</script></div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {
+  getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut,
+  createUserWithEmailAndPassword, GoogleAuthProvider, signInWithPopup,
+  sendPasswordResetEmail, RecaptchaVerifier, signInWithPhoneNumber
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBLRlGgMc4bLYQkluR2lH6LTmgYPt_AfqA",
+  authDomain: "mr-dubai-live.firebaseapp.com",
+  projectId: "mr-dubai-live",
+  storageBucket: "mr-dubai-live.firebasestorage.app",
+  messagingSenderId: "671739684888",
+  appId: "1:671739684888:web:89933b0e48cdb686a93b6d",
+  measurementId: "G-3TK4W1MY6M"
+};
+
+const message = (text) => {
+  const el = document.getElementById("loginMessage");
+  if (el) el.textContent = text;
+};
+const friendlyError = (e) => {
+  const map = {
+    "auth/invalid-email": "Please enter a valid email address.",
+    "auth/missing-password": "Please enter your password.",
+    "auth/weak-password": "Choose a password with at least 6 characters.",
+    "auth/email-already-in-use": "This email already has an account. Please sign in.",
+    "auth/invalid-credential": "Email or password is incorrect.",
+    "auth/user-not-found": "No account found for this email. Create an account first.",
+    "auth/popup-closed-by-user": "Google sign-in was cancelled.",
+    "auth/unauthorized-domain": "This website domain is not authorized in Firebase Authentication settings.",
+    "auth/operation-not-allowed": "This sign-in method is not enabled in Firebase Console.",
+    "auth/invalid-phone-number": "Enter the phone number in international format, such as +971501234567.",
+    "auth/too-many-requests": "Too many attempts. Please wait and try again."
+  };
+  return map[e.code] || (e.message || "Sign-in failed. Please try again.");
+};
+
+let auth;
+let phoneConfirmation = null;
+let recaptcha = null;
+
+try {
+  const app = initializeApp(firebaseConfig);
+  auth = getAuth(app);
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      const identity = user.email || user.phoneNumber || user.displayName || "MR DUBAI member";
+      document.getElementById("loginGate").classList.add("hidden");
+      const shell = document.getElementById("appShell");
+      shell.classList.remove("login-locked");
+      const profileEmail = document.getElementById("profileEmail");
+      if (profileEmail) profileEmail.textContent = user.email || user.phoneNumber || "No email supplied";
+      const heading = document.getElementById("profileName");
+      if (heading) heading.textContent = user.displayName || identity;
+      const provider = user.providerData && user.providerData.length ? user.providerData.map(p => p.providerId).join(", ") : "Firebase Authentication";
+      const providerEl = document.getElementById("profileProvider");
+      if (providerEl) providerEl.textContent = provider;
+      const logoutMessage = document.getElementById("logoutMessage");
+      if (logoutMessage) logoutMessage.textContent = "You are signed in. Use Log Out to return to login.";
+      show("home", document.querySelector("nav button"));
+    } else {
+      document.getElementById("loginGate").classList.remove("hidden");
+      document.getElementById("appShell").classList.add("login-locked");
+      const logoutMessage = document.getElementById("logoutMessage");
+      if (logoutMessage) logoutMessage.textContent = "You are logged out. Sign in to continue.";
+      message("You are signed out. Choose a sign-in method.");
+    }
+  });
+  message("Firebase connected. Choose a sign-in method.");
+} catch (e) {
+  message("Firebase setup error: " + friendlyError(e));
+}
+
+window.firebaseEmailLogin = async () => {
+  try {
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
+    await signInWithEmailAndPassword(auth, email, password);
+    message("Signed in successfully.");
+  } catch (e) { message(friendlyError(e)); }
+};
+
+window.firebaseEmailSignup = async () => {
+  try {
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
+    if (password.length < 6) { message("Choose a password with at least 6 characters."); return; }
+    await createUserWithEmailAndPassword(auth, email, password);
+    message("Account created successfully.");
+  } catch (e) { message(friendlyError(e)); }
+};
+
+window.firebaseGoogleLogin = async () => {
+  try {
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: "select_account" });
+    await signInWithPopup(auth, provider);
+    message("Google sign-in successful.");
+  } catch (e) { message(friendlyError(e)); }
+};
+
+
+window.firebaseLogout = async () => {
+  try {
+    if (!auth) { message("Authentication is not ready. Refresh and try again."); return; }
+    await signOut(auth);
+    document.getElementById("loginEmail").value = "";
+    document.getElementById("loginPassword").value = "";
+    message("Logged out successfully. Please sign in again.");
+  } catch (e) { message(friendlyError(e)); }
+};
+
+window.firebasePasswordReset = async () => {
+  try {
+    const email = document.getElementById("loginEmail").value.trim();
+    if (!email) { message("Enter your email address first."); return; }
+    await sendPasswordResetEmail(auth, email);
+    message("Password reset email sent. Check your inbox.");
+  } catch (e) { message(friendlyError(e)); }
+};
+
+function getRecaptcha() {
+  if (!recaptcha) {
+    recaptcha = new RecaptchaVerifier(auth, "recaptcha-container", {
+      size: "normal",
+      callback: () => {},
+      "expired-callback": () => { message("reCAPTCHA expired. Please send the code again."); }
+    });
+  }
+  return recaptcha;
+}
+
+window.firebaseSendPhoneCode = async () => {
+  try {
+    const phone = document.getElementById("loginPhone").value.trim();
+    if (!/^\+[1-9]\d{7,14}$/.test(phone)) {
+      message("Enter a valid international phone number, including +country code.");
+      return;
+    }
+    phoneConfirmation = await signInWithPhoneNumber(auth, phone, getRecaptcha());
+    message("SMS code sent. Enter the code above to verify.");
+  } catch (e) {
+    if (recaptcha) { try { await recaptcha.clear(); } catch {} recaptcha = null; }
+    message(friendlyError(e));
+  }
+};
+
+window.firebaseVerifyPhoneCode = async () => {
+  try {
+    if (!phoneConfirmation) { message("Tap Send SMS Code first."); return; }
+    const code = document.getElementById("phoneOtp").value.trim();
+    if (!code) { message("Enter the SMS verification code."); return; }
+    await phoneConfirmation.confirm(code);
+    message("Phone number verified successfully.");
+  } catch (e) { message(friendlyError(e)); }
+};
+</script>
+
+</body></html>
