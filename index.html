@@ -163,6 +163,8 @@ button:focus-visible{outline:2px solid #ffe0a0;outline-offset:3px}
 @media(max-width:360px){.room-cover{padding:18px 14px}.room-cover h2{font-size:20px}.member-seats{gap:6px}.member-seats .seat{min-height:76px}.seat .avatar{width:39px;height:39px}.room-quick-actions button{font-size:9px}}
 
 .party-cover-preview{height:145px;border:1px dashed #8296bd88;border-radius:16px;margin:10px 0 16px;display:grid;place-content:center;text-align:center;color:var(--gold);font-size:34px;background:linear-gradient(135deg,#263656,#171d35);background-size:cover;background-position:center}
+
+.social-list{display:grid;gap:10px}.social-person{display:flex;align-items:center;gap:11px;padding:12px;border:1px solid #8296bd44;border-radius:16px;background:linear-gradient(145deg,#1b2945,#111a2e);color:#f7f8ff;text-align:left;width:100%}.social-avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ffe7a3,#dfa24a);color:#171326;font-size:20px;flex:0 0 44px}.person-info{flex:1;min-width:0}.social-person b{display:block;font-size:13px}.social-person small{display:block;color:#aebbd2;font-size:10px;margin-top:4px}.social-badge{font-size:9px;color:#ffe0a0;border:1px solid #d8b66d66;border-radius:20px;padding:5px 7px}.upload-preview{width:100%;max-height:280px;object-fit:contain;border-radius:15px;background:#0b1222;margin-top:10px}.center-upload{border:1px dashed #d8b66d88;border-radius:18px;padding:15px;background:#17223a}.inbox-chat{height:260px;overflow:auto;padding:10px;background:#0b1222;border-radius:14px}.bubble{max-width:85%;padding:9px 12px;border-radius:14px;margin:7px 0;background:#243553;font-size:12px;overflow-wrap:anywhere}.bubble.mine{margin-left:auto;background:#60482c}.bottom-nav{gap:0}.bottom-nav button{flex:1;min-width:0;padding:5px 1px;font-size:9px}.bottom-nav button span{font-size:19px}.bottom-nav .center-tab span{font-size:24px;color:#ffe0a0}
 </style></head>
 <body>
 <div id="authGate">
@@ -212,6 +214,20 @@ button:focus-visible{outline:2px solid #ffe0a0;outline-offset:3px}
 <div class="roomcard"><strong>15</strong><h3>15 Seat Room</h3><div class="room-meta">1 owner + 14 members</div><button class="btn2" onclick="enterRoom(15)">Enter Room</button></div>
 <div class="roomcard"><strong>16</strong><h3>16 Seat Room</h3><div class="room-meta">1 owner + 15 members</div><button class="btn2" onclick="enterRoom(16)">Enter Room</button></div>
 </div></section>
+<section id="inbox" class="hidden">
+<h1>💬 Chat Inbox</h1><p class="muted">Hosts and members can have private conversations here.</p>
+<div id="inboxList" class="social-list">
+<button class="social-person" onclick="openDirectChat('Ayesha Host')"><span class="social-avatar">🌸</span><span class="person-info"><b>Ayesha Host</b><small>Open host conversation</small></span><span class="social-badge">HOST</span></button>
+<button class="social-person" onclick="openDirectChat('Dubai Family Host')"><span class="social-avatar">👑</span><span class="person-info"><b>Dubai Family Host</b><small>Community inbox</small></span><span class="social-badge">HOST</span></button>
+</div>
+<div id="directChatPanel" class="card hidden"><div style="display:flex;justify-content:space-between;align-items:center"><b class="gold" id="directChatTitle">Chat</b><button class="btn2" onclick="closeDirectChat()">Back</button></div><div id="directChatLog" class="inbox-chat" aria-live="polite"></div><div class="sendrow"><input id="directMessage" maxlength="500" placeholder="Write a message..." onkeydown="if(event.key==='Enter')sendDirectMessage()"><button class="btn" onclick="sendDirectMessage()">Send</button></div><p class="muted">This version displays a local chat preview; online delivery needs secure messaging services.</p></div>
+</section>
+<section id="center" class="hidden">
+<h1>＋ Community Center</h1><p class="muted">Select a community video and preview it before posting.</p>
+<div class="center-upload"><b class="gold">Upload a video</b><input class="login-field" id="centerVideoFile" type="file" accept="video/*" onchange="previewCenterVideo(this)"><video id="centerVideoPreview" class="upload-preview hidden" controls playsinline></video><textarea class="login-field" id="centerVideoCaption" maxlength="180" rows="3" placeholder="Write a caption..."></textarea><button class="btn" style="width:100%" onclick="publishCenterPreview()">Preview Post</button><p id="centerUploadStatus" class="muted" aria-live="polite"></p></div>
+<div class="section-title"><b>Community Feed</b><span class="tag">LATEST</span></div><div id="centerFeed"><div class="empty-note">Your community posts will appear here.</div></div>
+<p class="muted">Online video publishing requires Firebase Storage and secure upload rules; selecting a file here does not upload it.</p>
+</section>
 <section id="partySetup" class="hidden">
  <div class="room-top"><button class="roundbtn" onclick="show('home')">‹</button><div class="room-info"><h2>Create Party Room</h2><small>Set up your community room</small></div></div>
  <div class="card">
@@ -333,13 +349,19 @@ button:focus-visible{outline:2px solid #ffe0a0;outline-offset:3px}
 <section id="help" class="hidden"><button class="btn2 me-back" onclick="show('profile')">← Back to Me</button><h1>🛟 Help Center</h1><div class="me-section"><h3>How can we help?</h3><button class="profile-menu" onclick="helpTopic('Account & Profile')"><span>👤 Account & Profile</span><span>›</span></button><button class="profile-menu" onclick="helpTopic('VIP & Rewards')"><span>👑 VIP & Rewards</span><span>›</span></button><button class="profile-menu" onclick="helpTopic('Wallet & Coins')"><span>🪙 Wallet & Coins</span><span>›</span></button><button class="profile-menu" onclick="helpTopic('Rooms & Gifts')"><span>🎤 Rooms & Gifts</span><span>›</span></button><p id="helpMsg" class="muted">Select a topic for demo help information.</p></div></section>
 <section id="tasks" class="hidden"><button class="btn2 me-back" onclick="show('profile')">← Back to Me</button><h1>🎯 Room Tasks</h1><p class="muted">Daily room tasks and local demo rewards are shown on Home.</p><button class="btn2" onclick="show('home')">Open Home Tasks</button></section>
 <p class="note">MR Dubai Live preview • Profile, rooms, gifts and coin balance are saved or simulated on this device only. Live voice and shared online features are not connected yet.</p></main>
-<nav><button class="active" data-nav="home" onclick="show('home',this)"><span>⌂</span>Home</button><button data-nav="trending" onclick="show('trending',this)"><span>🔥</span>Trend</button><button data-nav="party" onclick="show('party',this)"><span>🎙</span>Party</button><button data-nav="bag" onclick="show('bag',this)"><span>🎒</span>Bag</button><button data-nav="wallet" onclick="show('wallet',this)"><span>🪙</span>Coins</button><button data-nav="profile" onclick="show('profile',this)"><span>♙</span>Me</button></nav>
+<nav class="bottom-nav">
+<button class="active" data-nav="home" onclick="show('home',this)"><span>⌂</span>Home</button>
+<button data-nav="inbox" onclick="show('inbox',this)"><span>💬</span>Chat</button>
+<button class="center-tab" data-nav="center" onclick="show('center',this)"><span>＋</span>Center</button>
+<button data-nav="party" onclick="show('party',this)"><span>🎙</span>Party</button>
+<button data-nav="profile" onclick="show('profile',this)"><span>♙</span>Me</button>
+</nav>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
 let count=4,joined=false,muted=true,coins=1000,seatState=[],roomsVisited=0,giftsSent=0;
-function show(id,el){['home','partySetup','trending','party','bag','wallet','profile','vip','reward','rank','games','store','medal','invite','agency','help','tasks'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));const navButton=el||document.querySelector('[data-nav="'+id+'"]');if(navButton)navButton.classList.add('active');if(id==='profile'){refreshProfileStats();renderVipLevels()}if(id==='vip'){renderVipMirror()}if(id==='wallet'){document.getElementById('walletbal').textContent=coins.toLocaleString();walletTab('coins')}}
+function show(id,el){['home','inbox','center','partySetup','trending','party','bag','wallet','profile','vip','reward','rank','games','store','medal','invite','agency','help','tasks'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));const navButton=el||document.querySelector('[data-nav="'+id+'"]');if(navButton)navButton.classList.add('active');if(id==='profile'){refreshProfileStats();renderVipLevels()}if(id==='vip'){renderVipMirror()}if(id==='wallet'){document.getElementById('walletbal').textContent=coins.toLocaleString();walletTab('coins')}}
 const defaultRoomSettings={theme:'royal',topic:'',privateRoom:false,approveSeats:true,allowMic:true,allowChat:true,allowGifts:true};
 let roomSettings={...defaultRoomSettings};
 function loadRoomSettings(){try{const saved=JSON.parse(localStorage.getItem('mrdubai_room_settings')||'null');if(saved)roomSettings={...defaultRoomSettings,...saved}}catch(e){roomSettings={...defaultRoomSettings}}}
@@ -426,6 +448,17 @@ function helpTopic(topic){document.getElementById('helpMsg').textContent=topic+'
 try{const saved=localStorage.getItem('mrdubai_demo_profile');if(saved)applyProfile(JSON.parse(saved));}catch(e){}
 loadRoomSettings();
 renderVipLevels();
+
+
+let activeDirectChat='';
+let directChatMessages={};
+let centerVideoUrl='';
+function openDirectChat(name){activeDirectChat=name;document.getElementById('directChatTitle').textContent=name;document.getElementById('directChatPanel').classList.remove('hidden');renderDirectChat();document.getElementById('directMessage').focus()}
+function closeDirectChat(){document.getElementById('directChatPanel').classList.add('hidden');activeDirectChat=''}
+function renderDirectChat(){const box=document.getElementById('directChatLog');box.innerHTML='';(directChatMessages[activeDirectChat]||[]).forEach(m=>{const b=document.createElement('div');b.className='bubble'+(m.mine?' mine':'');b.textContent=m.text;box.appendChild(b)});box.scrollTop=box.scrollHeight}
+function sendDirectMessage(){const input=document.getElementById('directMessage'),value=input.value.trim();if(!value||!activeDirectChat)return;(directChatMessages[activeDirectChat]||(directChatMessages[activeDirectChat]=[])).push({text:value,mine:true});input.value='';renderDirectChat()}
+function previewCenterVideo(input){const file=input.files&&input.files[0];if(!file)return;const status=document.getElementById('centerUploadStatus');if(!file.type.startsWith('video/')){status.textContent='Please select a video file.';return}if(file.size>30*1024*1024){status.textContent='Choose a video under 30 MB for preview.';input.value='';return}if(centerVideoUrl)URL.revokeObjectURL(centerVideoUrl);centerVideoUrl=URL.createObjectURL(file);const player=document.getElementById('centerVideoPreview');player.src=centerVideoUrl;player.classList.remove('hidden');status.textContent='Video selected. Preview it below.'}
+function publishCenterPreview(){const status=document.getElementById('centerUploadStatus');if(!centerVideoUrl){status.textContent='First choose a video to preview.';return}const post=document.createElement('div');post.className='card';const video=document.createElement('video');video.className='upload-preview';video.controls=true;video.playsInline=true;video.src=centerVideoUrl;const caption=document.createElement('p');caption.textContent=document.getElementById('centerVideoCaption').value.trim()||'Community video';post.appendChild(video);post.appendChild(caption);const feed=document.getElementById('centerFeed');if(feed.querySelector('.empty-note'))feed.innerHTML='';feed.prepend(post);status.textContent='Local post preview added. It has not been uploaded online.'}
 
 const firebaseConfig = {
   apiKey: "AIzaSyBLRlGgMc4bLYQkluR2lH6LTmgYPt_AfqA",
