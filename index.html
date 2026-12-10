@@ -182,9 +182,9 @@ button:focus-visible{outline:2px solid #ffe0a0;outline-offset:3px}
 </div>
 <div id="appShell" class="auth-locked">
 
-<header><div><div class="brand">✦ MR DUBAI LIVE</div><div class="sub">SOCIAL AUDIO • PARTY • FRIENDS</div></div><div style="display:flex;align-items:center;gap:8px"><div class="coins">🪙 <b id="balance">1,000</b></div><button type="button" id="headerLogoutBtn" onclick="window.mrDubaiLogout && window.mrDubaiLogout()" style="border:1px solid #b89455;background:#2b1b3b;color:#f2d58b;border-radius:10px;padding:9px 11px;font-weight:700">Logout ↪</button></div></header>
+<header><div><div class="brand">✦ MR DUBAI LIVE</div><div class="sub">SOCIAL AUDIO • PARTY • FRIENDS</div></div><div style="display:flex;align-items:center;gap:8px"><div class="coins">🪙 <b id="balance">1,000</b></div></div></header>
 <main>
-<section id="home"><h1>Welcome to MR Dubai</h1><p>Meet friends, join a room and enjoy the community.</p>
+<section id="home" class="hidden"><h1>Welcome to MR Dubai</h1><p>Meet friends, join a room and enjoy the community.</p>
 <div class="hero"><h2>Your room. Your family.</h2><p>Meet friends, join trending rooms and enjoy the MR Dubai community.</p></div>
  <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:12px"><div><b class="gold">Create a Party Room</b><p style="margin:5px 0 0">Choose a cover, welcome message and room size.</p></div><button class="btn" onclick="show('partySetup')">＋ Create</button></div>
 <div class="feature-strip">
@@ -333,10 +333,24 @@ button:focus-visible{outline:2px solid #ffe0a0;outline-offset:3px}
     <button class="me-tile" onclick="show('agency')"><span>🏢</span>Agency</button>
     <button class="me-tile" onclick="show('trending')"><span>🔥</span>Coins Trending</button>
     <button class="me-tile" onclick="show('help')"><span>🛟</span>Help Center</button>
-    <button class="me-tile" onclick="show('tasks')"><span>🎯</span>Room Tasks</button>
+    <button class="me-tile" onclick="show('tasks')"><span>🎯</span>Room Tasks</button><button class="me-tile" onclick="show('settings')"><span>⚙️</span>Settings<small>Account & About</small></button>
   </div>
   <p class="muted">All menu pages are demo previews. Features requiring accounts, online services or payments are not connected.</p>
 </div>
+</section>
+<section id="settings" class="hidden">
+<button class="btn2 me-back" onclick="show('profile')">← Back to Me</button>
+<h1>⚙️ Settings</h1><p class="muted">Account security, app information and sign-out.</p>
+<div class="me-section"><h3>Account information</h3>
+<div class="adminrow"><span>Signed-in email</span><b id="settingsEmail">Loading…</b></div>
+<div class="adminrow"><span>Account ID</span><b id="settingsUid" style="max-width:58%;overflow-wrap:anywhere">—</b></div>
+<div class="adminrow"><span>Sign-in method</span><b id="settingsProvider">—</b></div>
+<button class="btn2" style="width:100%;margin-top:12px" onclick="sendPasswordReset()">Send password reset email</button>
+<p id="passwordResetStatus" class="muted" aria-live="polite">A reset link will be sent to the email on your account.</p></div>
+<div class="me-section"><h3>About MR Dubai Live</h3>
+<div class="adminrow"><span>App name</span><b>MR Dubai Live</b></div><div class="adminrow"><span>App version</span><b>1.0 Preview</b></div><div class="adminrow"><span>Platform</span><b>Web app / Android-ready project</b></div><div class="adminrow"><span>License number</span><b>Not issued</b></div>
+<p class="muted">An official license number can only be displayed after the relevant registration is completed. This preview does not claim to hold a license.</p></div>
+<div class="me-section"><h3>Account actions</h3><button class="btn" style="width:100%;background:linear-gradient(110deg,#ffb2b2,#d95b68);color:#2b1018" onclick="confirmLogout()">Logout</button><p id="logoutStatus" class="muted" aria-live="polite">You can sign out of your account here.</p></div>
 </section>
 <section id="vip" class="hidden"><button class="btn2 me-back" onclick="show('profile')">← Back to Me</button><h1>👑 VIP 1 Folder</h1><p class="muted">VIP levels, badges, entry effects, gift packs and daily demo return rewards.</p><div class="vip-grid" id="vipLevelsMirror"></div><div class="me-section"><h3>Daily VIP Return Reward</h3><p id="vipMirrorReward" class="muted">Select a VIP level to preview its reward.</p><button class="btn" onclick="show('profile');document.getElementById('claimVipDaily').click()">Claim Daily Demo Reward</button></div><div class="me-section"><h3>VIP Entry & Badge Preview</h3><span class="vip-entry">👑 VIP ENTRY</span><span class="vip-badge">V1</span><p class="muted">VIP gift pack and entry badge preview is available on the Me page.</p></div></section>
 <section id="reward" class="hidden"><button class="btn2 me-back" onclick="show('profile')">← Back to Me</button><h1>🎁 Reward Center</h1><div class="me-section"><h3>Daily Check-in</h3><p class="muted">Demo daily check-in reward: 100 test coins.</p><button class="btn" onclick="demoFeatureReward('Daily check-in',100)">Claim Demo Reward</button></div><div class="me-section"><h3>VIP Return Reward</h3><p class="muted">Open VIP Club to preview VIP 1–10 daily rewards.</p><button class="btn2" onclick="show('vip')">Open VIP Club</button></div></section>
@@ -349,19 +363,13 @@ button:focus-visible{outline:2px solid #ffe0a0;outline-offset:3px}
 <section id="help" class="hidden"><button class="btn2 me-back" onclick="show('profile')">← Back to Me</button><h1>🛟 Help Center</h1><div class="me-section"><h3>How can we help?</h3><button class="profile-menu" onclick="helpTopic('Account & Profile')"><span>👤 Account & Profile</span><span>›</span></button><button class="profile-menu" onclick="helpTopic('VIP & Rewards')"><span>👑 VIP & Rewards</span><span>›</span></button><button class="profile-menu" onclick="helpTopic('Wallet & Coins')"><span>🪙 Wallet & Coins</span><span>›</span></button><button class="profile-menu" onclick="helpTopic('Rooms & Gifts')"><span>🎤 Rooms & Gifts</span><span>›</span></button><p id="helpMsg" class="muted">Select a topic for demo help information.</p></div></section>
 <section id="tasks" class="hidden"><button class="btn2 me-back" onclick="show('profile')">← Back to Me</button><h1>🎯 Room Tasks</h1><p class="muted">Daily room tasks and local demo rewards are shown on Home.</p><button class="btn2" onclick="show('home')">Open Home Tasks</button></section>
 <p class="note">MR Dubai Live preview • Profile, rooms, gifts and coin balance are saved or simulated on this device only. Live voice and shared online features are not connected yet.</p></main>
-<nav class="bottom-nav">
-<button class="active" data-nav="home" onclick="show('home',this)"><span>⌂</span>Home</button>
-<button data-nav="inbox" onclick="show('inbox',this)"><span>💬</span>Chat</button>
-<button class="center-tab" data-nav="center" onclick="show('center',this)"><span>＋</span>Center</button>
-<button data-nav="party" onclick="show('party',this)"><span>🎙</span>Party</button>
-<button data-nav="profile" onclick="show('profile',this)"><span>♙</span>Me</button>
-</nav>
+<nav class="bottom-nav"><button class="active" data-nav="profile" onclick="show('profile',this)"><span>♙</span>Me</button><button data-nav="inbox" onclick="show('inbox',this)"><span>💬</span>Chat</button><button data-nav="center" onclick="show('center',this)"><span>＋</span>Center</button><button data-nav="party" onclick="show('party',this)"><span>🎙</span>Party</button></nav>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
 let count=4,joined=false,muted=true,coins=1000,seatState=[],roomsVisited=0,giftsSent=0;
-function show(id,el){['home','inbox','center','partySetup','trending','party','bag','wallet','profile','vip','reward','rank','games','store','medal','invite','agency','help','tasks'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));const navButton=el||document.querySelector('[data-nav="'+id+'"]');if(navButton)navButton.classList.add('active');if(id==='profile'){refreshProfileStats();renderVipLevels()}if(id==='vip'){renderVipMirror()}if(id==='wallet'){document.getElementById('walletbal').textContent=coins.toLocaleString();walletTab('coins')}}
+function show(id,el){if(id==='home')id='party';['home','inbox','center','settings','partySetup','trending','party','bag','wallet','profile','vip','reward','rank','games','store','medal','invite','agency','help','tasks'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));const navButton=el||document.querySelector('[data-nav="'+id+'"]');if(navButton)navButton.classList.add('active');if(id==='profile'){refreshProfileStats();renderVipLevels()}if(id==='settings'){refreshSettingsInfo()}if(id==='vip'){renderVipMirror()}if(id==='wallet'){document.getElementById('walletbal').textContent=coins.toLocaleString();walletTab('coins')}}
 const defaultRoomSettings={theme:'royal',topic:'',privateRoom:false,approveSeats:true,allowMic:true,allowChat:true,allowGifts:true};
 let roomSettings={...defaultRoomSettings};
 function loadRoomSettings(){try{const saved=JSON.parse(localStorage.getItem('mrdubai_room_settings')||'null');if(saved)roomSettings={...defaultRoomSettings,...saved}}catch(e){roomSettings={...defaultRoomSettings}}}
@@ -449,6 +457,11 @@ try{const saved=localStorage.getItem('mrdubai_demo_profile');if(saved)applyProfi
 loadRoomSettings();
 renderVipLevels();
 
+
+
+function refreshSettingsInfo(){const u=window.mrDubaiCurrentUser&&window.mrDubaiCurrentUser();const email=document.getElementById('settingsEmail'),uid=document.getElementById('settingsUid'),provider=document.getElementById('settingsProvider');if(email)email.textContent=u?.email||'Not available';if(uid)uid.textContent=u?.uid||'Not available';if(provider)provider.textContent=u?.providerData?.map(p=>p.providerId).join(', ')||'Not available'}
+async function sendPasswordReset(){const u=window.mrDubaiCurrentUser&&window.mrDubaiCurrentUser(),status=document.getElementById('passwordResetStatus');if(!u?.email){status.textContent='No email address is linked to this account.';return}try{await firebase.auth().sendPasswordResetEmail(u.email);status.textContent='Password reset email sent. Check your inbox.'}catch(e){status.textContent='Could not send reset email: '+friendlyAuthError(e)}}
+async function confirmLogout(){const status=document.getElementById('logoutStatus');if(!window.mrDubaiLogout){status.textContent='Sign-out is not available right now.';return}try{await window.mrDubaiLogout();status.textContent='Signed out.'}catch(e){status.textContent='Sign-out failed. Please try again.'}}
 
 let activeDirectChat='';
 let directChatMessages={};
