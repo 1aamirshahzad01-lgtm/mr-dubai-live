@@ -216,7 +216,6 @@ nav{gap:0}nav button{flex:1;min-width:0;padding:5px 2px;font-size:9px}nav span{f
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-functions-compat.js"></script>
 <script>
 let count=4,joined=false,muted=true,coins=1000,seatState=[],roomsVisited=0,giftsSent=0;
 function show(id,el){['home','trending','party','bag','wallet','profile','vip','reward','rank','games','store','medal','invite','agency','help','tasks'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));const navButton=el||document.querySelector('[data-nav="'+id+'"]');if(navButton)navButton.classList.add('active');if(id==='profile'){refreshProfileStats();renderVipLevels()}if(id==='vip'){renderVipMirror()}if(id==='wallet'){document.getElementById('walletbal').textContent=coins.toLocaleString();walletTab('coins')}}
@@ -305,9 +304,6 @@ try {
   if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
   const auth=firebase.auth();
   const db=firebase.firestore();
-  const functions=firebase.app().functions("asia-southeast1");
-  const bootstrapUser=functions.httpsCallable("bootstrapUser");
-  const updateMyProfile=functions.httpsCallable("updateMyProfile");
   const authStatus=document.getElementById("authStatus");
   const setAuthStatus=(message)=>{if(authStatus)authStatus.textContent=message};
   const emailValue=()=>document.getElementById("authEmail").value.trim();
@@ -315,8 +311,12 @@ try {
   async function finishSignIn(user){
     currentFirebaseUser=user;
     setAuthStatus("Signed in. Preparing your secure profile…");
-    await bootstrapUser({displayName:user.displayName||"MR Dubai Member"});
-    const snap=await db.collection("users").doc(user.uid).get();
+    const userRef=db.collection("users").doc(user.uid);
+    let snap=await userRef.get();
+    if(!snap.exists){
+      await userRef.set({displayName:user.displayName||"MR Dubai Member",username:"",bio:"",country:"",avatar:"👤"});
+      snap=await userRef.get();
+    }
     const data=snap.exists?snap.data():{};
     if(data.displayName)document.getElementById("editName").value=data.displayName;
     if(data.username)document.getElementById("editUsername").value=data.username;
@@ -366,7 +366,7 @@ async function saveProfile(){
  const data={displayName:document.getElementById("editName").value.trim()||"MR Dubai Member",username:document.getElementById("editUsername").value.trim(),bio:document.getElementById("editBio").value.trim(),country:document.getElementById("editCountry").value.trim(),avatar:document.getElementById("editAvatar").value};
  profileSaveBusy=true;document.getElementById("profileMessage").textContent="Saving securely…";
  try{
-  await firebase.app().functions("asia-southeast1").httpsCallable("updateMyProfile")(data);
+  await firebase.firestore().collection("users").doc(user.uid).set(data,{merge:true});
   applyProfile({name:data.displayName,username:data.username,bio:data.bio,country:data.country,avatar:data.avatar});
   document.getElementById("profileMessage").textContent="Profile saved to your Firebase account.";
  }catch(e){document.getElementById("profileMessage").textContent="Profile save failed: "+friendlyAuthError(e)}
