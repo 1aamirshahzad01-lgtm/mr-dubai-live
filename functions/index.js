@@ -127,6 +127,38 @@ exports.sendGift = onCall(async (request) => {
   return { success: true, gift: gift.name, coinsSpent: gift.coins };
 });
 
+
+exports.bootstrapUser = onCall(async (request) => {
+  const uid = requireUser(request);
+  const ref = await ensureUser(uid);
+  const displayName = cleanText(request.data?.displayName, 30);
+  if (displayName) {
+    await ref.set({
+      displayName,
+      email: cleanText(request.auth.token.email, 254),
+      updatedAt: FieldValue.serverTimestamp()
+    }, { merge: true });
+  }
+  return { success: true };
+});
+
+exports.updateMyProfile = onCall(async (request) => {
+  const uid = requireUser(request);
+  const ref = await ensureUser(uid);
+  const displayName = cleanText(request.data?.displayName, 30) || "MR Dubai Member";
+  const username = cleanText(request.data?.username, 20).replace(/^@/, "");
+  const bio = cleanText(request.data?.bio, 120);
+  const country = cleanText(request.data?.country, 40);
+  const allowedAvatars = ["👤", "🌟", "🎤", "🌹", "👑", "💎"];
+  const avatar = allowedAvatars.includes(request.data?.avatar) ? request.data.avatar : "👤";
+  await ref.set({
+    displayName, username, bio, country, avatar,
+    email: cleanText(request.auth.token.email, 254),
+    updatedAt: FieldValue.serverTimestamp()
+  }, { merge: true });
+  return { success: true };
+});
+
 // Coin credits, purchases, VIP upgrades and withdrawals are intentionally
 // not exposed as client-callable operations. They require verified payment,
 // fraud controls, compliance review and server-side admin approval.
