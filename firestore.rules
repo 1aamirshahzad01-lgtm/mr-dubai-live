@@ -6,42 +6,55 @@ service cloud.firestore {
     function isAdmin() {
       return signedIn() && request.auth.token.admin == true;
     }
+    function validProfile(data) {
+      return data.keys().hasOnly(['displayName', 'username', 'bio', 'country', 'avatar']) &&
+        data.displayName is string && data.displayName.size() <= 30 &&
+        data.username is string && data.username.size() <= 20 &&
+        data.bio is string && data.bio.size() <= 120 &&
+        data.country is string && data.country.size() <= 40 &&
+        data.avatar in ['👤', '🌟', '🎤', '🌹', '👑', '💎'];
+    }
 
     match /users/{uid} {
       allow read: if isOwner(uid) || isAdmin();
-      // Wallet, role, VIP, agency and moderation fields are server-managed.
-      allow create, update, delete: if false;
+      // Only basic profile fields are client-editable. Wallet, coins, VIP,
+      // agency, roles and moderation fields remain server-managed.
+      allow create: if isOwner(uid) && validProfile(request.resource.data);
+      allow update: if isOwner(uid) &&
+        request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['displayName', 'username', 'bio', 'country', 'avatar']) &&
+        request.resource.data.displayName is string &&
+        request.resource.data.displayName.size() <= 30 &&
+        request.resource.data.username is string &&
+        request.resource.data.username.size() <= 20 &&
+        request.resource.data.bio is string &&
+        request.resource.data.bio.size() <= 120 &&
+        request.resource.data.country is string &&
+        request.resource.data.country.size() <= 40 &&
+        request.resource.data.avatar in ['👤', '🌟', '🎤', '🌹', '👑', '💎'];
+      allow delete: if false;
     }
 
     match /rooms/{roomId} {
       allow read: if signedIn();
-      // Room creation, membership, moderation and status changes must use
-      // trusted Cloud Functions, not client-side writes.
       allow create, update, delete: if false;
     }
-
     match /rooms/{roomId}/messages/{messageId} {
       allow read: if signedIn();
       allow create, update, delete: if false;
     }
-
     match /giftEvents/{eventId} {
       allow read: if signedIn();
       allow write: if false;
     }
-
     match /walletLedger/{entryId} {
-      allow read: if signedIn() &&
-        resource.data.uid == request.auth.uid;
+      allow read: if signedIn() && resource.data.uid == request.auth.uid;
       allow write: if false;
     }
-
     match /withdrawalRequests/{requestId} {
-      allow read: if signedIn() &&
-        resource.data.uid == request.auth.uid;
+      allow read: if signedIn() && resource.data.uid == request.auth.uid;
       allow write: if false;
     }
-
     match /{document=**} {
       allow read, write: if false;
     }
