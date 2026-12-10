@@ -162,6 +162,7 @@ button:focus-visible{outline:2px solid #ffe0a0;outline-offset:3px}
 #roomsettings,#gifts,#chat,#hostpanel{border-radius:20px}
 @media(max-width:360px){.room-cover{padding:18px 14px}.room-cover h2{font-size:20px}.member-seats{gap:6px}.member-seats .seat{min-height:76px}.seat .avatar{width:39px;height:39px}.room-quick-actions button{font-size:9px}}
 
+.party-cover-preview{height:145px;border:1px dashed #8296bd88;border-radius:16px;margin:10px 0 16px;display:grid;place-content:center;text-align:center;color:var(--gold);font-size:34px;background:linear-gradient(135deg,#263656,#171d35);background-size:cover;background-position:center}
 </style></head>
 <body>
 <div id="authGate">
@@ -183,6 +184,7 @@ button:focus-visible{outline:2px solid #ffe0a0;outline-offset:3px}
 <main>
 <section id="home"><h1>Welcome to MR Dubai</h1><p>Meet friends, join a room and enjoy the community.</p>
 <div class="hero"><h2>Your room. Your family.</h2><p>Meet friends, join trending rooms and enjoy the MR Dubai community.</p></div>
+ <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:12px"><div><b class="gold">Create a Party Room</b><p style="margin:5px 0 0">Choose a cover, welcome message and room size.</p></div><button class="btn" onclick="show('partySetup')">＋ Create</button></div>
 <div class="feature-strip">
 <button class="feature-tile" onclick="show('trending',document.querySelector('[data-nav=trending]'))"><strong>🔥</strong>Trending</button>
 <button class="feature-tile" onclick="show('bag',document.querySelector('[data-nav=bag]'))"><strong>🎒</strong>My Bag</button>
@@ -210,6 +212,19 @@ button:focus-visible{outline:2px solid #ffe0a0;outline-offset:3px}
 <div class="roomcard"><strong>15</strong><h3>15 Seat Room</h3><div class="room-meta">1 owner + 14 members</div><button class="btn2" onclick="enterRoom(15)">Enter Room</button></div>
 <div class="roomcard"><strong>16</strong><h3>16 Seat Room</h3><div class="room-meta">1 owner + 15 members</div><button class="btn2" onclick="enterRoom(16)">Enter Room</button></div>
 </div></section>
+<section id="partySetup" class="hidden">
+ <div class="room-top"><button class="roundbtn" onclick="show('home')">‹</button><div class="room-info"><h2>Create Party Room</h2><small>Set up your community room</small></div></div>
+ <div class="card">
+  <label class="gold" for="partyCover">Room cover photo</label>
+  <input id="partyCover" class="login-field" type="file" accept="image/*" onchange="previewPartyCover(this)">
+  <div id="partyCoverPreview" class="party-cover-preview">✦<small>Cover preview</small></div>
+  <label class="gold" for="partyName">Room name</label><input id="partyName" class="login-field" maxlength="40" placeholder="MR Dubai Family">
+  <label class="gold" for="partyWelcome">Welcome message</label><textarea id="partyWelcome" class="login-field" maxlength="120" rows="3" placeholder="Welcome! Be kind and respect everyone."></textarea>
+  <label class="gold" for="partySeats">Room size</label><select id="partySeats" class="login-field"><option>4</option><option selected>5</option><option>8</option><option>10</option><option>12</option><option>15</option><option>16</option></select>
+  <p class="muted">Local preview only. Audio/video broadcasting and public access are not connected.</p>
+  <button class="btn" style="width:100%" onclick="createPartyPreview()">Create Room Preview</button><p id="partyCreateStatus" class="muted" aria-live="polite"></p>
+ </div>
+</section>
 <section id="party" class="hidden">
 <div class="room-top"><button class="roundbtn" onclick="show('home',document.querySelectorAll('nav button')[0])">‹</button><div class="room-info"><h2 id="roomtitle">4 Seat Party</h2><small>MR DUBAI LIVE • ROOM ID: 6629923</small></div><div class="room-stats"><span class="stat-pill">🟢 <b id="viewerCount">1</b></span><button class="roundbtn" onclick="togglePanel('roomsettings')">⚙</button></div></div>
 <div class="room-cover"><div class="room-cover-glow">✦</div><div class="room-cover-kicker">WELCOME TO</div><h2>MR DUBAI FAMILY</h2><p id="roomAnnouncement">Good vibes • Respect everyone • Enjoy together</p><div class="room-cover-tags"><span>🎙 AUDIO PARTY</span><span>👑 OWNER HOST</span><span>🌐 GLOBAL</span></div></div>
@@ -324,11 +339,29 @@ button:focus-visible{outline:2px solid #ffe0a0;outline-offset:3px}
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
 let count=4,joined=false,muted=true,coins=1000,seatState=[],roomsVisited=0,giftsSent=0;
-function show(id,el){['home','trending','party','bag','wallet','profile','vip','reward','rank','games','store','medal','invite','agency','help','tasks'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));const navButton=el||document.querySelector('[data-nav="'+id+'"]');if(navButton)navButton.classList.add('active');if(id==='profile'){refreshProfileStats();renderVipLevels()}if(id==='vip'){renderVipMirror()}if(id==='wallet'){document.getElementById('walletbal').textContent=coins.toLocaleString();walletTab('coins')}}
+function show(id,el){['home','partySetup','trending','party','bag','wallet','profile','vip','reward','rank','games','store','medal','invite','agency','help','tasks'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));const navButton=el||document.querySelector('[data-nav="'+id+'"]');if(navButton)navButton.classList.add('active');if(id==='profile'){refreshProfileStats();renderVipLevels()}if(id==='vip'){renderVipMirror()}if(id==='wallet'){document.getElementById('walletbal').textContent=coins.toLocaleString();walletTab('coins')}}
 const defaultRoomSettings={theme:'royal',topic:'',privateRoom:false,approveSeats:true,allowMic:true,allowChat:true,allowGifts:true};
 let roomSettings={...defaultRoomSettings};
 function loadRoomSettings(){try{const saved=JSON.parse(localStorage.getItem('mrdubai_room_settings')||'null');if(saved)roomSettings={...defaultRoomSettings,...saved}}catch(e){roomSettings={...defaultRoomSettings}}}
 function applyRoomSettings(){document.getElementById('roomTheme').value=roomSettings.theme;document.getElementById('roomTopic').value=roomSettings.topic;['privateRoom','approveSeats','allowMic','allowChat','allowGifts'].forEach(k=>document.getElementById(k).checked=!!roomSettings[k]);setRoomTheme(roomSettings.theme);document.querySelector('.room-banner span').textContent=roomSettings.topic||'Be kind • Respect everyone';const ann=document.getElementById('roomAnnouncement');if(ann)ann.textContent=roomSettings.topic||'Good vibes • Respect everyone • Enjoy together';document.querySelectorAll('.controls button').forEach((b,i)=>{if(i===0)b.disabled=!roomSettings.allowMic;if(i===1)b.disabled=!roomSettings.allowGifts;if(i===2)b.disabled=!roomSettings.allowChat});}
+let partyCoverData='';
+function previewPartyCover(input){
+ const file=input.files&&input.files[0]; if(!file)return;
+ if(!file.type.startsWith('image/')){document.getElementById('partyCreateStatus').textContent='Please choose an image file.';return}
+ if(file.size>3*1024*1024){document.getElementById('partyCreateStatus').textContent='Please choose an image under 3 MB.';input.value='';return}
+ const reader=new FileReader();reader.onload=()=>{partyCoverData=String(reader.result||'');const box=document.getElementById('partyCoverPreview');box.style.backgroundImage='url("'+partyCoverData+'")';box.textContent='';};reader.readAsDataURL(file);
+}
+function createPartyPreview(){
+ const name=document.getElementById('partyName').value.trim()||'MR Dubai Family';
+ const welcome=document.getElementById('partyWelcome').value.trim()||'Welcome! Be kind and respect everyone.';
+ const seats=Number(document.getElementById('partySeats').value)||5;
+ enterRoom(seats);
+ document.getElementById('roomtitle').textContent=name+' • '+seats+' Seats';
+ document.getElementById('roomAnnouncement').textContent=welcome;
+ const cover=document.querySelector('.room-cover');
+ if(cover&&partyCoverData){cover.style.backgroundImage='linear-gradient(90deg,#10182bd9,#10182b88),url("'+partyCoverData+'")';cover.style.backgroundSize='cover';cover.style.backgroundPosition='center'}
+ document.getElementById('partyCreateStatus').textContent='Local room preview opened. It is not broadcasting live.';
+}
 function enterRoom(n){roomsVisited++;count=n;joined=false;muted=true;seatState=Array(n).fill(null);document.getElementById('roomtitle').textContent=n+' Seat Party';document.getElementById('seatCountLabel').textContent='1 / '+n+' SEATS';document.getElementById('mic').innerHTML='<span>🎙</span>Mic Off';document.getElementById('mic').classList.remove('active');['gifts','chat','hostpanel','roomsettings'].forEach(x=>document.getElementById(x).classList.add('hidden'));renderSeats();loadRoomSettings();applyRoomSettings();show('party',document.querySelector('[data-nav=party]'));document.getElementById('status').textContent='Seat 1 is reserved for the room owner. Tap an available member seat to join this local preview.'}
 function makeSeat(i){const owner=i===0;const v=seatState[i];const d=document.createElement('button');d.type='button';d.className='seat'+(owner?' owner-seat':'')+(v?' taken':'')+(v==='You'?' mine':'');const label=owner?(document.getElementById('profileName')?.textContent||'Room Owner'):(v||'Open Seat');d.innerHTML='<div class="avatar">'+(owner?'👑':(v?'👤':'＋'))+'</div><span></span>'+(owner?'<small>ROOM OWNER</small>':(v?'<small>MEMBER</small>':'<small>TAP TO JOIN</small>'));d.querySelector('span').textContent=label;d.disabled=owner||!!v;d.onclick=()=>{if(!owner&&!v)join(i);else document.getElementById('status').textContent='This seat is already occupied.'};return d}
 function renderSeats(){const s=document.getElementById('seats');s.innerHTML='';s.classList.toggle('owner-five',count===5);const ownerRow=document.createElement('div');ownerRow.className='owner-seat-row';ownerRow.appendChild(makeSeat(0));s.appendChild(ownerRow);const members=document.createElement('div');members.className='member-seats';for(let i=1;i<count;i++)members.appendChild(makeSeat(i));s.appendChild(members);const occupied=1+seatState.filter(Boolean).length;const label=document.getElementById('seatCountLabel');if(label)label.textContent=occupied+' / '+count+' SEATS';const announcement=document.getElementById('roomAnnouncement');if(announcement)announcement.textContent=roomSettings.topic||'Good vibes • Respect everyone • Enjoy together';renderAdmin()}
