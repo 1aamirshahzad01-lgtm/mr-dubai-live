@@ -44,6 +44,40 @@ async function ensureUser(uid) {
   return ref;
 }
 
+
+exports.bootstrapUser = onCall(async (request) => {
+  const uid = requireUser(request);
+  const userRef = await ensureUser(uid);
+  const snap = await userRef.get();
+  const data = snap.data() || {};
+  return {
+    uid,
+    displayName: cleanText(data.displayName, 40) || "MR Dubai Member",
+    username: cleanText(data.username, 24),
+    bio: cleanText(data.bio, 160),
+    country: cleanText(data.country, 56),
+    avatar: cleanText(data.avatar, 8) || "👤"
+  };
+});
+
+exports.updateMyProfile = onCall(async (request) => {
+  const uid = requireUser(request);
+  const displayName = cleanText(request.data?.displayName, 40) || "MR Dubai Member";
+  const username = cleanText(request.data?.username, 24).replace(/[^a-zA-Z0-9_]/g, "");
+  const bio = cleanText(request.data?.bio, 160);
+  const country = cleanText(request.data?.country, 56);
+  const avatar = cleanText(request.data?.avatar, 8) || "👤";
+  if (username.length > 0 && username.length < 3) {
+    throw new HttpsError("invalid-argument", "Username must be at least 3 characters.");
+  }
+  const userRef = await ensureUser(uid);
+  await userRef.set({
+    displayName, username, bio, country, avatar,
+    updatedAt: FieldValue.serverTimestamp()
+  }, { merge: true });
+  return { success: true, displayName, username, bio, country, avatar };
+});
+
 exports.createRoom = onCall(async (request) => {
   const uid = requireUser(request);
   const title = cleanText(request.data?.title, 60);
