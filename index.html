@@ -315,6 +315,9 @@ button:focus-visible{outline:2px solid #ffe0a0;outline-offset:3px}
 #seats>.member-seats>.seat small{font-size:6px!important;line-height:1!important;letter-spacing:0!important;white-space:nowrap!important}
 #seats>.member-seats>.seat:disabled{opacity:1!important}
 @media(max-width:390px){#seats>.member-seats{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:11px 3px!important}#seats>.member-seats>.seat{max-width:52px!important;height:59px!important;min-height:59px!important}#seats>.member-seats>.seat .avatar{width:27px!important;height:27px!important;flex-basis:27px!important}}
+
+#profile #profilePreferences .account-logout-row{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12)}
+#profile #profilePreferences #logoutStatus{margin:8px 0 0}
 </style></head>
 <body>
 <div id="authGate">
@@ -466,7 +469,7 @@ button:focus-visible{outline:2px solid #ffe0a0;outline-offset:3px}
 <div class="preference-row"><div><b>Allow friend requests</b><small>Receive requests from community members</small></div><label class="switch"><input type="checkbox" data-pref="friendRequests" checked><span></span></label></div>
 <div class="preference-row"><div><b>Profile language</b><small>Preferred app display language</small></div><select class="preference-select" data-pref="profileLanguage"><option>English</option><option>اردو</option><option>العربية</option></select></div>
 <div class="preference-row"><div><b>Profile activity notifications</b><small>Updates about followers and profile visits</small></div><label class="switch"><input type="checkbox" data-pref="profileAlerts" checked><span></span></label></div>
-<button class="btn settings-save" onclick="savePreferenceGroup('profilePreferences','profilePreferenceStatus')">Save Profile Settings</button><div id="profilePreferenceStatus" class="preference-status" aria-live="polite"></div></div>
+<button class="btn settings-save" onclick="savePreferenceGroup('profilePreferences','profilePreferenceStatus')">Save Profile Settings</button><div id="profilePreferenceStatus" class="preference-status" aria-live="polite"></div><div class="preference-row account-logout-row"><div><b>Account actions</b><small>Sign out of your MR Dubai Live account</small></div></div><button class="btn" style="width:100%;background:linear-gradient(110deg,#ffb2b2,#d95b68);color:#2b1018" onclick="confirmLogout()">Logout</button><p id="logoutStatus" class="muted" aria-live="polite">You can sign out of your account here.</p></div>
 <div class="me-balance-row">
  <button class="me-balance coins-balance" onclick="show('wallet')"><small>Coins</small><b id="profileCoins">1,000</b><span>🪙</span></button>
  <button class="me-balance points-balance" onclick="show('wallet')"><small>Points</small><b>0</b><span>💎</span></button>
@@ -509,7 +512,7 @@ button:focus-visible{outline:2px solid #ffe0a0;outline-offset:3px}
 <div class="me-section"><h3>About MR Dubai Live</h3>
 <div class="adminrow"><span>App name</span><b>MR Dubai Live</b></div><div class="adminrow"><span>App version</span><b>1.0 Preview</b></div><div class="adminrow"><span>Platform</span><b>Web app / Android-ready project</b></div><div class="adminrow"><span>License number</span><b>Not issued</b></div>
 <p class="muted">An official license number can only be displayed after the relevant registration is completed. This preview does not claim to hold a license.</p></div>
-<div class="me-section"><h3>Account actions</h3><button class="btn" style="width:100%;background:linear-gradient(110deg,#ffb2b2,#d95b68);color:#2b1018" onclick="confirmLogout()">Logout</button><p id="logoutStatus" class="muted" aria-live="polite">You can sign out of your account here.</p></div>
+
 </section>
 <section id="vip" class="hidden"><button class="btn2 me-back" onclick="show('profile')">← Back to Me</button><h1>👑 VIP 1 Folder</h1><p class="muted">VIP levels, badges, entry effects, gift packs and daily demo return rewards.</p><div class="vip-grid" id="vipLevelsMirror"></div><div class="me-section"><h3>Daily VIP Return Reward</h3><p id="vipMirrorReward" class="muted">Select a VIP level to preview its reward.</p><button class="btn" onclick="show('profile');document.getElementById('claimVipDaily').click()">Claim Daily Demo Reward</button></div><div class="me-section"><h3>VIP Entry & Badge Preview</h3><span class="vip-entry">👑 VIP ENTRY</span><span class="vip-badge">V1</span><p class="muted">VIP gift pack and entry badge preview is available on the Me page.</p></div></section>
 <section id="reward" class="hidden"><button class="btn2 me-back" onclick="show('profile')">← Back to Me</button><h1>🎁 Reward Center</h1><div class="me-section"><h3>Daily Check-in</h3><p class="muted">Demo daily check-in reward: 100 test coins.</p><button class="btn" onclick="demoFeatureReward('Daily check-in',100)">Claim Demo Reward</button></div><div class="me-section"><h3>VIP Return Reward</h3><p class="muted">Open VIP Club to preview VIP 1–10 daily rewards.</p><button class="btn2" onclick="show('vip')">Open VIP Club</button></div></section>
