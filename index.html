@@ -460,7 +460,7 @@ button:focus-visible{outline:2px solid #ffe0a0;outline-offset:3px}
  <div class="me-profile-toolbar"><b>Me</b><button class="me-icon-btn" onclick="show('settings')">⚙</button></div>
  <div class="me-profile-identity">
   <button type="button" id="profileAvatarButton" class="profile-avatar profile-avatar-button" onclick="document.getElementById('profilePhotoInput').click()" aria-label="Upload profile photo"><span id="profileAvatarFallback">👤</span><img id="profileAvatarImage" class="profile-avatar-image hidden" alt="Profile photo"><small>＋ Photo</small></button>
-  <div class="me-profile-name"><h2 id="profileName">MR Dubai Member</h2><div class="me-profile-id">✦ LV 1 &nbsp; ID 6629923</div><div class="me-profile-family">🇦🇪 MR Dubai Family</div></div>
+  <div class="me-profile-name"><h2 id="profileName">MR Dubai Member</h2><div class="me-profile-id">✦ LV 1 &nbsp; ID <span id="profileMemberId">—</span></div><div class="me-profile-family">🇦🇪 MR Dubai Family</div></div>
   <button class="me-profile-edit" aria-label="Profile settings" onclick="document.getElementById('profilePreferences').classList.toggle('hidden');document.getElementById('profilePreferences').scrollIntoView({behavior:'smooth',block:'nearest'})">›</button>
  </div>
  <div class="me-social-stats">
@@ -569,7 +569,7 @@ function createPartyPreview(){
  document.getElementById('partyCreateStatus').textContent='Local room preview opened. It is not broadcasting live.';
 }
 async function enterRoom(n){roomsVisited++;activeRoomId='mr-dubai-family-'+n+'-seats';if(roomSeatsUnsubscribe){roomSeatsUnsubscribe();roomSeatsUnsubscribe=null}count=n;joined=false;muted=true;seatState=Array(n).fill(null);document.getElementById('roomtitle').textContent=n+' Seat Party';document.getElementById('seatCountLabel').textContent='1 / '+n+' SEATS';document.getElementById('mic').innerHTML='<span>🎙</span>Mic Off';document.getElementById('mic').classList.remove('active');['gifts','hostpanel','roomsettings'].forEach(x=>document.getElementById(x).classList.add('hidden'));renderSeats();subscribeRoomSeats();loadPreferenceGroups();show('party',document.querySelector('[data-nav=party]'));document.getElementById('status').textContent='Loading your room settings…';await loadSavedRoomSettings();subscribeRoomChat();document.getElementById('status').textContent='Room ready. Tap an available member seat to join.'}
-function makeSeat(i){const owner=i===0;const v=seatState[i];const d=document.createElement('button');d.type='button';d.className='seat'+(owner?' owner-seat':'')+(v?' taken':'')+(v==='You'?' mine':'');const label=owner?(document.getElementById('profileName')?.textContent||'Room Owner'):(v||'Open Seat');d.innerHTML='<div class="avatar">'+(owner?'👑':(v?'👤':'＋'))+'</div><span></span>'+(owner?'<small>ROOM OWNER</small>':(v?'<small>MEMBER</small>':'<small>TAP TO JOIN</small>'));d.querySelector('span').textContent=label;d.disabled=owner||!!v;d.onclick=()=>{if(!owner&&!v)join(i);else document.getElementById('status').textContent='This seat is already occupied.'};return d}
+function makeSeat(i){const owner=i===0;const v=seatState[i];const user=window.mrDubaiCurrentUser&&window.mrDubaiCurrentUser();const profile=owner?{name:document.getElementById('profileName')?.textContent||'Room Owner',memberId:document.getElementById('profileMemberId')?.textContent||'',photo:profilePhotoData,avatar:document.getElementById('editAvatar')?.value||'👤'}:v;const d=document.createElement('button');d.type='button';d.className='seat'+(owner?' owner-seat':'')+(v?' taken':'')+(v&&v.uid===user?.uid?' mine':'');const label=owner?profile.name:(v?(v.name||'Member'):'Open Seat');const avatar=d.querySelector?.('.avatar');d.innerHTML='<div class="avatar"></div><span></span>'+(owner?'<small>ROOM OWNER</small>':(v?'<small>MEMBER</small>':'<small>TAP TO JOIN</small>'));const pic=d.querySelector('.avatar');if(profile.photo){const im=document.createElement('img');im.src=profile.photo;im.alt='';im.style.cssText='width:100%;height:100%;object-fit:cover;border-radius:50%';pic.appendChild(im)}else pic.textContent=owner? '👑':(v?(v.avatar||'👤'):'＋');const text=d.querySelector('span');text.textContent=label+(profile.memberId?' • ID '+profile.memberId:(v&&v.memberId?' • ID '+v.memberId:''));d.disabled=owner||!!v;d.onclick=()=>{if(!owner&&!v)join(i);else document.getElementById('status').textContent='This seat is already occupied.'};return d}
 function renderSeats(){const root=document.getElementById('seats');if(!root)return;root.innerHTML='';const ownerRow=document.createElement('div');ownerRow.className='owner-seat-row';ownerRow.appendChild(makeSeat(0));root.appendChild(ownerRow);const members=document.createElement('div');members.className='member-seats';let rowSizes=[];if(count===16)rowSizes=[2,3,5,5];else{let remaining=count-1;while(remaining>0){const n=Math.min(5,remaining);rowSizes.push(n);remaining-=n}}let index=1;rowSizes.forEach(size=>{const row=document.createElement('div');row.className='seat-row';for(let j=0;j<size&&index<count;j++,index++)row.appendChild(makeSeat(index));members.appendChild(row)});root.appendChild(members);const occupied=1+seatState.filter(Boolean).length;const label=document.getElementById('seatCountLabel');if(label)label.textContent=occupied+' / '+count+' SEATS';const announcement=document.getElementById('roomAnnouncement');if(announcement)announcement.textContent=roomSettings.topic||'Good vibes • Respect everyone • Enjoy together';renderAdmin()}
 async function join(i){
  const status=document.getElementById("status"),user=window.mrDubaiCurrentUser&&window.mrDubaiCurrentUser();
@@ -585,12 +585,12 @@ async function join(i){
   await firebase.firestore().runTransaction(async tx=>{
    const snap=await tx.get(ref);
    if(snap.exists)throw new Error("This seat is already occupied. Please choose another.");
-   tx.set(ref,{uid:user.uid,name:(document.getElementById("profileName")?.textContent||user.displayName||"Member").trim().slice(0,30)||"Member",seatIndex:i,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+   const profileSnap=await tx.get(firebase.firestore().collection("users").doc(user.uid));const p=profileSnap.exists?profileSnap.data():{};tx.set(ref,{uid:user.uid,name:(p.displayName||user.displayName||"Member").trim().slice(0,30)||"Member",memberId:p.memberId||"",avatar:p.avatar||"👤",profilePhoto:p.profilePhoto||"",seatIndex:i,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
   });
   joined=true;status.textContent="✓ You joined seat "+i+". Your seat is now reserved.";
  }catch(e){status.textContent="Seat not joined: "+friendlyAuthError(e);if(btn)btn.disabled=false;}
 }
-function subscribeRoomSeats(){const user=window.mrDubaiCurrentUser&&window.mrDubaiCurrentUser();if(!user)return;roomSeatsUnsubscribe=firebase.firestore().collection('rooms').doc(activeRoomId).collection('seats').onSnapshot(snapshot=>{seatState=Array(count).fill(null);joined=false;snapshot.forEach(doc=>{const d=doc.data(),i=Number(d.seatIndex);if(i>0&&i<count){seatState[i]=d.uid===user.uid?'You':(d.name||'Member');if(d.uid===user.uid)joined=true}});renderSeats()},error=>{document.getElementById('status').textContent='Live seats unavailable: '+friendlyAuthError(error)})}
+function subscribeRoomSeats(){const user=window.mrDubaiCurrentUser&&window.mrDubaiCurrentUser();if(!user)return;roomSeatsUnsubscribe=firebase.firestore().collection('rooms').doc(activeRoomId).collection('seats').onSnapshot(snapshot=>{seatState=Array(count).fill(null);joined=false;snapshot.forEach(doc=>{const d=doc.data(),i=Number(d.seatIndex);if(i>0&&i<count){seatState[i]={uid:d.uid,name:d.name||'Member',memberId:d.memberId||'',avatar:d.avatar||'👤',photo:d.profilePhoto||''};if(d.uid===user.uid)joined=true}});renderSeats()},error=>{document.getElementById('status').textContent='Live seats unavailable: '+friendlyAuthError(error)})}
 async function leaveRoom(){const user=window.mrDubaiCurrentUser&&window.mrDubaiCurrentUser();if(user){try{const ref=firebase.firestore().collection('rooms').doc(activeRoomId).collection('seats');const snap=await ref.where('uid','==',user.uid).get();const batch=firebase.firestore().batch();snap.forEach(doc=>batch.delete(doc.ref));await batch.commit()}catch(e){document.getElementById('status').textContent='Could not leave seat: '+friendlyAuthError(e);return}}if(roomSeatsUnsubscribe){roomSeatsUnsubscribe();roomSeatsUnsubscribe=null}if(roomChatUnsubscribe){roomChatUnsubscribe();roomChatUnsubscribe=null}joined=false;show('partySetup')}
 function renderAdmin(){let a=document.getElementById('adminlist');if(!a)return;a.innerHTML='';seatState.forEach((v,i)=>{if(!v)return;let row=document.createElement('div');row.className='adminrow';let label=document.createElement('span');label.textContent='Seat '+(i+1)+' • '+v;row.appendChild(label);if(v!=='You'){let b=document.createElement('button');b.className='btn2';b.textContent='Remove';b.onclick=()=>{seatState[i]=null;renderSeats();document.getElementById('status').textContent='Removed demo occupant from Seat '+(i+1)+'.'};row.appendChild(b)}else{let tag=document.createElement('span');tag.className='gold';tag.textContent='Owner';row.appendChild(tag)}a.appendChild(row)})}
 function micToggle(){if(!roomSettings.allowMic){document.getElementById('status').textContent='The room owner has disabled member microphones.';return}muted=!muted;let b=document.getElementById('mic');b.innerHTML=muted?'<span>🎙</span>Mic Off':'<span>🎙</span>Mic On';b.classList.toggle('active',!muted);document.getElementById('status').textContent=muted?'Demo microphone control is off.':'Demo mic button is on; live audio is not connected.'}
@@ -702,20 +702,36 @@ try {
   const passwordValue=()=>document.getElementById("authPassword").value;
   async function finishSignIn(user){
     currentFirebaseUser=user;
+    authReady=false;
     setAuthStatus("Signed in. Preparing your secure profile…");
     const userRef=db.collection("users").doc(user.uid);
     let snap=await userRef.get();
     if(!snap.exists){
-      await userRef.set({displayName:user.displayName||"MR Dubai Member",username:"",bio:"",country:"",avatar:"👤"});
+      await userRef.set({displayName:user.displayName||"MR Dubai Member",username:"",bio:"",country:"",avatar:"👤"},{merge:true});
       snap=await userRef.get();
     }
-    const data=snap.exists?snap.data():{};
-    if(data.displayName)document.getElementById("editName").value=data.displayName;
-    if(data.username)document.getElementById("editUsername").value=data.username;
-    if(data.bio)document.getElementById("editBio").value=data.bio;
-    if(data.country)document.getElementById("editCountry").value=data.country;
-    if(data.avatar)document.getElementById("editAvatar").value=data.avatar;
-    profilePhotoData=data.profilePhoto||"";applyProfile({name:data.displayName||user.displayName||"MR Dubai Member",username:data.username||"",bio:data.bio||"",country:data.country||"",avatar:data.avatar||"👤",profilePhoto:profilePhotoData});
+    let data=snap.exists?snap.data():{};
+    if(!data.memberId){
+      await db.runTransaction(async tx=>{
+        const latest=await tx.get(userRef);
+        if(latest.exists&&latest.data().memberId)return;
+        const counterRef=db.collection("appMeta").doc("memberCounter");
+        const counter=await tx.get(counterRef);
+        const next=(counter.exists?Number(counter.data().lastId)||1000000:1000000)+1;
+        tx.set(counterRef,{lastId:next},{merge:true});
+        tx.set(userRef,{memberId:String(next)},{merge:true});
+      });
+      snap=await userRef.get();data=snap.exists?snap.data():data;
+    }
+    document.getElementById("editName").value=data.displayName||user.displayName||"MR Dubai Member";
+    document.getElementById("editUsername").value=data.username||"";
+    document.getElementById("editBio").value=data.bio||"";
+    document.getElementById("editCountry").value=data.country||"";
+    document.getElementById("editAvatar").value=data.avatar||"👤";
+    profilePhotoData=data.profilePhoto||"";
+    profilePhotoPending="";
+    applyProfile({name:data.displayName||user.displayName||"MR Dubai Member",username:data.username||"",bio:data.bio||"",country:data.country||"",avatar:data.avatar||"👤",profilePhoto:profilePhotoData});
+    const idEl=document.getElementById("profileMemberId");if(idEl)idEl.textContent=data.memberId||"—";
     loadPreferenceGroups(data.preferences||{});
     loadRoomSettings(data.roomSettings||null);
     applyRoomSettings();
@@ -757,28 +773,35 @@ function friendlyAuthError(e){
 
 async function previewProfilePhoto(input){
  const file=input.files&&input.files[0];if(!file)return;
- if(!file.type.startsWith("image/")){document.getElementById("profileMessage").textContent="Please choose an image file.";return}
- if(file.size>10*1024*1024){document.getElementById("profileMessage").textContent="Choose a photo smaller than 10 MB.";input.value="";return}
+ const status=document.getElementById("profileMessage");
+ if(!file.type.startsWith("image/")){status.textContent="Please choose an image file.";input.value="";return}
+ if(file.size>10*1024*1024){status.textContent="Choose a photo smaller than 10 MB.";input.value="";return}
  try{
   const raw=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});
   const img=await new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=reject;image.src=raw});
-  const size=320,scale=Math.min(size/img.width,size/img.height,1),canvas=document.createElement("canvas");canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
-  profilePhotoPending=canvas.toDataURL("image/jpeg",0.76);
-  applyProfile({name:document.getElementById("editName").value||document.getElementById("profileName").textContent,username:document.getElementById("editUsername").value,bio:document.getElementById("editBio").value,country:document.getElementById("editCountry").value,avatar:document.getElementById("editAvatar").value,profilePhoto:profilePhotoPending});
-  document.getElementById("profileMessage").textContent="Photo preview ready. Press Save Profile to keep it.";
- }catch(e){document.getElementById("profileMessage").textContent="Could not read this photo. Please choose another."}
+  const size=240,scale=Math.min(size/img.width,size/img.height,1),canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+  profilePhotoPending=canvas.toDataURL("image/jpeg",0.62);
+  const data={name:document.getElementById("editName").value||document.getElementById("profileName").textContent,username:document.getElementById("editUsername").value,bio:document.getElementById("editBio").value,country:document.getElementById("editCountry").value,avatar:document.getElementById("editAvatar").value,profilePhoto:profilePhotoPending};
+  applyProfile(data);
+  status.textContent="Photo preview ready. Press Save Profile to save it to your account.";
+ }catch(e){status.textContent="Could not read this photo. Please choose another."}
 }
 async function saveProfile(){
  if(profileSaveBusy)return;
  const user=window.mrDubaiCurrentUser&&window.mrDubaiCurrentUser();
  if(!user){document.getElementById("profileMessage").textContent="Please sign in first.";return}
+ const status=document.getElementById("profileMessage");
  const data={displayName:document.getElementById("editName").value.trim()||"MR Dubai Member",username:document.getElementById("editUsername").value.trim(),bio:document.getElementById("editBio").value.trim(),country:document.getElementById("editCountry").value.trim(),avatar:document.getElementById("editAvatar").value,profilePhoto:profilePhotoPending||profilePhotoData||""};
- profileSaveBusy=true;document.getElementById("profileMessage").textContent="Saving securely…";
+ if(data.profilePhoto.length>700000){status.textContent="Photo is too large to save. Please choose a smaller image.";return}
+ profileSaveBusy=true;status.textContent="Saving securely…";
  try{
   await firebase.firestore().collection("users").doc(user.uid).set(data,{merge:true});
-  profilePhotoData=data.profilePhoto;profilePhotoPending="";applyProfile({name:data.displayName,username:data.username,bio:data.bio,country:data.country,avatar:data.avatar,profilePhoto:data.profilePhoto});
-  document.getElementById("profileMessage").textContent="Profile saved to your Firebase account.";
- }catch(e){document.getElementById("profileMessage").textContent="Profile save failed: "+friendlyAuthError(e)}
+  profilePhotoData=data.profilePhoto;profilePhotoPending="";
+  applyProfile({name:data.displayName,username:data.username,bio:data.bio,country:data.country,avatar:data.avatar,profilePhoto:profilePhotoData});
+  const idSnap=await firebase.firestore().collection("users").doc(user.uid).get();
+  const idEl=document.getElementById("profileMemberId");if(idEl&&idSnap.exists)idEl.textContent=idSnap.data().memberId||"—";
+  status.textContent="✓ Profile and photo saved to your Firebase account.";
+ }catch(e){status.textContent="Profile save failed: "+friendlyAuthError(e)}
  finally{profileSaveBusy=false}
 }
 
