@@ -323,19 +323,18 @@ button:focus-visible{outline:2px solid #ffe0a0;outline-offset:3px}
 
 .settings-menu{display:flex;flex-direction:column;gap:9px;margin:16px 0 30px}.settings-menu-row{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;padding:16px 17px;border:1px solid #7185aa44;border-radius:15px;background:linear-gradient(120deg,#1a2943,#211a36);color:#f7f2e8;font-size:15px;font-weight:650}.settings-menu-row b{font-size:24px;color:#f2d48c}.settings-detail{padding:12px 14px;margin:-3px 0 6px;border:1px solid #7185aa33;border-radius:13px;background:#101a2d}.settings-logout{background:linear-gradient(110deg,#ffb2b2,#d95b68);color:#2b1018}.settings-logout b{color:#2b1018}
 
-/* MR DUBAI LIVE full-screen intro */
-#mrDubaiSplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#10091d;color:#fff9ef;font-family:Arial,sans-serif}
+/* MR DUBAI LIVE full-screen intro — high-contrast text fallback */
+#mrDubaiSplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 32%,#49306d 0%,#1c102f 48%,#080510 100%);color:#fff;font-family:Arial,sans-serif}
 #mrDubaiSplash .splash-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;filter:brightness(.68)}
-#mrDubaiSplash:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,5,20,.16),rgba(10,5,20,.42) 42%,rgba(10,5,20,.94))}
-#mrDubaiSplash .splash-copy{position:relative;z-index:1;text-align:center;width:min(92%,560px);padding:28px 18px;text-shadow:0 2px 12px #000}
-#mrDubaiSplash .splash-brand{font-size:clamp(29px,8vw,54px);font-weight:900;letter-spacing:1.5px;color:#ffe4a0}
-#mrDubaiSplash .splash-tag{font-size:clamp(15px,4vw,22px);font-weight:800;letter-spacing:3px;margin:9px 0 28px}
-#mrDubaiSplash .splash-role{font-size:14px;line-height:1.9;font-weight:700}
-#mrDubaiSplash .splash-timer{font-size:13px;color:#ffe4a0;margin-top:24px}
-#mrDubaiSplash .splash-skip{position:absolute;z-index:2;top:max(18px,env(safe-area-inset-top));right:18px;border:1px solid #f4d58b;border-radius:22px;padding:10px 17px;background:#21152dcc;color:#fff;font-weight:800}
+#mrDubaiSplash:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,2,12,.25),rgba(8,3,18,.55) 45%,rgba(5,2,12,.94))}
+#mrDubaiSplash .splash-copy{position:relative;z-index:1;text-align:center;width:min(94%,620px);padding:34px 20px 38px;border:2px solid rgba(255,220,145,.85);border-radius:26px;background:linear-gradient(145deg,rgba(21,12,38,.9),rgba(8,5,18,.88));box-shadow:0 0 35px rgba(255,190,80,.25),inset 0 0 22px rgba(255,220,145,.08);text-shadow:0 3px 8px #000}
+#mrDubaiSplash .splash-brand{font-size:clamp(35px,10vw,66px);font-weight:1000;line-height:1.12;letter-spacing:1.2px;color:#ffe5a3;-webkit-text-stroke:.7px #6c4210;text-shadow:0 3px 0 #7b4a12,0 6px 18px #000,0 0 22px rgba(255,205,105,.55)}
+#mrDubaiSplash .splash-tag{display:inline-block;font-size:clamp(18px,5vw,28px);font-weight:1000;letter-spacing:3px;margin:17px 0 30px;padding:8px 17px;border-radius:30px;color:#20122c;background:linear-gradient(90deg,#f6c96d,#fff0bd,#e9ae48);text-shadow:none;box-shadow:0 4px 16px #0008}
+#mrDubaiSplash .splash-role{font-size:clamp(17px,4.6vw,24px);line-height:1.9;font-weight:900;letter-spacing:.7px;color:#fff;text-shadow:0 2px 7px #000}
+#mrDubaiSplash .splash-timer{font-size:15px;font-weight:800;color:#ffe4a0;margin-top:26px;letter-spacing:.5px}
+#mrDubaiSplash .splash-skip{position:absolute;z-index:2;top:max(18px,env(safe-area-inset-top));right:18px;border:2px solid #ffe0a0;border-radius:24px;padding:11px 19px;background:#21152dee;color:#fff;font-size:15px;font-weight:900;box-shadow:0 3px 14px #0008}
 #mrDubaiSplash.splash-hide{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s,visibility .35s}
 @media(min-width:700px){#mrDubaiSplash .splash-photo{object-position:center 38%}}
-
 </style></head>
 <body>
 
