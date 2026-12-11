@@ -14,6 +14,37 @@ service cloud.firestore {
         data.country is string && data.country.size() <= 40 &&
         data.avatar in ['👤', '🌟', '🎤', '🌹', '👑', '💎'];
     }
+    function validPreferences(p) {
+      return p is map &&
+        p.keys().hasOnly(['profileOnline','profilePublic','friendRequests','profileLanguage','profileAlerts','chatNotifications','chatPreview','chatReadReceipts','chatWho','chatSound']) &&
+        (!('profileOnline' in p) || p.profileOnline is bool) &&
+        (!('profilePublic' in p) || p.profilePublic is bool) &&
+        (!('friendRequests' in p) || p.friendRequests is bool) &&
+        (!('profileAlerts' in p) || p.profileAlerts is bool) &&
+        (!('chatNotifications' in p) || p.chatNotifications is bool) &&
+        (!('chatPreview' in p) || p.chatPreview is bool) &&
+        (!('chatReadReceipts' in p) || p.chatReadReceipts is bool) &&
+        (!('chatSound' in p) || p.chatSound is bool) &&
+        (!('profileLanguage' in p) || p.profileLanguage in ['English','اردو','العربية']) &&
+        (!('chatWho' in p) || p.chatWho in ['Everyone','Friends only','Hosts only']);
+    }
+    function validRoomSettings(r) {
+      return r is map &&
+        r.keys().hasOnly(['theme','topic','privateRoom','approveSeats','allowMic','allowChat','allowGifts','roomNotifications','showMemberList','roomTextChat','roomGifts','muteNewMembers','roomSlowMode']) &&
+        (!('theme' in r) || r.theme in ['royal','rose','ocean']) &&
+        (!('topic' in r) || (r.topic is string && r.topic.size() <= 70)) &&
+        (!('privateRoom' in r) || r.privateRoom is bool) &&
+        (!('approveSeats' in r) || r.approveSeats is bool) &&
+        (!('allowMic' in r) || r.allowMic is bool) &&
+        (!('allowChat' in r) || r.allowChat is bool) &&
+        (!('allowGifts' in r) || r.allowGifts is bool) &&
+        (!('roomNotifications' in r) || r.roomNotifications is bool) &&
+        (!('showMemberList' in r) || r.showMemberList is bool) &&
+        (!('roomTextChat' in r) || r.roomTextChat is bool) &&
+        (!('roomGifts' in r) || r.roomGifts is bool) &&
+        (!('muteNewMembers' in r) || r.muteNewMembers is bool) &&
+        (!('roomSlowMode' in r) || r.roomSlowMode is bool);
+    }
 
     match /users/{uid} {
       allow read: if isOwner(uid) || isAdmin();
@@ -22,7 +53,7 @@ service cloud.firestore {
       allow create: if isOwner(uid) && validProfile(request.resource.data);
       allow update: if isOwner(uid) &&
         request.resource.data.diff(resource.data).affectedKeys()
-          .hasOnly(['displayName', 'username', 'bio', 'country', 'avatar']) &&
+          .hasOnly(['displayName', 'username', 'bio', 'country', 'avatar', 'preferences', 'roomSettings']) &&
         request.resource.data.displayName is string &&
         request.resource.data.displayName.size() <= 30 &&
         request.resource.data.username is string &&
@@ -31,7 +62,9 @@ service cloud.firestore {
         request.resource.data.bio.size() <= 120 &&
         request.resource.data.country is string &&
         request.resource.data.country.size() <= 40 &&
-        request.resource.data.avatar in ['👤', '🌟', '🎤', '🌹', '👑', '💎'];
+        request.resource.data.avatar in ['👤', '🌟', '🎤', '🌹', '👑', '💎'] &&
+        (!('preferences' in request.resource.data) || validPreferences(request.resource.data.preferences)) &&
+        (!('roomSettings' in request.resource.data) || validRoomSettings(request.resource.data.roomSettings));
       allow delete: if false;
     }
 
