@@ -792,7 +792,7 @@ async function saveProfile(){
  if(!user){document.getElementById("profileMessage").textContent="Please sign in first.";return}
  const status=document.getElementById("profileMessage");
  const data={displayName:document.getElementById("editName").value.trim()||"MR Dubai Member",username:document.getElementById("editUsername").value.trim(),bio:document.getElementById("editBio").value.trim(),country:document.getElementById("editCountry").value.trim(),avatar:document.getElementById("editAvatar").value,profilePhoto:profilePhotoPending||profilePhotoData||""};
- if(data.profilePhoto.length>700000){status.textContent="Photo is too large to save. Please choose a smaller image.";return}
+ if(data.profilePhoto.length>300000){status.textContent="Photo is too large to save. Please choose a smaller image.";return}
  profileSaveBusy=true;status.textContent="Saving securely…";
  try{
   await firebase.firestore().collection("users").doc(user.uid).set(data,{merge:true});
