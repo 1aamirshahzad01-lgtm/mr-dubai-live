@@ -274,6 +274,32 @@ button:focus-visible{outline:2px solid #ffe0a0;outline-offset:3px}
 #seats .seat span{font-size:8px!important;max-width:52px!important}
 #seats .seat small{font-size:7px!important}
 @media(max-width:390px){#seats>.member-seats{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important}#seats>.member-seats>.seat{width:54px!important;max-width:54px!important;height:62px!important;min-height:62px!important}}
+
+/* Party room layout selector inspired by supplied screenshots */
+.room-layout-picker{margin:14px 0 18px;padding:16px 13px;border-radius:24px;background:linear-gradient(160deg,#182844,#101a30);border:1px solid #8799bd55;box-shadow:0 14px 30px #0005}
+.layout-picker-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.layout-picker-head b{font-size:14px;color:#ffe4a5}
+.layout-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.layout-option{min-width:0;border:1px solid #8296bd44;border-radius:14px;background:#111c32;color:#dce5f5;padding:9px 4px;display:flex;flex-direction:column;align-items:center;gap:7px}
+.layout-option.selected{border:2px solid #ffe0a0;background:linear-gradient(145deg,#3a3452,#172842);box-shadow:0 0 15px #f8d58b33}
+.layout-option b{font-size:12px;color:#ffe3a0}
+.layout-dots{width:48px;height:39px;display:grid;grid-template-columns:repeat(4,1fr);gap:3px;align-content:center}
+.layout-dots i,.layout-preview-seats i{display:block;width:100%;aspect-ratio:1;border-radius:3px;background:#b9c8e0}
+.layout-option.selected .layout-dots i{background:#fff1c5}
+.layout-preview-card{margin:15px 0 13px;padding:15px 8px 12px;border-radius:19px;background:radial-gradient(ellipse at 50% 0%,#536b9555,transparent 60%),#0d172a;border:1px solid #8ca0c044;text-align:center}
+.layout-preview-owner{margin:0 auto 12px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#ffe6a0,#bb853d);font-size:22px;color:#251b30;border:2px solid #fff0c2}
+.layout-preview-seats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;max-width:255px;margin:0 auto 12px}
+.layout-preview-seats i{border-radius:50%;max-width:43px;justify-self:center;background:#435777;border:1px solid #a9b8d255}
+.layout-preview-caption b,.layout-preview-caption small{display:block}.layout-preview-caption b{font-size:13px;color:#ffe2a0}.layout-preview-caption small{font-size:10px;color:#b7c5dc;margin-top:3px}
+.hold-party-btn{width:100%;border-radius:30px;padding:15px;font-size:15px}.create-room-link{margin-top:15px}
+#party .stage{padding:16px 10px 13px}
+#seats>.owner-seat-row>.seat{width:64px!important;max-width:64px!important;min-height:68px!important;height:68px!important;flex:0 0 64px!important;border-radius:50%!important;padding:3px!important}
+#seats>.owner-seat-row>.seat .avatar{width:29px!important;height:29px!important;flex-basis:29px!important;font-size:16px!important}
+#seats>.member-seats{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:9px 6px!important;justify-items:center!important;align-items:center!important;width:100%!important}
+#seats>.member-seats>.seat{width:49px!important;max-width:49px!important;height:54px!important;min-height:54px!important;aspect-ratio:auto!important;flex:none!important;border-radius:50%!important;padding:2px!important;gap:2px!important}
+#seats>.member-seats>.seat .avatar{width:25px!important;height:25px!important;flex:0 0 25px!important;font-size:14px!important}
+#seats>.member-seats>.seat span{font-size:7px!important;max-width:45px!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#seats>.member-seats>.seat small{font-size:6px!important;letter-spacing:0}
+@media(max-width:390px){#seats>.member-seats{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px 4px!important}#seats>.member-seats>.seat{width:45px!important;max-width:45px!important;height:50px!important;min-height:50px!important}#seats>.member-seats>.seat .avatar{width:22px!important;height:22px!important;flex-basis:22px!important}}
 </style></head>
 <body>
 <div id="authGate">
@@ -294,18 +320,20 @@ button:focus-visible{outline:2px solid #ffe0a0;outline-offset:3px}
 <header><div><div class="brand">✦ MR DUBAI LIVE</div><div class="sub">SOCIAL AUDIO • PARTY • FRIENDS</div></div><div style="display:flex;align-items:center;gap:8px"><div class="coins">🪙 <b id="balance">1,000</b></div></div></header>
 <main>
 <section id="home" class="hidden">
-<h1>🎙 Party Rooms</h1><p class="muted">Choose a room size or create your own party room.</p>
-<div class="card"><b class="gold">＋ Create Party Room</b><p style="margin:6px 0 12px">Set your room name, welcome message and seat capacity.</p><button class="btn" style="width:100%" onclick="show('partySetup')">Create a Room</button></div>
-<div class="section-title"><b>Choose Room Seats</b><span class="tag">ROOM CAPACITY</span></div>
-<div class="grid">
-<div class="roomcard"><strong>4</strong><h3>4 Seat Room</h3><div class="room-meta">1 owner + 3 members</div><button class="btn2" onclick="enterRoom(4)">Open Room</button></div>
-<div class="roomcard"><strong>5</strong><h3>5 Seat Room</h3><div class="room-meta">1 owner + 4 members</div><button class="btn2" onclick="enterRoom(5)">Open Room</button></div>
-<div class="roomcard"><strong>8</strong><h3>8 Seat Room</h3><div class="room-meta">1 owner + 7 members</div><button class="btn2" onclick="enterRoom(8)">Open Room</button></div>
-<div class="roomcard"><strong>10</strong><h3>10 Seat Room</h3><div class="room-meta">1 owner + 9 members</div><button class="btn2" onclick="enterRoom(10)">Open Room</button></div>
-<div class="roomcard"><strong>12</strong><h3>12 Seat Room</h3><div class="room-meta">1 owner + 11 members</div><button class="btn2" onclick="enterRoom(12)">Open Room</button></div>
-<div class="roomcard"><strong>15</strong><h3>15 Seat Room</h3><div class="room-meta">1 owner + 14 members</div><button class="btn2" onclick="enterRoom(15)">Open Room</button></div>
-<div class="roomcard"><strong>16</strong><h3>16 Seat Room</h3><div class="room-meta">1 owner + 15 members</div><button class="btn2" onclick="enterRoom(16)">Open Room</button></div>
-</div></section>
+<h1>🎙 Party Rooms</h1><p class="muted">Choose your voice-room seat layout, then open the room.</p>
+<div class="room-layout-picker">
+<div class="layout-picker-head"><b>Choose seat layout</b><span class="tag">ROOM SIZE</span></div>
+<div class="layout-options">
+<button class="layout-option selected" onclick="selectRoomLayout(4,this)"><span class="layout-dots"><i></i><i></i><i></i><i></i></span><b>4</b></button>
+<button class="layout-option" onclick="selectRoomLayout(8,this)"><span class="layout-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>8</b></button>
+<button class="layout-option" onclick="selectRoomLayout(12,this)"><span class="layout-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>12</b></button>
+<button class="layout-option" onclick="selectRoomLayout(16,this)"><span class="layout-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>16</b></button>
+</div>
+<div class="layout-preview-card"><div class="layout-preview-owner">👑</div><div id="layoutPreviewSeats" class="layout-preview-seats"><i></i><i></i><i></i></div><div class="layout-preview-caption"><b id="layoutPreviewTitle">4 Seat Voice Room</b><small id="layoutPreviewDesc">1 host + 3 member seats</small></div></div>
+<button class="btn hold-party-btn" onclick="enterRoom(selectedRoomLayout)">🎙 Hold a Party</button>
+</div>
+<div class="card create-room-link"><b class="gold">＋ Create Party Room</b><p style="margin:6px 0 12px">Customize room name, welcome message and room settings.</p><button class="btn2" style="width:100%" onclick="show('partySetup')">Create a Room</button></div>
+</section>
 <section id="inbox" class="hidden">
 <h1>💬 Message <button class="btn2" style="float:right;font-size:12px;padding:9px 11px" onclick="document.getElementById('chatPreferences').classList.toggle('hidden')">⚙ Chat Settings</button></h1><p class="muted">Hosts and members can have private conversations here.</p>
 <div id="chatPreferences" class="preference-card hidden"><h3>💬 Message Settings</h3>
@@ -405,14 +433,7 @@ button:focus-visible{outline:2px solid #ffe0a0;outline-offset:3px}
 </div><div id="walletWithdrawPanel" class="me-section hidden"><h3>💸 Withdraw (Demo)</h3><p class="muted">This is a layout preview only. No real cash-out, bank transfer, or payment is available.</p><label class="muted">Demo amount</label><input class="demo-field" id="withdrawAmount" type="number" min="1" placeholder="Enter demo amount"><label class="muted">Demo method</label><select class="demo-field" id="withdrawMethod"><option>Demo Wallet</option><option>Bank (preview only)</option></select><button class="btn" onclick="demoWithdraw()">Submit Demo Request</button><p class="muted" id="withdrawMsg"></p></div><div id="walletHistoryPanel" class="me-section hidden"><h3>📜 Wallet History</h3><p class="muted">Your local demo coin activity is shown below.</p><div id="walletHistoryCopy" class="muted">No activity yet.</div></div>
 </section>
 <section id="profile" class="hidden">
-<h1>👤 Me <button class="btn2" style="float:right;font-size:12px;padding:9px 11px" onclick="document.getElementById('profilePreferences').classList.toggle('hidden')">⚙ Profile Settings</button></h1><p class="muted">Profile, VIP Club and all your member services in one place.</p>
-<div id="profilePreferences" class="preference-card hidden"><h3>⚙ Profile & Account Preferences</h3>
-<div class="preference-row"><div><b>Show online status</b><small>Let friends see when you are active</small></div><label class="switch"><input type="checkbox" data-pref="profileOnline" checked><span></span></label></div>
-<div class="preference-row"><div><b>Show profile to everyone</b><small>Allow other members to view your profile</small></div><label class="switch"><input type="checkbox" data-pref="profilePublic" checked><span></span></label></div>
-<div class="preference-row"><div><b>Allow friend requests</b><small>Receive requests from community members</small></div><label class="switch"><input type="checkbox" data-pref="friendRequests" checked><span></span></label></div>
-<div class="preference-row"><div><b>Profile language</b><small>Preferred app display language</small></div><select class="preference-select" data-pref="profileLanguage"><option>English</option><option>اردو</option><option>العربية</option></select></div>
-<div class="preference-row"><div><b>Profile activity notifications</b><small>Updates about followers and profile visits</small></div><label class="switch"><input type="checkbox" data-pref="profileAlerts" checked><span></span></label></div>
-<button class="btn settings-save" onclick="savePreferenceGroup('profilePreferences','profilePreferenceStatus')">Save Profile Settings</button><div id="profilePreferenceStatus" class="preference-status" aria-live="polite"></div></div>
+<h1>👤 Me</h1><p class="muted">Profile, VIP Club and all your member services in one place.</p>
 <div class="me-profile-hero">
  <div class="me-profile-toolbar"><b>Me</b><button class="me-icon-btn" onclick="show('settings')">⚙</button></div>
  <div class="me-profile-identity">
@@ -457,6 +478,13 @@ button:focus-visible{outline:2px solid #ffe0a0;outline-offset:3px}
 <section id="settings" class="hidden">
 <button class="btn2 me-back" onclick="show('profile')">← Back to Me</button>
 <h1>⚙️ Settings</h1><p class="muted">Account security, app information and sign-out.</p>
+<div id="profilePreferences" class="preference-card"><h3>⚙ Profile & Account Preferences</h3>
+<div class="preference-row"><div><b>Show online status</b><small>Let friends see when you are active</small></div><label class="switch"><input type="checkbox" data-pref="profileOnline" checked><span></span></label></div>
+<div class="preference-row"><div><b>Show profile to everyone</b><small>Allow other members to view your profile</small></div><label class="switch"><input type="checkbox" data-pref="profilePublic" checked><span></span></label></div>
+<div class="preference-row"><div><b>Allow friend requests</b><small>Receive requests from community members</small></div><label class="switch"><input type="checkbox" data-pref="friendRequests" checked><span></span></label></div>
+<div class="preference-row"><div><b>Profile language</b><small>Preferred app display language</small></div><select class="preference-select" data-pref="profileLanguage"><option>English</option><option>اردو</option><option>العربية</option></select></div>
+<div class="preference-row"><div><b>Profile activity notifications</b><small>Updates about followers and profile visits</small></div><label class="switch"><input type="checkbox" data-pref="profileAlerts" checked><span></span></label></div>
+<button class="btn settings-save" onclick="savePreferenceGroup('profilePreferences','profilePreferenceStatus')">Save Profile Settings</button><div id="profilePreferenceStatus" class="preference-status" aria-live="polite"></div></div>
 <div class="me-section"><h3>Account information</h3>
 <div class="adminrow"><span>Signed-in email</span><b id="settingsEmail">Loading…</b></div>
 <div class="adminrow"><span>Account ID</span><b id="settingsUid" style="max-width:58%;overflow-wrap:anywhere">—</b></div>
@@ -486,6 +514,15 @@ button:focus-visible{outline:2px solid #ffe0a0;outline-offset:3px}
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
 let count=4,joined=false,muted=true,coins=1000,seatState=[],roomsVisited=0,giftsSent=0,activeRoomId='mr-dubai-family',roomChatUnsubscribe=null,roomSeatsUnsubscribe=null,profilePhotoData='',profilePhotoPending='';
+let selectedRoomLayout=4;
+function selectRoomLayout(n,button){
+ selectedRoomLayout=n;
+ document.querySelectorAll(".layout-option").forEach(x=>x.classList.toggle("selected",x===button));
+ const box=document.getElementById("layoutPreviewSeats");
+ if(box){box.innerHTML="";for(let i=1;i<n;i++){const d=document.createElement("i");box.appendChild(d)}}
+ document.getElementById("layoutPreviewTitle").textContent=n+" Seat Voice Room";
+ document.getElementById("layoutPreviewDesc").textContent="1 host + "+(n-1)+" member seats";
+}
 function show(id,el){['home','inbox','center','settings','partySetup','trending','party','bag','wallet','profile','vip','reward','rank','games','store','medal','invite','agency','help','tasks'].forEach(x=>{const section=document.getElementById(x);if(section)section.classList.toggle('hidden',x!==id)});document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));const navButton=el||document.querySelector('[data-nav="'+(id==='home'?'party':id)+'"]');if(navButton)navButton.classList.add('active');window.scrollTo({top:0,behavior:'instant'});if(id==='profile'){refreshProfileStats();renderVipLevels()}if(id==='settings'){refreshSettingsInfo()}if(id==='vip'){renderVipMirror()}if(id==='wallet'){document.getElementById('walletbal').textContent=coins.toLocaleString();walletTab('coins')}}
 const defaultRoomSettings={theme:'royal',topic:'',privateRoom:false,approveSeats:true,allowMic:true,allowChat:true,allowGifts:true,roomNotifications:true,showMemberList:true,roomTextChat:true,roomGifts:true,muteNewMembers:false,roomSlowMode:false};
 let roomSettings={...defaultRoomSettings};
