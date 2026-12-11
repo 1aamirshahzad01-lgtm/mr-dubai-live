@@ -74,7 +74,16 @@ service cloud.firestore {
     }
     match /rooms/{roomId}/messages/{messageId} {
       allow read: if signedIn();
-      allow create, update, delete: if false;
+      allow create: if signedIn() &&
+        request.resource.data.keys().hasOnly(['uid','senderName','text','createdAt']) &&
+        request.resource.data.uid == request.auth.uid &&
+        request.resource.data.senderName is string &&
+        request.resource.data.senderName.size() <= 30 &&
+        request.resource.data.text is string &&
+        request.resource.data.text.size() > 0 &&
+        request.resource.data.text.size() <= 160 &&
+        request.resource.data.createdAt == request.time;
+      allow update, delete: if false;
     }
     match /giftEvents/{eventId} {
       allow read: if signedIn();
