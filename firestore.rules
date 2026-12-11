@@ -7,7 +7,8 @@ service cloud.firestore {
       return signedIn() && request.auth.token.admin == true;
     }
     function validProfile(data) {
-      return data.keys().hasOnly(['displayName', 'username', 'bio', 'country', 'avatar']) &&
+      return data.keys().hasOnly(['displayName', 'username', 'bio', 'country', 'avatar', 'profilePhoto']) &&
+        (!('profilePhoto' in data) || (data.profilePhoto is string && data.profilePhoto.size() <= 300000)) &&
         data.displayName is string && data.displayName.size() <= 30 &&
         data.username is string && data.username.size() <= 20 &&
         data.bio is string && data.bio.size() <= 120 &&
@@ -53,7 +54,7 @@ service cloud.firestore {
       allow create: if isOwner(uid) && validProfile(request.resource.data);
       allow update: if isOwner(uid) &&
         request.resource.data.diff(resource.data).affectedKeys()
-          .hasOnly(['displayName', 'username', 'bio', 'country', 'avatar', 'preferences', 'roomSettings']) &&
+          .hasOnly(['displayName', 'username', 'bio', 'country', 'avatar', 'profilePhoto', 'preferences', 'roomSettings']) &&
         request.resource.data.displayName is string &&
         request.resource.data.displayName.size() <= 30 &&
         request.resource.data.username is string &&
@@ -63,6 +64,7 @@ service cloud.firestore {
         request.resource.data.country is string &&
         request.resource.data.country.size() <= 40 &&
         request.resource.data.avatar in ['👤', '🌟', '🎤', '🌹', '👑', '💎'] &&
+        (!('profilePhoto' in request.resource.data) || (request.resource.data.profilePhoto is string && request.resource.data.profilePhoto.size() <= 300000)) &&
         (!('preferences' in request.resource.data) || validPreferences(request.resource.data.preferences)) &&
         (!('roomSettings' in request.resource.data) || validRoomSettings(request.resource.data.roomSettings));
       allow delete: if false;
