@@ -335,6 +335,16 @@ button:focus-visible{outline:2px solid #ffe0a0;outline-offset:3px}
 #mrDubaiSplash .splash-skip{position:absolute;z-index:2;top:max(18px,env(safe-area-inset-top));right:18px;border:2px solid #ffe0a0;border-radius:24px;padding:11px 19px;background:#21152dee;color:#fff;font-size:15px;font-weight:900;box-shadow:0 3px 14px #0008}
 #mrDubaiSplash.splash-hide{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s,visibility .35s}
 @media(min-width:700px){#mrDubaiSplash .splash-photo{object-position:center 38%}}
+
+/* Reliable 16-seat room grid: owner + all 15 member seats remain visible on phones. */
+#party #seats{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important;width:100%!important;min-width:0!important;}
+#party #seats>.owner-seat-row{display:flex!important;justify-content:center!important;align-items:center!important;width:100%!important;}
+#party #seats>.member-seats{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-auto-rows:minmax(76px,auto)!important;gap:9px 7px!important;align-items:stretch!important;justify-items:stretch!important;width:100%!important;min-width:0!important;}
+#party #seats>.member-seats>.seat{display:flex!important;position:relative!important;box-sizing:border-box!important;width:100%!important;max-width:none!important;min-width:0!important;height:auto!important;min-height:76px!important;aspect-ratio:1/1!important;flex:none!important;padding:5px 2px!important;border-radius:18px!important;gap:3px!important;}
+#party #seats>.member-seats>.seat .avatar{width:34px!important;height:34px!important;flex:0 0 34px!important;}
+#party #seats>.member-seats>.seat span{display:block!important;width:100%!important;max-width:100%!important;font-size:8px!important;white-space:normal!important;overflow-wrap:anywhere!important;text-align:center!important;}
+#party #seats>.member-seats>.seat small{font-size:7px!important;}
+@media(max-width:390px){#party #seats>.member-seats{grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-auto-rows:minmax(68px,auto)!important;gap:7px 5px!important}#party #seats>.member-seats>.seat{min-height:68px!important;padding:4px 1px!important}#party #seats>.member-seats>.seat .avatar{width:29px!important;height:29px!important;flex-basis:29px!important}}
 </style></head>
 <body>
 
@@ -621,14 +631,18 @@ async function enterRoom(n){
 function makeSeat(i){const owner=i===0;const v=seatState[i];const user=window.mrDubaiCurrentUser&&window.mrDubaiCurrentUser();const profile=owner?{name:'MR DUBAI LIVE',memberId:'',photo:profilePhotoData,avatar:document.getElementById('editAvatar')?.value||'👤'}:v;const d=document.createElement('button');d.type='button';d.className='seat'+(owner?' owner-seat':'')+(v?' taken':'')+(v&&v.uid===user?.uid?' mine':'');const label=owner?profile.name:(v?(v.name||'Member'):'Open Seat');const avatar=d.querySelector?.('.avatar');d.innerHTML='<div class="avatar"></div><span></span>'+(owner?'<small>ROOM OWNER</small>':(v?'<small>MEMBER</small>':'<small>TAP TO JOIN</small>'));const pic=d.querySelector('.avatar');if(profile.photo){const im=document.createElement('img');im.src=profile.photo;im.alt='';im.style.cssText='width:100%;height:100%;object-fit:cover;border-radius:50%';pic.appendChild(im)}else pic.textContent=owner? '👑':(v?(v.avatar||'👤'):'＋');const text=d.querySelector('span');text.textContent=label+(profile.memberId?' • ID '+profile.memberId:(v&&v.memberId?' • ID '+v.memberId:''));d.disabled=owner||!!v;d.onclick=()=>{if(!owner&&!v)join(i);else document.getElementById('status').textContent='This seat is already occupied.'};return d}
 function renderSeats(){
  const root=document.getElementById('seats');if(!root)return;
- root.innerHTML='';
+ const roomSize=Number(count);
+ if(!Number.isInteger(roomSize)||roomSize<2||roomSize>16){root.innerHTML='';return}
+ // Always keep the seat-state array exactly the same size as the selected room.
+ if(!Array.isArray(seatState)||seatState.length!==roomSize){const previous=Array.isArray(seatState)?seatState:[];seatState=Array.from({length:roomSize},(_,i)=>previous[i]||null)}
+ root.replaceChildren();
  const ownerRow=document.createElement('div');ownerRow.className='owner-seat-row';ownerRow.appendChild(makeSeat(0));root.appendChild(ownerRow);
  const members=document.createElement('div');members.className='member-seats';
- // Keep every member seat as a direct grid child so all 4/8/12/16 layouts render consistently.
- for(let index=1;index<count;index++)members.appendChild(makeSeat(index));
+ members.setAttribute('aria-label',(roomSize-1)+' member seats');
+ for(let index=1;index<roomSize;index++){const seat=makeSeat(index);seat.dataset.seatIndex=String(index+1);members.appendChild(seat)}
  root.appendChild(members);
- const occupied=1+seatState.filter(Boolean).length;
- const label=document.getElementById('seatCountLabel');if(label)label.textContent=occupied+' / '+count+' SEATS';
+ const occupied=1+seatState.slice(1).filter(Boolean).length;
+ const label=document.getElementById('seatCountLabel');if(label)label.textContent=occupied+' / '+roomSize+' SEATS';
  const announcement=document.getElementById('roomAnnouncement');if(announcement)announcement.textContent=roomSettings.topic||'Good vibes • Respect everyone • Enjoy together';
  renderAdmin();
 }
