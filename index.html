@@ -643,17 +643,33 @@ function renderSeats(){
  const roomSize=Number(count);
  if(!Number.isInteger(roomSize)||roomSize<2||roomSize>16){root.replaceChildren();return}
  if(!Array.isArray(seatState)||seatState.length!==roomSize){const previous=Array.isArray(seatState)?seatState:[];seatState=Array.from({length:roomSize},(_,i)=>previous[i]||null)}
- // Put every seat directly inside the room grid: 1 owner + 15 member seats for a 16-seat room.
  root.replaceChildren();
- root.classList.add('room-seat-grid');
+ root.className='seats room-seat-grid';
+ root.style.cssText='display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-auto-flow:row!important;gap:9px 6px!important;width:100%!important;min-width:0!important;overflow:visible!important;align-items:stretch!important;justify-items:stretch!important;box-sizing:border-box!important;';
  for(let index=0;index<roomSize;index++){
   const seat=makeSeat(index);
   seat.dataset.seatIndex=String(index+1);
-  if(index===0)seat.classList.add('room-owner-grid-seat');
+  seat.style.setProperty('display','flex','important');
+  seat.style.setProperty('visibility','visible','important');
+  seat.style.setProperty('opacity','1','important');
+  seat.style.setProperty('position','relative','important');
+  seat.style.setProperty('width','100%','important');
+  seat.style.setProperty('min-width','0','important');
+  seat.style.setProperty('min-height',index===0?'76px':'70px','important');
+  seat.style.setProperty('height','auto','important');
+  seat.style.setProperty('aspect-ratio',index===0?'auto':'1 / 1','important');
+  seat.style.setProperty('flex','none','important');
+  seat.style.setProperty('grid-column',index===0?'1 / -1':'auto','important');
+  seat.style.setProperty('justify-self',index===0?'center':'stretch','important');
+  seat.style.setProperty('max-width',index===0?'76px':'none','important');
+  seat.style.setProperty('padding','5px 2px','important');
+  if(index===0){seat.classList.add('room-owner-grid-seat');seat.style.setProperty('width','76px','important');seat.style.setProperty('border-radius','38px','important')}
   root.appendChild(seat);
  }
+ const rendered=root.querySelectorAll(':scope > .seat').length;
  const occupied=1+seatState.slice(1).filter(Boolean).length;
  const label=document.getElementById('seatCountLabel');if(label)label.textContent=occupied+' / '+roomSize+' SEATS';
+ const status=document.getElementById('status');if(status)status.textContent='Room ready • '+rendered+' of '+roomSize+' seats displayed.';
  const announcement=document.getElementById('roomAnnouncement');if(announcement)announcement.textContent=roomSettings.topic||'Good vibes • Respect everyone • Enjoy together';
  renderAdmin();
 }
