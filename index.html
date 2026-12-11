@@ -180,7 +180,7 @@ button:focus-visible{outline:2px solid #ffe0a0;outline-offset:3px}
 
 
 .party-shortcut{position:fixed;right:14px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:8px;padding:13px 17px;border:1px solid #ffe5a6;border-radius:28px;background:linear-gradient(110deg,#ffe7a3,#e8ad4f);color:#171326;font-size:13px;font-weight:900;letter-spacing:.4px;box-shadow:0 8px 26px #0009,0 0 18px #ffd77855}.party-shortcut span{font-size:19px}
-</style></head>
+.seats{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:14px!important;width:100%}.owner-seat-row{display:flex!important;justify-content:center!important;width:100%}.owner-seat-row .seat{width:116px;max-width:38%;min-height:108px;aspect-ratio:1}.member-seats{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:9px!important;width:100%!important}.member-seats .seat{width:100%;min-width:0;min-height:84px;aspect-ratio:.9}.seats.owner-five{display:flex!important;flex-direction:column!important}</style></head>
 <body>
 <div id="authGate">
  <div class="auth-card">
@@ -409,7 +409,7 @@ button:focus-visible{outline:2px solid #ffe0a0;outline-offset:3px}
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
 let count=4,joined=false,muted=true,coins=1000,seatState=[],roomsVisited=0,giftsSent=0,activeRoomId='mr-dubai-family',roomChatUnsubscribe=null,roomSeatsUnsubscribe=null;
-function show(id,el){['home','inbox','center','settings','partySetup','trending','party','bag','wallet','profile','vip','reward','rank','games','store','medal','invite','agency','help','tasks'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));const navButton=el||document.querySelector('[data-nav="'+id+'"]');if(navButton)navButton.classList.add('active');if(id==='profile'){refreshProfileStats();renderVipLevels()}if(id==='settings'){refreshSettingsInfo()}if(id==='vip'){renderVipMirror()}if(id==='wallet'){document.getElementById('walletbal').textContent=coins.toLocaleString();walletTab('coins')}}
+function show(id,el){['home','inbox','center','settings','partySetup','trending','party','bag','wallet','profile','vip','reward','rank','games','store','medal','invite','agency','help','tasks'].forEach(x=>{const section=document.getElementById(x);if(section)section.classList.toggle('hidden',x!==id)});document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));const navButton=el||document.querySelector('[data-nav="'+(id==='home'?'party':id)+'"]');if(navButton)navButton.classList.add('active');window.scrollTo({top:0,behavior:'instant'});if(id==='profile'){refreshProfileStats();renderVipLevels()}if(id==='settings'){refreshSettingsInfo()}if(id==='vip'){renderVipMirror()}if(id==='wallet'){document.getElementById('walletbal').textContent=coins.toLocaleString();walletTab('coins')}}
 const defaultRoomSettings={theme:'royal',topic:'',privateRoom:false,approveSeats:true,allowMic:true,allowChat:true,allowGifts:true,roomNotifications:true,showMemberList:true,roomTextChat:true,roomGifts:true,muteNewMembers:false,roomSlowMode:false};
 let roomSettings={...defaultRoomSettings};
 function loadRoomSettings(saved){roomSettings={...defaultRoomSettings,...(saved||{})}}
