@@ -72,6 +72,22 @@ service cloud.firestore {
       allow read: if signedIn();
       allow create, update, delete: if false;
     }
+    match /rooms/{roomId}/seats/{seatId} {
+      allow read: if signedIn();
+      allow create: if signedIn() &&
+        !exists(/databases/$(database)/documents/rooms/$(roomId)/seats/$(seatId)) &&
+        request.resource.data.keys().hasOnly(['uid','name','seatIndex','createdAt']) &&
+        request.resource.data.uid == request.auth.uid &&
+        request.resource.data.name is string &&
+        request.resource.data.name.size() > 0 &&
+        request.resource.data.name.size() <= 30 &&
+        request.resource.data.seatIndex is int &&
+        request.resource.data.seatIndex > 0 &&
+        request.resource.data.seatIndex <= 15 &&
+        request.resource.data.createdAt == request.time;
+      allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+      allow update: if false;
+    }
     match /rooms/{roomId}/messages/{messageId} {
       allow read: if signedIn();
       allow create: if signedIn() &&
