@@ -165,6 +165,19 @@ button:focus-visible{outline:2px solid #ffe0a0;outline-offset:3px}
 .party-cover-preview{height:145px;border:1px dashed #8296bd88;border-radius:16px;margin:10px 0 16px;display:grid;place-content:center;text-align:center;color:var(--gold);font-size:34px;background:linear-gradient(135deg,#263656,#171d35);background-size:cover;background-position:center}
 
 .social-list{display:grid;gap:10px}.social-person{display:flex;align-items:center;gap:11px;padding:12px;border:1px solid #8296bd44;border-radius:16px;background:linear-gradient(145deg,#1b2945,#111a2e);color:#f7f8ff;text-align:left;width:100%}.social-avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ffe7a3,#dfa24a);color:#171326;font-size:20px;flex:0 0 44px}.person-info{flex:1;min-width:0}.social-person b{display:block;font-size:13px}.social-person small{display:block;color:#aebbd2;font-size:10px;margin-top:4px}.social-badge{font-size:9px;color:#ffe0a0;border:1px solid #d8b66d66;border-radius:20px;padding:5px 7px}.upload-preview{width:100%;max-height:280px;object-fit:contain;border-radius:15px;background:#0b1222;margin-top:10px}.center-upload{border:1px dashed #d8b66d88;border-radius:18px;padding:15px;background:#17223a}.inbox-chat{height:260px;overflow:auto;padding:10px;background:#0b1222;border-radius:14px}.bubble{max-width:85%;padding:9px 12px;border-radius:14px;margin:7px 0;background:#243553;font-size:12px;overflow-wrap:anywhere}.bubble.mine{margin-left:auto;background:#60482c}.bottom-nav{gap:0}.bottom-nav button{flex:1;min-width:0;padding:5px 1px;font-size:9px}.bottom-nav button span{font-size:19px}.bottom-nav .center-tab span{font-size:24px;color:#ffe0a0}
+
+/* Reference-inspired profile, chat and room preferences */
+.preference-card{background:linear-gradient(145deg,#172640,#10182b);border:1px solid #8296bd44;border-radius:20px;padding:15px;margin:13px 0;box-shadow:0 12px 28px #0004}
+.preference-card h3{color:var(--gold);margin:0 0 8px;font-size:15px}
+.preference-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #8296bd22}
+.preference-row:last-child{border-bottom:0}
+.preference-row b{display:block;font-size:12px;color:var(--white)}
+.preference-row small{display:block;font-size:10px;color:var(--muted);margin-top:4px;line-height:1.4}
+.preference-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.preference-actions button{flex:1;min-width:120px}
+.preference-select{max-width:145px;padding:9px;border:1px solid #63799e66;border-radius:11px;background:#0b1222;color:#fff}
+.preference-status{font-size:11px;color:var(--gold);min-height:16px}
+
 </style></head>
 <body>
 <div id="authGate">
@@ -215,7 +228,14 @@ button:focus-visible{outline:2px solid #ffe0a0;outline-offset:3px}
 <div class="roomcard"><strong>16</strong><h3>16 Seat Room</h3><div class="room-meta">1 owner + 15 members</div><button class="btn2" onclick="enterRoom(16)">Enter Room</button></div>
 </div></section>
 <section id="inbox" class="hidden">
-<h1>💬 Chat Inbox</h1><p class="muted">Hosts and members can have private conversations here.</p>
+<h1>💬 Message <button class="btn2" style="float:right;font-size:12px;padding:9px 11px" onclick="document.getElementById('chatPreferences').classList.toggle('hidden')">⚙ Chat Settings</button></h1><p class="muted">Hosts and members can have private conversations here.</p>
+<div id="chatPreferences" class="preference-card hidden"><h3>💬 Message Settings</h3>
+<div class="preference-row"><div><b>Message notifications</b><small>Notify me when a new message arrives</small></div><label class="switch"><input type="checkbox" data-pref="chatNotifications" checked><span></span></label></div>
+<div class="preference-row"><div><b>Message preview</b><small>Show message text in notifications</small></div><label class="switch"><input type="checkbox" data-pref="chatPreview" checked><span></span></label></div>
+<div class="preference-row"><div><b>Read receipts</b><small>Let contacts know when messages are read</small></div><label class="switch"><input type="checkbox" data-pref="chatReadReceipts" checked><span></span></label></div>
+<div class="preference-row"><div><b>Allow messages from</b><small>Choose who can start a conversation</small></div><select class="preference-select" data-pref="chatWho"><option>Everyone</option><option>Friends only</option><option>Hosts only</option></select></div>
+<div class="preference-row"><div><b>Sound alerts</b><small>Play a sound for new messages</small></div><label class="switch"><input type="checkbox" data-pref="chatSound" checked><span></span></label></div>
+<button class="btn settings-save" onclick="savePreferenceGroup('chatPreferences','chatPreferenceStatus')">Save Chat Settings</button><div id="chatPreferenceStatus" class="preference-status" aria-live="polite"></div></div>
 <div id="inboxList" class="social-list">
 <button class="social-person" onclick="openDirectChat('کائنات ایم ڈی')"><span class="social-avatar">🌸</span><span class="person-info"><b>کائنات ایم ڈی</b><small>Open host conversation</small></span><span class="social-badge">HOST</span></button>
 <button class="social-person" onclick="openDirectChat('Dubai Family Host')"><span class="social-avatar">👑</span><span class="person-info"><b>Dubai Family Host</b><small>Community inbox</small></span><span class="social-badge">HOST</span></button>
@@ -264,7 +284,17 @@ button:focus-visible{outline:2px solid #ffe0a0;outline-offset:3px}
     <div class="setting-row"><div><b>Room chat</b><small>Allow messages in the room</small></div><label class="switch"><input id="allowChat" type="checkbox" checked><span></span></label></div>
     <div class="setting-row"><div><b>Send gifts</b><small>Allow gift actions in this preview</small></div><label class="switch"><input id="allowGifts" type="checkbox" checked><span></span></label></div>
   </div>
-  <button class="btn settings-save" onclick="saveRoomSettings()">Save Room Settings</button><div id="roomSettingMessage" class="muted" style="margin-top:9px" aria-live="polite"></div>
+  <div class="settings-section"><div class="settings-title">🔔 Room experience</div>
+<div class="setting-row"><div><b>Room notifications</b><small>Notify members about room activity</small></div><label class="switch"><input id="roomNotifications" type="checkbox" checked><span></span></label></div>
+<div class="setting-row"><div><b>Show member list</b><small>Display members currently in the room</small></div><label class="switch"><input id="showMemberList" type="checkbox" checked><span></span></label></div>
+<div class="setting-row"><div><b>Allow member text chat</b><small>Members can send messages in room chat</small></div><label class="switch"><input id="roomTextChat" type="checkbox" checked><span></span></label></div>
+<div class="setting-row"><div><b>Allow gifts</b><small>Members can send demo gifts</small></div><label class="switch"><input id="roomGifts" type="checkbox" checked><span></span></label></div>
+</div>
+<div class="settings-section"><div class="settings-title">🛡 Host controls</div>
+<div class="setting-row"><div><b>Mute new members</b><small>New seat requests start muted</small></div><label class="switch"><input id="muteNewMembers" type="checkbox"><span></span></label></div>
+<div class="setting-row"><div><b>Slow mode</b><small>Limit repeated chat messages in this preview</small></div><label class="switch"><input id="roomSlowMode" type="checkbox"><span></span></label></div>
+</div>
+<button class="btn settings-save" onclick="saveRoomSettings()">Save Room Settings</button><div id="roomSettingMessage" class="muted" style="margin-top:9px" aria-live="polite"></div>
 </div>
 <div id="gifts" class="panel hidden"><b class="gold">Send a Gift</b><p>Demo gifts use demo coins only.</p><div class="giftgrid"><button class="gift" onclick="sendGift('Rose',10,'🌹')"><span>🌹</span>Rose<small>10</small></button><button class="gift" onclick="sendGift('Heart',20,'💖')"><span>💖</span>Heart<small>20</small></button><button class="gift" onclick="sendGift('Crown',100,'👑')"><span>👑</span>Crown<small>100</small></button><button class="gift" onclick="sendGift('Diamond',200,'💎')"><span>💎</span>Diamond<small>200</small></button></div></div>
 <div id="chat" class="panel hidden"><b class="gold">Room Chat</b><div id="chatlog" class="chatlog"><div class="chatline"><b>MR DUBAI:</b> Welcome to the room!</div></div><div class="sendrow"><input id="message" maxlength="160" placeholder="Write a message..." onkeydown="if(event.key==='Enter')sendMessage()"><button class="btn" onclick="sendMessage()">Send</button></div></div>
@@ -296,7 +326,14 @@ button:focus-visible{outline:2px solid #ffe0a0;outline-offset:3px}
 </div><div id="walletWithdrawPanel" class="me-section hidden"><h3>💸 Withdraw (Demo)</h3><p class="muted">This is a layout preview only. No real cash-out, bank transfer, or payment is available.</p><label class="muted">Demo amount</label><input class="demo-field" id="withdrawAmount" type="number" min="1" placeholder="Enter demo amount"><label class="muted">Demo method</label><select class="demo-field" id="withdrawMethod"><option>Demo Wallet</option><option>Bank (preview only)</option></select><button class="btn" onclick="demoWithdraw()">Submit Demo Request</button><p class="muted" id="withdrawMsg"></p></div><div id="walletHistoryPanel" class="me-section hidden"><h3>📜 Wallet History</h3><p class="muted">Your local demo coin activity is shown below.</p><div id="walletHistoryCopy" class="muted">No activity yet.</div></div>
 </section>
 <section id="profile" class="hidden">
-<h1>👤 Me</h1><p class="muted">Profile, VIP Club and all your member services in one place.</p>
+<h1>👤 Me <button class="btn2" style="float:right;font-size:12px;padding:9px 11px" onclick="document.getElementById('profilePreferences').classList.toggle('hidden')">⚙ Profile Settings</button></h1><p class="muted">Profile, VIP Club and all your member services in one place.</p>
+<div id="profilePreferences" class="preference-card hidden"><h3>⚙ Profile & Account Preferences</h3>
+<div class="preference-row"><div><b>Show online status</b><small>Let friends see when you are active</small></div><label class="switch"><input type="checkbox" data-pref="profileOnline" checked><span></span></label></div>
+<div class="preference-row"><div><b>Show profile to everyone</b><small>Allow other members to view your profile</small></div><label class="switch"><input type="checkbox" data-pref="profilePublic" checked><span></span></label></div>
+<div class="preference-row"><div><b>Allow friend requests</b><small>Receive requests from community members</small></div><label class="switch"><input type="checkbox" data-pref="friendRequests" checked><span></span></label></div>
+<div class="preference-row"><div><b>Profile language</b><small>Preferred app display language</small></div><select class="preference-select" data-pref="profileLanguage"><option>English</option><option>اردو</option><option>العربية</option></select></div>
+<div class="preference-row"><div><b>Profile activity notifications</b><small>Updates about followers and profile visits</small></div><label class="switch"><input type="checkbox" data-pref="profileAlerts" checked><span></span></label></div>
+<button class="btn settings-save" onclick="savePreferenceGroup('profilePreferences','profilePreferenceStatus')">Save Profile Settings</button><div id="profilePreferenceStatus" class="preference-status" aria-live="polite"></div></div>
 <div class="profile-cover">
   <div class="profile-head" style="padding:0;border:0;background:transparent;margin-bottom:12px">
     <div id="profileAvatar" class="profile-avatar">👤</div>
@@ -392,7 +429,8 @@ function createPartyPreview(){
  if(cover&&partyCoverData){cover.style.backgroundImage='linear-gradient(90deg,#10182bd9,#10182b88),url("'+partyCoverData+'")';cover.style.backgroundSize='cover';cover.style.backgroundPosition='center'}
  document.getElementById('partyCreateStatus').textContent='Local room preview opened. It is not broadcasting live.';
 }
-function enterRoom(n){roomsVisited++;count=n;joined=false;muted=true;seatState=Array(n).fill(null);document.getElementById('roomtitle').textContent=n+' Seat Party';document.getElementById('seatCountLabel').textContent='1 / '+n+' SEATS';document.getElementById('mic').innerHTML='<span>🎙</span>Mic Off';document.getElementById('mic').classList.remove('active');['gifts','chat','hostpanel','roomsettings'].forEach(x=>document.getElementById(x).classList.add('hidden'));renderSeats();loadRoomSettings();applyRoomSettings();show('party',document.querySelector('[data-nav=party]'));document.getElementById('status').textContent='Seat 1 is reserved for the room owner. Tap an available member seat to join this local preview.'}
+function enterRoom(n){roomsVisited++;count=n;joined=false;muted=true;seatState=Array(n).fill(null);document.getElementById('roomtitle').textContent=n+' Seat Party';document.getElementById('seatCountLabel').textContent='1 / '+n+' SEATS';document.getElementById('mic').innerHTML='<span>🎙</span>Mic Off';document.getElementById('mic').classList.remove('active');['gifts','chat','hostpanel','roomsettings'].forEach(x=>document.getElementById(x).classList.add('hidden'));renderSeats();loadRoomSettings();
+loadPreferenceGroups();applyRoomSettings();show('party',document.querySelector('[data-nav=party]'));document.getElementById('status').textContent='Seat 1 is reserved for the room owner. Tap an available member seat to join this local preview.'}
 function makeSeat(i){const owner=i===0;const v=seatState[i];const d=document.createElement('button');d.type='button';d.className='seat'+(owner?' owner-seat':'')+(v?' taken':'')+(v==='You'?' mine':'');const label=owner?(document.getElementById('profileName')?.textContent||'Room Owner'):(v||'Open Seat');d.innerHTML='<div class="avatar">'+(owner?'👑':(v?'👤':'＋'))+'</div><span></span>'+(owner?'<small>ROOM OWNER</small>':(v?'<small>MEMBER</small>':'<small>TAP TO JOIN</small>'));d.querySelector('span').textContent=label;d.disabled=owner||!!v;d.onclick=()=>{if(!owner&&!v)join(i);else document.getElementById('status').textContent='This seat is already occupied.'};return d}
 function renderSeats(){const s=document.getElementById('seats');s.innerHTML='';s.classList.toggle('owner-five',count===5);const ownerRow=document.createElement('div');ownerRow.className='owner-seat-row';ownerRow.appendChild(makeSeat(0));s.appendChild(ownerRow);const members=document.createElement('div');members.className='member-seats';for(let i=1;i<count;i++)members.appendChild(makeSeat(i));s.appendChild(members);const occupied=1+seatState.filter(Boolean).length;const label=document.getElementById('seatCountLabel');if(label)label.textContent=occupied+' / '+count+' SEATS';const announcement=document.getElementById('roomAnnouncement');if(announcement)announcement.textContent=roomSettings.topic||'Good vibes • Respect everyone • Enjoy together';renderAdmin()}
 function join(i){if(i===0){document.getElementById('status').textContent='The room owner seat is reserved for the host.';return}if(joined){document.getElementById('status').textContent='You already joined a seat in this preview room.';return}joined=true;seatState[i]='You';renderSeats();document.getElementById('status').textContent='Seat request preview: you joined Member Seat '+(i+1)+'. Other users cannot see this yet because live room services are not connected.'}
@@ -458,6 +496,10 @@ loadRoomSettings();
 renderVipLevels();
 
 
+
+
+function loadPreferenceGroups(){document.querySelectorAll('[data-pref]').forEach(el=>{try{const raw=localStorage.getItem('mrdubai_pref_'+el.dataset.pref);if(raw!==null){if(el.type==='checkbox')el.checked=raw==='true';else el.value=raw}}catch(e){}})}
+function savePreferenceGroup(containerId,statusId){const box=document.getElementById(containerId);if(!box)return;box.querySelectorAll('[data-pref]').forEach(el=>{try{localStorage.setItem('mrdubai_pref_'+el.dataset.pref,el.type==='checkbox'?String(el.checked):el.value)}catch(e){}});const status=document.getElementById(statusId);if(status)status.textContent='✓ Settings saved on this device. Preview only.'}
 
 function refreshSettingsInfo(){const u=window.mrDubaiCurrentUser&&window.mrDubaiCurrentUser();const email=document.getElementById('settingsEmail'),uid=document.getElementById('settingsUid'),provider=document.getElementById('settingsProvider');if(email)email.textContent=u?.email||'Not available';if(uid)uid.textContent=u?.uid||'Not available';if(provider)provider.textContent=u?.providerData?.map(p=>p.providerId).join(', ')||'Not available'}
 async function sendPasswordReset(){const u=window.mrDubaiCurrentUser&&window.mrDubaiCurrentUser(),status=document.getElementById('passwordResetStatus');if(!u?.email){status.textContent='No email address is linked to this account.';return}try{await firebase.auth().sendPasswordResetEmail(u.email);status.textContent='Password reset email sent. Check your inbox.'}catch(e){status.textContent='Could not send reset email: '+friendlyAuthError(e)}}
