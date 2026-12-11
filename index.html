@@ -352,7 +352,7 @@ button:focus-visible{outline:2px solid #ffe0a0;outline-offset:3px}
 <button class="layout-option" onclick="selectRoomLayout(16,this)"><span class="layout-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>16</b></button>
 </div>
 <div class="layout-preview-card"><div class="layout-preview-owner">👑</div><div id="layoutPreviewSeats" class="layout-preview-seats"><i></i><i></i><i></i></div><div class="layout-preview-caption"><b id="layoutPreviewTitle">4 Seat Voice Room</b><small id="layoutPreviewDesc">1 host + 3 member seats</small></div></div>
-<button class="btn hold-party-btn" onclick="enterRoom(selectedRoomLayout)">🎙 Hold a Party</button>
+<button class="btn hold-party-btn" onclick="window.enterRoom(selectedRoomLayout)">🎙 Hold a Party</button>
 </div>
 <div class="card create-room-link"><b class="gold">＋ Create Party Room</b><p style="margin:6px 0 12px">Customize room name, welcome message and room settings.</p><button class="btn2" style="width:100%" onclick="show('partySetup')">Create a Room</button></div>
 </section>
@@ -568,7 +568,31 @@ function createPartyPreview(){
  if(cover&&partyCoverData){cover.style.backgroundImage='linear-gradient(90deg,#10182bd9,#10182b88),url("'+partyCoverData+'")';cover.style.backgroundSize='cover';cover.style.backgroundPosition='center'}
  document.getElementById('partyCreateStatus').textContent='Local room preview opened. It is not broadcasting live.';
 }
-async function enterRoom(n){roomsVisited++;activeRoomId='mr-dubai-family-'+n+'-seats';if(roomSeatsUnsubscribe){roomSeatsUnsubscribe();roomSeatsUnsubscribe=null}count=n;joined=false;muted=true;seatState=Array(n).fill(null);document.getElementById('roomtitle').textContent=n+' Seat Party';document.getElementById('seatCountLabel').textContent='1 / '+n+' SEATS';document.getElementById('mic').innerHTML='<span>🎙</span>Mic Off';document.getElementById('mic').classList.remove('active');['gifts','hostpanel','roomsettings'].forEach(x=>document.getElementById(x).classList.add('hidden'));renderSeats();subscribeRoomSeats();loadPreferenceGroups();show('party',document.querySelector('[data-nav=party]'));document.getElementById('status').textContent='Loading your room settings…';await loadSavedRoomSettings();subscribeRoomChat();document.getElementById('status').textContent='Room ready. Tap an available member seat to join.'}
+async function enterRoom(n){
+ const size=Number(n);
+ if(!Number.isInteger(size)||size<2||size>16){const msg=document.getElementById('partyCreateStatus')||document.getElementById('status');if(msg)msg.textContent='Please choose a room layout first.';return}
+ // Open the room screen immediately so a slow Firebase request cannot block navigation.
+ show('party',document.querySelector('[data-nav="party"]'));
+ const status=document.getElementById('status');
+ if(status)status.textContent='Opening your room…';
+ try{
+  roomsVisited++;activeRoomId='mr-dubai-family-'+size+'-seats';
+  if(roomSeatsUnsubscribe){roomSeatsUnsubscribe();roomSeatsUnsubscribe=null}
+  count=size;joined=false;muted=true;seatState=Array(size).fill(null);
+  const title=document.getElementById('roomtitle');if(title)title.textContent=size+' Seat Party';
+  const label=document.getElementById('seatCountLabel');if(label)label.textContent='1 / '+size+' SEATS';
+  const mic=document.getElementById('mic');if(mic){mic.innerHTML='<span>🎙</span>Mic Off';mic.classList.remove('active')}
+  ['gifts','hostpanel','roomsettings'].forEach(x=>{const el=document.getElementById(x);if(el)el.classList.add('hidden')});
+  renderSeats();subscribeRoomSeats();loadPreferenceGroups();
+  if(status)status.textContent='Loading your room settings…';
+  await loadSavedRoomSettings();
+  subscribeRoomChat();
+  if(status)status.textContent='Room ready. Tap an available member seat to join.';
+ }catch(e){
+  if(status)status.textContent='Room opened, but some room data could not load: '+(e&&e.message?e.message:'Please try again.');
+  console.error('MR Dubai room opening error:',e);
+ }
+}
 function makeSeat(i){const owner=i===0;const v=seatState[i];const user=window.mrDubaiCurrentUser&&window.mrDubaiCurrentUser();const profile=owner?{name:document.getElementById('profileName')?.textContent||'Room Owner',memberId:document.getElementById('profileMemberId')?.textContent||'',photo:profilePhotoData,avatar:document.getElementById('editAvatar')?.value||'👤'}:v;const d=document.createElement('button');d.type='button';d.className='seat'+(owner?' owner-seat':'')+(v?' taken':'')+(v&&v.uid===user?.uid?' mine':'');const label=owner?profile.name:(v?(v.name||'Member'):'Open Seat');const avatar=d.querySelector?.('.avatar');d.innerHTML='<div class="avatar"></div><span></span>'+(owner?'<small>ROOM OWNER</small>':(v?'<small>MEMBER</small>':'<small>TAP TO JOIN</small>'));const pic=d.querySelector('.avatar');if(profile.photo){const im=document.createElement('img');im.src=profile.photo;im.alt='';im.style.cssText='width:100%;height:100%;object-fit:cover;border-radius:50%';pic.appendChild(im)}else pic.textContent=owner? '👑':(v?(v.avatar||'👤'):'＋');const text=d.querySelector('span');text.textContent=label+(profile.memberId?' • ID '+profile.memberId:(v&&v.memberId?' • ID '+v.memberId:''));d.disabled=owner||!!v;d.onclick=()=>{if(!owner&&!v)join(i);else document.getElementById('status').textContent='This seat is already occupied.'};return d}
 function renderSeats(){const root=document.getElementById('seats');if(!root)return;root.innerHTML='';const ownerRow=document.createElement('div');ownerRow.className='owner-seat-row';ownerRow.appendChild(makeSeat(0));root.appendChild(ownerRow);const members=document.createElement('div');members.className='member-seats';let rowSizes=[];if(count===16)rowSizes=[2,3,5,5];else{let remaining=count-1;while(remaining>0){const n=Math.min(5,remaining);rowSizes.push(n);remaining-=n}}let index=1;rowSizes.forEach(size=>{const row=document.createElement('div');row.className='seat-row';for(let j=0;j<size&&index<count;j++,index++)row.appendChild(makeSeat(index));members.appendChild(row)});root.appendChild(members);const occupied=1+seatState.filter(Boolean).length;const label=document.getElementById('seatCountLabel');if(label)label.textContent=occupied+' / '+count+' SEATS';const announcement=document.getElementById('roomAnnouncement');if(announcement)announcement.textContent=roomSettings.topic||'Good vibes • Respect everyone • Enjoy together';renderAdmin()}
 async function join(i){
