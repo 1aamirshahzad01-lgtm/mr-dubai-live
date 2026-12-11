@@ -322,8 +322,34 @@ button:focus-visible{outline:2px solid #ffe0a0;outline-offset:3px}
 #party #seats{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:10px!important;width:100%!important;overflow:visible!important}#party #seats>.owner-seat-row{display:flex!important;justify-content:center!important;margin:4px 0 12px!important;width:100%!important}#party #seats>.owner-seat-row>.seat{width:66px!important;max-width:66px!important;height:74px!important;min-height:74px!important;flex:0 0 66px!important;border-radius:34px!important;padding:4px 2px!important}#party #seats>.owner-seat-row>.seat .avatar{width:36px!important;height:36px!important;flex:0 0 36px!important;font-size:19px!important}#party #seats>.member-seats{box-sizing:border-box!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;justify-items:center!important;align-items:start!important;gap:12px 5px!important;width:100%!important;min-width:0!important}#party #seats>.member-seats>.seat{box-sizing:border-box!important;display:flex!important;position:relative!important;flex:none!important;width:100%!important;max-width:58px!important;min-width:0!important;height:66px!important;min-height:66px!important;aspect-ratio:auto!important;border-radius:29px!important;padding:4px 2px!important;gap:3px!important;overflow:hidden!important}#party #seats>.member-seats>.seat .avatar{width:32px!important;height:32px!important;flex:0 0 32px!important;font-size:17px!important}#party #seats>.member-seats>.seat span{display:block!important;width:100%!important;max-width:52px!important;font-size:8px!important;line-height:1.05!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;text-align:center!important}#party #seats>.member-seats>.seat small{font-size:7px!important;line-height:1!important}@media(max-width:390px){#party #seats>.member-seats{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px 4px!important}#party #seats>.member-seats>.seat{max-width:58px!important;height:62px!important;min-height:62px!important}}#party .room-chat{display:block!important;margin:14px 0 20px!important;padding:14px!important;background:linear-gradient(145deg,#18243c,#10192d)!important;border:1px solid #8296bd55!important;border-radius:20px!important}#party .room-chat .chatlog{height:150px!important;min-height:100px!important;max-height:230px!important;overflow-y:auto!important}#party .room-chat .sendrow button{min-width:72px!important}#party #gifts{background:linear-gradient(145deg,#302044,#1e122d)!important;border:1px solid #d4b36b66!important}#party #gifts .giftgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}#party #gifts .gift{min-width:0!important;min-height:88px!important;border-radius:15px!important}@media(max-width:360px){#party #seats .seat-row{gap:6px!important}#party #seats .seat-row>.seat{flex-basis:54px!important;width:54px!important;max-width:54px!important;height:62px!important;min-height:62px!important}#party #gifts .giftgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 
 .settings-menu{display:flex;flex-direction:column;gap:9px;margin:16px 0 30px}.settings-menu-row{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;padding:16px 17px;border:1px solid #7185aa44;border-radius:15px;background:linear-gradient(120deg,#1a2943,#211a36);color:#f7f2e8;font-size:15px;font-weight:650}.settings-menu-row b{font-size:24px;color:#f2d48c}.settings-detail{padding:12px 14px;margin:-3px 0 6px;border:1px solid #7185aa33;border-radius:13px;background:#101a2d}.settings-logout{background:linear-gradient(110deg,#ffb2b2,#d95b68);color:#2b1018}.settings-logout b{color:#2b1018}
+
+/* MR DUBAI LIVE full-screen intro */
+#mrDubaiSplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#10091d;color:#fff9ef;font-family:Arial,sans-serif}
+#mrDubaiSplash .splash-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;filter:brightness(.68)}
+#mrDubaiSplash:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,5,20,.16),rgba(10,5,20,.42) 42%,rgba(10,5,20,.94))}
+#mrDubaiSplash .splash-copy{position:relative;z-index:1;text-align:center;width:min(92%,560px);padding:28px 18px;text-shadow:0 2px 12px #000}
+#mrDubaiSplash .splash-brand{font-size:clamp(29px,8vw,54px);font-weight:900;letter-spacing:1.5px;color:#ffe4a0}
+#mrDubaiSplash .splash-tag{font-size:clamp(15px,4vw,22px);font-weight:800;letter-spacing:3px;margin:9px 0 28px}
+#mrDubaiSplash .splash-role{font-size:14px;line-height:1.9;font-weight:700}
+#mrDubaiSplash .splash-timer{font-size:13px;color:#ffe4a0;margin-top:24px}
+#mrDubaiSplash .splash-skip{position:absolute;z-index:2;top:max(18px,env(safe-area-inset-top));right:18px;border:1px solid #f4d58b;border-radius:22px;padding:10px 17px;background:#21152dcc;color:#fff;font-weight:800}
+#mrDubaiSplash.splash-hide{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s,visibility .35s}
+@media(min-width:700px){#mrDubaiSplash .splash-photo{object-position:center 38%}}
+
 </style></head>
 <body>
+
+<div id="mrDubaiSplash" role="dialog" aria-label="MR Dubai Live welcome screen">
+ <img class="splash-photo" src="mr-dubai-splash.jpg" alt="MR Dubai Live welcome" onerror="this.style.display='none'">
+ <button class="splash-skip" id="mrDubaiSplashSkip" type="button">Skip ›</button>
+ <div class="splash-copy">
+  <div class="splash-brand">MR DUBAI LIVE</div>
+  <div class="splash-tag">EARNING APP</div>
+  <div class="splash-role">OWNER: MR DUBAI<br>SUPER ADMIN: KAINAT MD</div>
+  <div class="splash-timer" id="mrDubaiSplashTimer">Entering in 3 seconds…</div>
+ </div>
+</div>
+
 <div id="authGate">
  <div class="auth-card">
   <h1>✦ MR DUBAI LIVE</h1><p>Sign in to continue to your account.</p>
@@ -842,4 +868,18 @@ async function saveProfile(){
 }
 
 </script></div>
+
+<script>
+(function(){
+ const splash=document.getElementById("mrDubaiSplash");
+ const skip=document.getElementById("mrDubaiSplashSkip");
+ const timer=document.getElementById("mrDubaiSplashTimer");
+ if(!splash)return;
+ let left=3, closed=false;
+ function closeSplash(){if(closed)return;closed=true;splash.classList.add("splash-hide");window.setTimeout(()=>splash.remove(),400)}
+ const interval=window.setInterval(()=>{left--;if(timer)timer.textContent=left>0?("Entering in "+left+" second"+(left===1?"":"s")+"…"):"Opening MR Dubai Live…";if(left<=0){window.clearInterval(interval);closeSplash()}},1000);
+ if(skip)skip.addEventListener("click",()=>{window.clearInterval(interval);closeSplash()});
+})();
+</script>
+
 </body></html>
