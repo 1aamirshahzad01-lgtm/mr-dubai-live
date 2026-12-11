@@ -202,6 +202,66 @@ button:focus-visible{outline:2px solid #ffe0a0;outline-offset:3px}
 #party .room-quick-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 #party .room-quick-actions button{min-width:0;padding:11px 5px;font-size:11px}
 #party .panel{margin-top:14px}
+
+/* Reference-inspired Party Room + Me screen */
+#profile>h1,#profile>p.muted{display:none}
+.me-profile-hero{margin:0 -2px 12px;padding:14px 13px 12px;background:linear-gradient(145deg,#f8fbff,#edf4ff 55%,#fff0ed);color:#1d2638;border-radius:0 0 24px 24px;box-shadow:0 8px 25px #0002}
+.me-profile-toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.me-profile-toolbar>b{font-size:25px;color:#18243a}
+.me-icon-btn{width:39px;height:39px;border:1px solid #d8deea;border-radius:13px;background:#fff;color:#1b2940;font-size:20px}
+.me-profile-identity{display:flex;align-items:center;gap:12px}
+.me-profile-identity .profile-avatar{width:78px;height:78px;flex:0 0 78px;border:3px solid #d7b6ff;background:linear-gradient(135deg,#f7d9ff,#a7b7ff);font-size:36px}
+.me-profile-name{min-width:0;flex:1}
+.me-profile-name h2{font-size:19px;margin:0 0 5px;color:#20283a;overflow-wrap:anywhere}
+.me-profile-id,.me-profile-family{font-size:11px;color:#68758a;margin-top:4px}
+.me-profile-edit{border:0;background:transparent;color:#9aa5b7;font-size:28px}
+.me-social-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:20px;text-align:center}
+.me-social-stats b{display:block;font-size:16px;color:#18243a}.me-social-stats small{font-size:11px;color:#7d8797}
+.me-balance-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.me-balance{position:relative;min-height:82px;border:0;border-radius:17px;padding:13px 14px;text-align:left;overflow:hidden;color:#293044}
+.me-balance small,.me-balance b{display:block;position:relative;z-index:1}.me-balance small{font-size:12px}.me-balance b{font-size:20px;margin-top:5px}
+.me-balance span{position:absolute;right:12px;top:16px;font-size:27px;opacity:.65}
+.coins-balance{background:linear-gradient(110deg,#fffbe0,#fff2b0)}.points-balance{background:linear-gradient(110deg,#ffe9f4,#ffd6ed)}
+.me-vip-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px;border-radius:18px;background:linear-gradient(110deg,#ffdfc9,#ffd8bd 55%,#fff0dc);color:#603c2e;margin-bottom:10px;cursor:pointer}
+.me-vip-banner b{display:block;font-size:16px}.me-vip-banner small{display:block;font-size:10px;margin-top:4px}.me-vip-banner>span{font-size:12px;white-space:nowrap}
+.me-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 5px;padding:17px 8px;background:#fff;border-radius:19px;color:#263248;box-shadow:0 6px 20px #0001}
+.me-shortcuts button,.me-agent-grid button{border:0;background:transparent;color:#273248;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0}
+.me-shortcuts span{font-size:25px}.me-agent-card{margin:14px 0;padding:15px;border:1px solid #d8e5f3;border-radius:20px;background:linear-gradient(140deg,#f1f8ff,#fff)}
+.me-agent-head{display:flex;justify-content:space-between;color:#202b3d;font-size:16px;margin-bottom:16px}.me-agent-head button{border:0;background:transparent;color:#53637c}
+.me-agent-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.me-agent-grid button{font-weight:700}.me-agent-grid span{font-size:25px}
+.me-agent-links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:17px}
+.me-agent-links button{border:0;border-radius:11px;background:#f0f2f6;padding:12px 8px;text-align:left;color:#354056;font-size:11px;font-weight:700}
+.me-agent-card>p{color:#7a879b;font-size:10px;margin-bottom:0}.me-hidden-stats{display:none!important}
+#profile>.card{background:#fff;color:#273248;border-color:#e3e8f0}#profile>.card h3{color:#37445c!important}
+#profile .login-field{background:#f6f8fb;color:#263248;border-color:#d9e0ea}
+#party{padding-top:4px}
+#party .room-top{position:sticky;top:64px;z-index:4;padding:9px 7px;background:#0c1427ed;border:1px solid #ffffff16;border-radius:17px;backdrop-filter:blur(14px)}
+#party .room-announcement{padding:10px 12px;border:1px solid #ffffff20;border-radius:13px;background:#17243c;color:#dbe4f5}
+#party .room-live-tag{display:inline-block;margin:0 0 10px 2px}
+#party .stage{padding:15px 10px 13px;border-radius:22px;background:radial-gradient(ellipse at 50% 15%,#26567a88,transparent 60%),linear-gradient(180deg,#132b45,#0c1b31 70%,#142b39);border:1px solid #839fc044}
+#party .stage-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 5px 15px}
+#party .stage-head b{font-size:16px;color:#fff0c4}#party .stage-head small{display:block;color:#b8c8dd;font-size:10px;margin-top:4px}
+#seats{display:flex!important;flex-direction:column!important;gap:16px!important;align-items:stretch!important;width:100%!important}
+#seats>.owner-seat-row{display:flex!important;justify-content:center!important;width:100%!important;margin:0 0 5px!important}
+#seats>.owner-seat-row>.seat{position:relative!important;display:flex!important;flex:0 0 92px!important;width:92px!important;max-width:92px!important;min-height:100px!important;aspect-ratio:auto!important;border-radius:50% 50% 18px 18px!important;background:linear-gradient(145deg,#ffe8a6,#9b6c32)!important;color:#31233a!important}
+#seats>.member-seats{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:13px 9px!important;width:100%!important;align-items:start!important;justify-items:stretch!important}
+#seats>.member-seats>.seat{position:relative!important;display:flex!important;flex:none!important;width:100%!important;max-width:none!important;min-width:0!important;min-height:90px!important;aspect-ratio:1/1!important;padding:7px 2px!important;border-radius:50%!important;background:linear-gradient(145deg,#263c5b,#17253e)!important;border:1px solid #b4c8e555!important;color:#e8eef9!important;overflow:hidden!important}
+#seats .seat .avatar{width:43px!important;height:43px!important;flex:0 0 43px!important;font-size:21px!important;background:linear-gradient(135deg,#f8e2ff,#9eb6ff)!important}
+#seats .seat span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px}
+#seats .seat small{font-size:8px!important;color:#ffe1a0!important}
+#seats .seat.taken{border-style:solid!important;background:linear-gradient(145deg,#53436f,#253653)!important}
+#seats .seat:disabled{opacity:1!important}
+#party .stage-foot{display:flex;justify-content:space-between;gap:8px;margin:17px 3px 0;padding-top:11px;border-top:1px solid #ffffff1c;color:#b9c7da;font-size:10px}
+#party .room-control-dock{padding:12px;border:1px solid #ffffff20;border-radius:21px;background:linear-gradient(145deg,#17253e,#101a2e);margin:13px 0}
+#party .controls{margin:0 0 10px;grid-template-columns:repeat(4,minmax(0,1fr))}
+#party .controls button{min-height:78px;background:linear-gradient(145deg,#263a59,#182640);border:1px solid #91a7c333;border-radius:15px}
+#party .room-quick-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#party .room-quick-actions button{padding:11px 4px;font-size:10px;border-radius:13px}
+#party .room-chat{display:block!important;background:linear-gradient(145deg,#17253d,#101a2d);border-radius:20px;padding:14px;margin:14px 0}
+#party .room-chat .chatlog{min-height:150px;max-height:280px}
+#party .room-settings{background:linear-gradient(145deg,#17253d,#101a2d);border-radius:20px}
+#party #status{background:#17243a;border-radius:15px;border:1px solid #8296bd33;color:#dce6f5}
+@media(max-width:390px){#seats>.member-seats{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px 8px!important}#seats>.member-seats>.seat{min-height:84px!important}#party .controls button{font-size:10px}}
 </style></head>
 <body>
 <div id="authGate">
@@ -269,12 +329,12 @@ button:focus-visible{outline:2px solid #ffe0a0;outline-offset:3px}
  </div>
 </section>
 <section id="party" class="hidden">
-<div class="room-top"><button class="roundbtn" onclick="show('home',document.querySelectorAll('nav button')[0])">‹</button><div class="room-info"><h2 id="roomtitle">4 Seat Party</h2><small>MR DUBAI LIVE • ROOM ID: 6629923</small></div><div class="room-stats"><span class="stat-pill">🟢 <b id="viewerCount">1</b></span><button class="roundbtn" onclick="togglePanel('roomsettings')">⚙</button></div></div>
+<div class="room-top"><button class="roundbtn" onclick="show('home',document.querySelector('[data-nav=party]'))">×</button><div class="room-info"><h2 id="roomtitle">4 Seat Party</h2><small>🌐 MR DUBAI LIVE • VOICE PARTY</small></div><div class="room-stats"><span class="stat-pill">🟢 <b id="viewerCount">1</b></span><button class="roundbtn" onclick="togglePanel('roomsettings')">⚙</button></div></div>
 <p id="roomAnnouncement" class="muted room-announcement">Good vibes • Respect everyone • Enjoy together</p>
-<span class="tag">● LIVE ROOM</span></div>
+<span class="tag room-live-tag">● LIVE ROOM</span>
 <div class="stage"><div class="stage-head"><div><b>🎤 Voice Seats</b><small>Tap an empty seat to request a seat</small></div><span class="tag" id="seatCountLabel">0 / 4 SEATS</span></div><div class="seats" id="seats"></div><div class="stage-foot"><span>🔒 Safe community space</span><span>MR DUBAI LIVE</span></div></div>
 <div class="room-control-dock"><div class="controls"><button id="mic" onclick="micToggle()"><span>🎙</span>Mic Off</button><button onclick="togglePanel('gifts')"><span>🎁</span>Gifts</button><button onclick="document.getElementById('chat').scrollIntoView({behavior:'smooth',block:'center'});document.getElementById('message').focus()"><span>💬</span>Chat</button><button onclick="raiseHand()"><span>✋</span>Raise Hand</button></div>
-<div class="room-quick-actions"><button onclick="togglePanel('hostpanel')">👑 Owner Tools</button><button onclick="togglePanel('roomsettings')">⚙ Settings</button><button onclick="show('home')">↙ Leave Room</button></div></div>
+<div class="room-quick-actions"><button onclick="togglePanel('hostpanel')">👑 Owner Tools</button><button onclick="togglePanel('roomsettings')">⚙ Settings</button><button onclick="leaveRoom()">↙ Leave Room</button></div></div>
 
 <div id="roomsettings" class="panel room-settings hidden">
   <div class="settings-head"><div><b class="gold">⚙ Room Settings</b><div class="muted">Manage your room experience</div></div><button class="roundbtn settings-close" onclick="togglePanel('roomsettings')" aria-label="Close room settings">×</button></div>
@@ -341,17 +401,36 @@ button:focus-visible{outline:2px solid #ffe0a0;outline-offset:3px}
 <div class="preference-row"><div><b>Profile language</b><small>Preferred app display language</small></div><select class="preference-select" data-pref="profileLanguage"><option>English</option><option>اردو</option><option>العربية</option></select></div>
 <div class="preference-row"><div><b>Profile activity notifications</b><small>Updates about followers and profile visits</small></div><label class="switch"><input type="checkbox" data-pref="profileAlerts" checked><span></span></label></div>
 <button class="btn settings-save" onclick="savePreferenceGroup('profilePreferences','profilePreferenceStatus')">Save Profile Settings</button><div id="profilePreferenceStatus" class="preference-status" aria-live="polite"></div></div>
-<div class="profile-cover">
-  <div class="profile-head" style="padding:0;border:0;background:transparent;margin-bottom:12px">
-    <div id="profileAvatar" class="profile-avatar">👤</div>
-    <div style="min-width:0"><h2 class="gold" id="profileName" style="margin:0 0 5px">MR Dubai Member</h2><div class="muted">COMMUNITY MEMBER</div><div class="profile-id">ID: 6629923 • Dubai, UAE</div></div>
-  </div>
-  <div class="tag" style="display:inline-block">✦ MR DUBAI FAMILY</div>
+<div class="me-profile-hero">
+ <div class="me-profile-toolbar"><b>Me</b><button class="me-icon-btn" onclick="show('settings')">⚙</button></div>
+ <div class="me-profile-identity">
+  <div id="profileAvatar" class="profile-avatar">👤</div>
+  <div class="me-profile-name"><h2 id="profileName">MR Dubai Member</h2><div class="me-profile-id">✦ LV 1 &nbsp; ID 6629923</div><div class="me-profile-family">🇦🇪 MR Dubai Family</div></div>
+  <button class="me-profile-edit" onclick="document.getElementById('editName').scrollIntoView({behavior:'smooth'});document.getElementById('editName').focus()">›</button>
+ </div>
+ <div class="me-social-stats">
+  <div><b>0</b><small>Friends</small></div><div><b>0</b><small>Following</small></div><div><b>0</b><small>Followers</small></div><div><b>0</b><small>Visitors</small></div>
+ </div>
 </div>
-<div class="profile-stats">
-  <div class="profile-stat"><b id="roomsVisited">0</b><small>Rooms</small></div>
-  <div class="profile-stat"><b id="giftsSent">0</b><small>Gifts sent</small></div>
-  <div class="profile-stat"><b id="profileCoins">1,000</b><small>Coins</small></div>
+<div class="me-balance-row">
+ <button class="me-balance coins-balance" onclick="show('wallet')"><small>Coins</small><b id="profileCoins">1,000</b><span>🪙</span></button>
+ <button class="me-balance points-balance" onclick="show('wallet')"><small>Points</small><b>0</b><span>💎</span></button>
+</div>
+<div class="me-vip-banner" onclick="show('vip')"><div><b>👑 Diamond VIP</b><small>VIP privileges and daily rewards</small></div><span>View ›</span></div>
+<div class="me-shortcuts">
+ <button onclick="show('reward')"><span>🎁</span>Reward</button><button onclick="show('rank')"><span>🏆</span>Rank</button><button onclick="show('games')"><span>🎮</span>Fun Island</button><button onclick="show('store')"><span>🛍️</span>Store</button>
+ <button onclick="show('invite')"><span>🤝</span>Invite</button><button onclick="show('vip')"><span>💜</span>Honor Level</button><button onclick="show('agency')"><span>💗</span>Fan Club</button><button onclick="show('medal')"><span>🏅</span>Medal Wall</button>
+</div>
+<div class="me-agent-card">
+ <div class="me-agent-head"><b>Agent</b><button onclick="show('agency')">All ›</button></div>
+ <div class="me-agent-grid"><button onclick="show('agency')"><span>👤</span>Agent</button><button onclick="show('agency')"><span>➕</span>Add Host</button><button onclick="show('invite')"><span>🧑‍🤝‍🧑</span>Invite Agent</button><button onclick="show('wallet')"><span>🪙</span>Coins Trading</button></div>
+ <div class="me-agent-links"><button onclick="show('agency')">📁 Agent Rewards</button><button onclick="show('rank')">📊 Agent Ranking</button><button onclick="show('agency')">💠 Diamond Agent</button><button onclick="show('agency')">🎁 Agent Activities</button></div>
+ <p class="muted">Agent tools are preview links; agency services need a verified backend.</p>
+</div>
+<div class="profile-stats me-hidden-stats" aria-label="Activity statistics">
+ <div class="profile-stat"><b id="roomsVisited">0</b><small>Rooms visited</small></div>
+ <div class="profile-stat"><b id="giftsSent">0</b><small>Gifts sent</small></div>
+ <div class="profile-stat"><b id="profileCoinsMirror">1,000</b><small>Coin balance</small></div>
 </div>
 <div class="card">
   <h3 class="gold">Edit Profile</h3>
