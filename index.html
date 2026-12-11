@@ -262,6 +262,18 @@ button:focus-visible{outline:2px solid #ffe0a0;outline-offset:3px}
 #party .room-settings{background:linear-gradient(145deg,#17253d,#101a2d);border-radius:20px}
 #party #status{background:#17243a;border-radius:15px;border:1px solid #8296bd33;color:#dce6f5}
 @media(max-width:390px){#seats>.member-seats{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px 8px!important}#seats>.member-seats>.seat{min-height:84px!important}#party .controls button{font-size:10px}}
+
+.profile-avatar-button{position:relative;overflow:hidden;padding:0;cursor:pointer;flex:0 0 88px;width:88px;height:88px;border-radius:50%;border:3px solid #ffd778;background:linear-gradient(135deg,#ffe7a4,#b77d2f)}
+.profile-avatar-button small{position:absolute;bottom:0;left:0;right:0;padding:3px;background:#080b18c9;color:#fff;font-size:9px;text-align:center}
+.profile-avatar-image{width:100%;height:100%;object-fit:cover;border-radius:50%}.profile-avatar-image.hidden{display:none!important}
+#seats>.owner-seat-row>.seat{flex:0 0 62px!important;width:62px!important;max-width:62px!important;min-height:70px!important;border-radius:50%!important;padding:3px!important}
+.owner-seat-row{margin:0 0 8px!important}
+#seats>.member-seats{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;justify-items:center!important}
+#seats>.member-seats>.seat{width:58px!important;max-width:58px!important;min-height:66px!important;height:66px!important;aspect-ratio:auto!important;border-radius:50%!important;padding:3px!important;gap:2px!important;flex:none!important}
+#seats .seat .avatar{width:27px!important;height:27px!important;flex:0 0 27px!important;font-size:15px!important}
+#seats .seat span{font-size:8px!important;max-width:52px!important}
+#seats .seat small{font-size:7px!important}
+@media(max-width:390px){#seats>.member-seats{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important}#seats>.member-seats>.seat{width:54px!important;max-width:54px!important;height:62px!important;min-height:62px!important}}
 </style></head>
 <body>
 <div id="authGate">
@@ -404,7 +416,7 @@ button:focus-visible{outline:2px solid #ffe0a0;outline-offset:3px}
 <div class="me-profile-hero">
  <div class="me-profile-toolbar"><b>Me</b><button class="me-icon-btn" onclick="show('settings')">⚙</button></div>
  <div class="me-profile-identity">
-  <div id="profileAvatar" class="profile-avatar">👤</div>
+  <button type="button" id="profileAvatarButton" class="profile-avatar profile-avatar-button" onclick="document.getElementById('profilePhotoInput').click()" aria-label="Upload profile photo"><span id="profileAvatarFallback">👤</span><img id="profileAvatarImage" class="profile-avatar-image hidden" alt="Profile photo"><small>＋ Photo</small></button>
   <div class="me-profile-name"><h2 id="profileName">MR Dubai Member</h2><div class="me-profile-id">✦ LV 1 &nbsp; ID 6629923</div><div class="me-profile-family">🇦🇪 MR Dubai Family</div></div>
   <button class="me-profile-edit" onclick="document.getElementById('editName').scrollIntoView({behavior:'smooth'});document.getElementById('editName').focus()">›</button>
  </div>
@@ -438,27 +450,8 @@ button:focus-visible{outline:2px solid #ffe0a0;outline-offset:3px}
   <label class="muted" for="editUsername">Username</label><input id="editUsername" class="login-field" maxlength="20" placeholder="@username">
   <label class="muted" for="editBio">About me</label><textarea id="editBio" class="login-field" maxlength="120" rows="3" placeholder="Write a short introduction" style="resize:vertical"></textarea>
   <label class="muted" for="editCountry">Country / City</label><input id="editCountry" class="login-field" maxlength="40" placeholder="e.g. Dubai">
-  <label class="muted" for="editAvatar">Profile icon</label><select id="editAvatar" class="login-field"><option>👤</option><option>🌟</option><option>🎤</option><option>🌹</option><option>👑</option><option>💎</option></select>
+  <label class="muted" for="profilePhotoInput">Profile photo</label><input id="profilePhotoInput" class="login-field" type="file" accept="image/*" onchange="previewProfilePhoto(this)"><p class="muted">Choose a photo from your phone. It will be resized before saving.</p><label class="muted" for="editAvatar">Or choose an icon</label><select id="editAvatar" class="login-field"><option>👤</option><option>🌟</option><option>🎤</option><option>🌹</option><option>👑</option><option>💎</option></select>
   <button class="btn login-wide" onclick="saveProfile()">Save Profile</button><p id="profileMessage" class="muted" aria-live="polite">Your profile is saved on this device in preview mode.</p>
-</div>
-<div class="card">
-  <h3 class="gold">✦ ME SERVICES</h3>
-  <div class="me-grid">
-    <button class="me-tile" onclick="show('wallet')"><span>👛</span>Wallet<small>Coins & Withdraw</small></button>
-    <button class="me-tile" onclick="show('vip')"><span>👑</span>VIP 1 Folder<small>VIP 1–10 • Gifts • Entry • Rewards</small></button>
-    <button class="me-tile" onclick="show('reward')"><span>🎁</span>Reward</button>
-    <button class="me-tile" onclick="show('rank')"><span>🏆</span>Rank</button>
-    <button class="me-tile" onclick="show('games')"><span>🎮</span>Games</button>
-    <button class="me-tile" onclick="show('bag')"><span>🎒</span>Bag</button>
-    <button class="me-tile" onclick="show('store')"><span>🛍️</span>Store</button>
-    <button class="me-tile" onclick="show('medal')"><span>🏅</span>Medal</button>
-    <button class="me-tile" onclick="show('invite')"><span>🤝</span>Invite</button>
-    <button class="me-tile" onclick="show('agency')"><span>🏢</span>Agency</button>
-    <button class="me-tile" onclick="show('trending')"><span>🔥</span>Coins Trending</button>
-    <button class="me-tile" onclick="show('help')"><span>🛟</span>Help Center</button>
-    <button class="me-tile" onclick="show('tasks')"><span>🎯</span>Room Tasks</button><button class="me-tile" onclick="show('settings')"><span>⚙️</span>Settings<small>Account & About</small></button>
-  </div>
-  <p class="muted">All menu pages are demo previews. Features requiring accounts, online services or payments are not connected.</p>
 </div>
 </section>
 <section id="settings" class="hidden">
@@ -492,7 +485,7 @@ button:focus-visible{outline:2px solid #ffe0a0;outline-offset:3px}
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
-let count=4,joined=false,muted=true,coins=1000,seatState=[],roomsVisited=0,giftsSent=0,activeRoomId='mr-dubai-family',roomChatUnsubscribe=null,roomSeatsUnsubscribe=null;
+let count=4,joined=false,muted=true,coins=1000,seatState=[],roomsVisited=0,giftsSent=0,activeRoomId='mr-dubai-family',roomChatUnsubscribe=null,roomSeatsUnsubscribe=null,profilePhotoData='',profilePhotoPending='';
 function show(id,el){['home','inbox','center','settings','partySetup','trending','party','bag','wallet','profile','vip','reward','rank','games','store','medal','invite','agency','help','tasks'].forEach(x=>{const section=document.getElementById(x);if(section)section.classList.toggle('hidden',x!==id)});document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));const navButton=el||document.querySelector('[data-nav="'+(id==='home'?'party':id)+'"]');if(navButton)navButton.classList.add('active');window.scrollTo({top:0,behavior:'instant'});if(id==='profile'){refreshProfileStats();renderVipLevels()}if(id==='settings'){refreshSettingsInfo()}if(id==='vip'){renderVipMirror()}if(id==='wallet'){document.getElementById('walletbal').textContent=coins.toLocaleString();walletTab('coins')}}
 const defaultRoomSettings={theme:'royal',topic:'',privateRoom:false,approveSeats:true,allowMic:true,allowChat:true,allowGifts:true,roomNotifications:true,showMemberList:true,roomTextChat:true,roomGifts:true,muteNewMembers:false,roomSlowMode:false};
 let roomSettings={...defaultRoomSettings};
@@ -520,7 +513,15 @@ function createPartyPreview(){
 async function enterRoom(n){roomsVisited++;activeRoomId='mr-dubai-family-'+n+'-seats';if(roomSeatsUnsubscribe){roomSeatsUnsubscribe();roomSeatsUnsubscribe=null}count=n;joined=false;muted=true;seatState=Array(n).fill(null);document.getElementById('roomtitle').textContent=n+' Seat Party';document.getElementById('seatCountLabel').textContent='1 / '+n+' SEATS';document.getElementById('mic').innerHTML='<span>🎙</span>Mic Off';document.getElementById('mic').classList.remove('active');['gifts','hostpanel','roomsettings'].forEach(x=>document.getElementById(x).classList.add('hidden'));renderSeats();subscribeRoomSeats();loadPreferenceGroups();show('party',document.querySelector('[data-nav=party]'));document.getElementById('status').textContent='Loading your room settings…';await loadSavedRoomSettings();subscribeRoomChat();document.getElementById('status').textContent='Room ready. Tap an available member seat to join.'}
 function makeSeat(i){const owner=i===0;const v=seatState[i];const d=document.createElement('button');d.type='button';d.className='seat'+(owner?' owner-seat':'')+(v?' taken':'')+(v==='You'?' mine':'');const label=owner?(document.getElementById('profileName')?.textContent||'Room Owner'):(v||'Open Seat');d.innerHTML='<div class="avatar">'+(owner?'👑':(v?'👤':'＋'))+'</div><span></span>'+(owner?'<small>ROOM OWNER</small>':(v?'<small>MEMBER</small>':'<small>TAP TO JOIN</small>'));d.querySelector('span').textContent=label;d.disabled=owner||!!v;d.onclick=()=>{if(!owner&&!v)join(i);else document.getElementById('status').textContent='This seat is already occupied.'};return d}
 function renderSeats(){const s=document.getElementById('seats');s.innerHTML='';s.classList.toggle('owner-five',count===5);const ownerRow=document.createElement('div');ownerRow.className='owner-seat-row';ownerRow.appendChild(makeSeat(0));s.appendChild(ownerRow);const members=document.createElement('div');members.className='member-seats';for(let i=1;i<count;i++)members.appendChild(makeSeat(i));s.appendChild(members);const occupied=1+seatState.filter(Boolean).length;const label=document.getElementById('seatCountLabel');if(label)label.textContent=occupied+' / '+count+' SEATS';const announcement=document.getElementById('roomAnnouncement');if(announcement)announcement.textContent=roomSettings.topic||'Good vibes • Respect everyone • Enjoy together';renderAdmin()}
-async function join(i){if(i===0){document.getElementById('status').textContent='The room owner seat is reserved for the host.';return}if(joined){document.getElementById('status').textContent='You already joined a seat in this room.';return}const user=window.mrDubaiCurrentUser&&window.mrDubaiCurrentUser();if(!user){document.getElementById('status').textContent='Please sign in first.';return}const ref=firebase.firestore().collection('rooms').doc(activeRoomId).collection('seats').doc('seat-'+i);try{await firebase.firestore().runTransaction(async tx=>{const snap=await tx.get(ref);if(snap.exists)throw new Error('This seat is already occupied.');tx.set(ref,{uid:user.uid,name:(document.getElementById('profileName')?.textContent||user.displayName||'Member').slice(0,30),seatIndex:i,createdAt:firebase.firestore.FieldValue.serverTimestamp()})});joined=true;document.getElementById('status').textContent='Seat '+(i+1)+' joined. Other members will see it live.'}catch(e){document.getElementById('status').textContent='Could not join seat: '+(e.message||friendlyAuthError(e))}}
+async function join(i){
+ const status=document.getElementById("status"),user=window.mrDubaiCurrentUser&&window.mrDubaiCurrentUser();
+ if(i<=0){status.textContent="The host seat is reserved. Choose a numbered member seat.";return}
+ if(joined){status.textContent="You already have a seat in this room. Leave your current seat first.";return}
+ if(!user){status.textContent="Please sign in first.";return}
+ const ref=firebase.firestore().collection("rooms").doc(activeRoomId).collection("seats").doc("seat-"+i);
+ try{await firebase.firestore().runTransaction(async tx=>{const snap=await tx.get(ref);if(snap.exists)throw new Error("This seat is already occupied. Please choose another.");tx.set(ref,{uid:user.uid,name:(document.getElementById("profileName")?.textContent||user.displayName||"Member").slice(0,30),seatIndex:i,createdAt:firebase.firestore.FieldValue.serverTimestamp()})});joined=true;status.textContent="✓ You joined seat "+i+". Your seat is now reserved."}
+ catch(e){status.textContent="Seat not joined: "+(e.message||friendlyAuthError(e))}
+}
 function subscribeRoomSeats(){const user=window.mrDubaiCurrentUser&&window.mrDubaiCurrentUser();if(!user)return;roomSeatsUnsubscribe=firebase.firestore().collection('rooms').doc(activeRoomId).collection('seats').onSnapshot(snapshot=>{seatState=Array(count).fill(null);joined=false;snapshot.forEach(doc=>{const d=doc.data(),i=Number(d.seatIndex);if(i>0&&i<count){seatState[i]=d.name||'Member';if(d.uid===user.uid)joined=true}});renderSeats()},error=>{document.getElementById('status').textContent='Live seats unavailable: '+friendlyAuthError(error)})}
 async function leaveRoom(){const user=window.mrDubaiCurrentUser&&window.mrDubaiCurrentUser();if(user){try{const ref=firebase.firestore().collection('rooms').doc(activeRoomId).collection('seats');const snap=await ref.where('uid','==',user.uid).get();const batch=firebase.firestore().batch();snap.forEach(doc=>batch.delete(doc.ref));await batch.commit()}catch(e){document.getElementById('status').textContent='Could not leave seat: '+friendlyAuthError(e);return}}if(roomSeatsUnsubscribe){roomSeatsUnsubscribe();roomSeatsUnsubscribe=null}if(roomChatUnsubscribe){roomChatUnsubscribe();roomChatUnsubscribe=null}joined=false;show('partySetup')}
 function renderAdmin(){let a=document.getElementById('adminlist');if(!a)return;a.innerHTML='';seatState.forEach((v,i)=>{if(!v)return;let row=document.createElement('div');row.className='adminrow';let label=document.createElement('span');label.textContent='Seat '+(i+1)+' • '+v;row.appendChild(label);if(v!=='You'){let b=document.createElement('button');b.className='btn2';b.textContent='Remove';b.onclick=()=>{seatState[i]=null;renderSeats();document.getElementById('status').textContent='Removed demo occupant from Seat '+(i+1)+'.'};row.appendChild(b)}else{let tag=document.createElement('span');tag.className='gold';tag.textContent='Owner';row.appendChild(tag)}a.appendChild(row)})}
@@ -569,7 +570,7 @@ function useBagItem(name){
 }
 
 function saveProfile(){const data={name:document.getElementById('editName').value.trim()||'MR Dubai Member',username:document.getElementById('editUsername').value.trim(),bio:document.getElementById('editBio').value.trim(),country:document.getElementById('editCountry').value.trim(),avatar:document.getElementById('editAvatar').value};try{localStorage.setItem('mrdubai_demo_profile',JSON.stringify(data));applyProfile(data);document.getElementById('profileMessage').textContent='Profile saved on this device.'}catch(e){document.getElementById('profileMessage').textContent='Could not save on this browser. You can still preview the profile.'}}
-function applyProfile(data){document.getElementById('profileName').textContent=data.name||'MR Dubai Member';document.getElementById('profileAvatar').textContent=data.avatar||'👤';document.getElementById('editName').value=data.name||'';document.getElementById('editUsername').value=data.username||'';document.getElementById('editBio').value=data.bio||'';document.getElementById('editCountry').value=data.country||'';document.getElementById('editAvatar').value=data.avatar||'👤'}
+function applyProfile(data){document.getElementById("profileName").textContent=data.name||"MR Dubai Member";document.getElementById("profileAvatarFallback").textContent=data.avatar||"👤";const img=document.getElementById("profileAvatarImage");if(img){if(data.profilePhoto){img.src=data.profilePhoto;img.classList.remove("hidden");document.getElementById("profileAvatarFallback").classList.add("hidden")}else{img.removeAttribute("src");img.classList.add("hidden");document.getElementById("profileAvatarFallback").classList.remove("hidden")}}document.getElementById("editName").value=data.name||"";document.getElementById("editUsername").value=data.username||"";document.getElementById("editBio").value=data.bio||"";document.getElementById("editCountry").value=data.country||"";document.getElementById("editAvatar").value=data.avatar||"👤"}
 function refreshProfileStats(){document.getElementById('roomsVisited').textContent=roomsVisited;document.getElementById('giftsSent').textContent=giftsSent;document.getElementById('profileCoins').textContent=coins.toLocaleString()}
 
 function renderVipMirror(){const box=document.getElementById('vipLevelsMirror');if(!box)return;box.innerHTML='';for(let n=1;n<=10;n++){const b=document.createElement('button');b.className='vip-level'+(n===currentVipLevel?' selected':'');b.innerHTML='<b>👑 VIP '+n+'</b><small>Entry: '+formatCoins(vipThresholds[n-1])+' points</small><small>Daily return: '+formatCoins(vipDailyRewards[n-1])+' coins</small><small>🎁 '+vipGiftPacks[n-1]+'</small>';b.onclick=()=>{setVipLevel(n);document.getElementById('vipMirrorReward').textContent='VIP '+n+' daily return: '+formatCoins(vipDailyRewards[n-1])+' demo coins.';renderVipMirror()};box.appendChild(b)}document.getElementById('vipMirrorReward').textContent='VIP '+currentVipLevel+' daily return: '+formatCoins(vipDailyRewards[currentVipLevel-1])+' demo coins.'}
@@ -640,7 +641,7 @@ try {
     if(data.bio)document.getElementById("editBio").value=data.bio;
     if(data.country)document.getElementById("editCountry").value=data.country;
     if(data.avatar)document.getElementById("editAvatar").value=data.avatar;
-    applyProfile({name:data.displayName||user.displayName||"MR Dubai Member",username:data.username||"",bio:data.bio||"",country:data.country||"",avatar:data.avatar||"👤"});
+    profilePhotoData=data.profilePhoto||"";applyProfile({name:data.displayName||user.displayName||"MR Dubai Member",username:data.username||"",bio:data.bio||"",country:data.country||"",avatar:data.avatar||"👤",profilePhoto:profilePhotoData});
     loadPreferenceGroups(data.preferences||{});
     loadRoomSettings(data.roomSettings||null);
     applyRoomSettings();
@@ -679,15 +680,29 @@ function friendlyAuthError(e){
  const messages={"auth/invalid-email":"Enter a valid email address.","auth/user-not-found":"No account found for this email.","auth/wrong-password":"Incorrect email or password.","auth/email-already-in-use":"This email already has an account. Please log in.","auth/weak-password":"Choose a password with at least 6 characters.","auth/popup-closed-by-user":"Google sign-in was closed.","auth/unauthorized-domain":"This website domain is not authorized in Firebase Authentication settings.","auth/network-request-failed":"Network problem. Please try again."};
  return messages[e.code]||e.message||"Sign-in failed. Please try again.";
 }
+
+async function previewProfilePhoto(input){
+ const file=input.files&&input.files[0];if(!file)return;
+ if(!file.type.startsWith("image/")){document.getElementById("profileMessage").textContent="Please choose an image file.";return}
+ if(file.size>10*1024*1024){document.getElementById("profileMessage").textContent="Choose a photo smaller than 10 MB.";input.value="";return}
+ try{
+  const raw=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});
+  const img=await new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=reject;image.src=raw});
+  const size=320,scale=Math.min(size/img.width,size/img.height,1),canvas=document.createElement("canvas");canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+  profilePhotoPending=canvas.toDataURL("image/jpeg",0.76);
+  applyProfile({name:document.getElementById("editName").value||document.getElementById("profileName").textContent,username:document.getElementById("editUsername").value,bio:document.getElementById("editBio").value,country:document.getElementById("editCountry").value,avatar:document.getElementById("editAvatar").value,profilePhoto:profilePhotoPending});
+  document.getElementById("profileMessage").textContent="Photo preview ready. Press Save Profile to keep it.";
+ }catch(e){document.getElementById("profileMessage").textContent="Could not read this photo. Please choose another."}
+}
 async function saveProfile(){
  if(profileSaveBusy)return;
  const user=window.mrDubaiCurrentUser&&window.mrDubaiCurrentUser();
  if(!user){document.getElementById("profileMessage").textContent="Please sign in first.";return}
- const data={displayName:document.getElementById("editName").value.trim()||"MR Dubai Member",username:document.getElementById("editUsername").value.trim(),bio:document.getElementById("editBio").value.trim(),country:document.getElementById("editCountry").value.trim(),avatar:document.getElementById("editAvatar").value};
+ const data={displayName:document.getElementById("editName").value.trim()||"MR Dubai Member",username:document.getElementById("editUsername").value.trim(),bio:document.getElementById("editBio").value.trim(),country:document.getElementById("editCountry").value.trim(),avatar:document.getElementById("editAvatar").value,profilePhoto:profilePhotoPending||profilePhotoData||""};
  profileSaveBusy=true;document.getElementById("profileMessage").textContent="Saving securely…";
  try{
   await firebase.firestore().collection("users").doc(user.uid).set(data,{merge:true});
-  applyProfile({name:data.displayName,username:data.username,bio:data.bio,country:data.country,avatar:data.avatar});
+  profilePhotoData=data.profilePhoto;profilePhotoPending="";applyProfile({name:data.displayName,username:data.username,bio:data.bio,country:data.country,avatar:data.avatar,profilePhoto:data.profilePhoto});
   document.getElementById("profileMessage").textContent="Profile saved to your Firebase account.";
  }catch(e){document.getElementById("profileMessage").textContent="Profile save failed: "+friendlyAuthError(e)}
  finally{profileSaveBusy=false}
