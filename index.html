@@ -583,6 +583,52 @@ body.room-fullscreen #party.room-minimized .room-top{flex:0 0 auto!important}
   body.room-fullscreen #party .room-top {flex-basis:43px!important;min-height:43px!important}
 }
 
+
+/* Clean profile page based on the supplied mobile reference */
+.mrd-profile-page{background:#f4f4f4!important;color:#333!important;min-height:calc(100dvh - 65px);padding:0 14px 95px!important;margin:-10px -10px 0!important}
+.mrd-profile-top{margin:0 -4px;padding:12px 14px 18px;text-align:center;background:linear-gradient(180deg,#f6d86d 0%,#fff7dc 36%,#f4f4f4 74%);color:#333}
+.mrd-profile-top-icons{height:38px;display:flex;justify-content:space-between;align-items:center}
+.mrd-gear{width:38px;height:38px;border:0;border-radius:50%;background:#fff8;color:#26344b;font-size:23px}
+.mrd-avatar{display:grid;place-items:center;position:relative;width:116px;height:116px;margin:12px auto 8px;border:5px solid #e8c55c;border-radius:50%;background:linear-gradient(145deg,#fff1ad,#b57b28);box-shadow:0 5px 18px #9c772e55;color:#352b1b;font-size:48px;overflow:hidden}
+.mrd-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.mrd-avatar small{position:absolute;right:0;bottom:0;width:25px;height:25px;border-radius:50%;background:#fff;color:#333;font-size:14px}
+.mrd-profile-top h2{margin:8px 0 3px;font-size:23px;color:#18316e;font-weight:900}
+.mrd-member-id{display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px;color:#80551e}
+.mrd-member-id button{border:0;background:transparent;font-size:18px;color:#555}
+.mrd-levels{display:flex;align-items:center;justify-content:center;gap:8px;margin:9px 0 22px}
+.mrd-levels span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#168bd7;color:white;font-size:19px}
+.mrd-levels b{padding:5px 10px;border-radius:18px;background:linear-gradient(90deg,#4b8c75,#9be4c4);color:#fff;font-size:12px}
+.mrd-social-stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.mrd-social-stats>div+div{border-left:1px solid #d6d6d6}
+.mrd-social-stats b{display:block;font-size:27px;font-weight:500;color:#333}
+.mrd-social-stats small{display:block;font-size:14px;color:#555;margin-top:2px}
+.mrd-balance-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 16px}
+.mrd-balance{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border:0;border-radius:0 0 17px 17px;color:white;text-align:left;font-size:25px;font-weight:800}
+.mrd-coins{background:linear-gradient(110deg,#ff9b19,#c64b08)}
+.mrd-points{background:linear-gradient(110deg,#367de9,#1744b6)}
+.mrd-balance span{font-size:26px}
+.mrd-feature-card{background:#fff;border-radius:20px;margin:0 0 16px;padding:18px 10px;display:grid;gap:16px;box-shadow:0 2px 8px #00000008}
+.mrd-three{grid-template-columns:repeat(3,minmax(0,1fr));text-align:center}
+.mrd-feature-card button{min-width:0;border:0;background:transparent;color:#555;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;font-size:13px}
+.mrd-feature-card button b{font-size:13px;font-weight:700}
+.mrd-tile{width:66px;height:66px;display:grid;place-items:center;border-radius:18px;color:white;font-size:31px;box-shadow:inset 0 2px 5px #fff8,0 3px 7px #0002}
+.mrd-tile.mall{background:linear-gradient(145deg,#ffb34e,#e44b05)}
+.mrd-tile.vip{background:linear-gradient(145deg,#76aaff,#1750c8)}
+.mrd-tile.task{background:linear-gradient(145deg,#e77aff,#9b16cb)}
+.mrd-services{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:24px;padding:25px 8px}
+.mrd-services button{min-height:72px;gap:8px}
+.mrd-services button>span{font-size:31px;line-height:1.1;color:#555}
+.mrd-settings-page{background:#f5f5f5!important;color:#222!important;min-height:calc(100dvh - 65px);padding:0 14px 90px!important;margin:-10px -10px 0!important}
+.mrd-settings-head{height:56px;display:flex;align-items:center;justify-content:space-between;color:#202a3a}
+.mrd-settings-head h2{font-size:19px;margin:0}
+.mrd-settings-head button{border:0;background:transparent;font-size:32px;color:#26344b}
+.mrd-settings-page .settings-menu{background:#fff;border-radius:16px;padding:5px 14px;margin-top:10px}
+.mrd-settings-page .settings-menu-row{min-height:56px;color:#303744;border-bottom:1px solid #eee}
+.mrd-settings-page .settings-detail{background:#f7f8fa;color:#444;border-radius:10px;padding:12px;margin:4px 0 10px}
+.mrd-settings-page .settings-detail .muted{color:#697386}
+.mrd-settings-page .settings-detail b{overflow-wrap:anywhere}
+@media(max-width:380px){.mrd-profile-page{padding-left:10px!important;padding-right:10px!important}.mrd-avatar{width:104px;height:104px}.mrd-services{column-gap:3px}.mrd-services button b{font-size:11px}.mrd-tile{width:58px;height:58px}}
+
 </style></head>
 <body>
 
@@ -749,69 +795,57 @@ body.room-fullscreen #party.room-minimized .room-top{flex:0 0 auto!important}
 <div class="card"><h3 class="gold">Gift Guide</h3><div class="adminrow"><span>🌹 Rose</span><b>10 coins</b></div><div class="adminrow"><span>💖 Heart</span><b>20 coins</b></div><div class="adminrow"><span>👑 Crown</span><b>100 coins</b></div><div class="adminrow"><span>💎 Diamond</span><b>200 coins</b></div></div>
 </div><div id="walletWithdrawPanel" class="me-section hidden"><h3>💸 Withdraw (Demo)</h3><p class="muted">This is a layout preview only. No real cash-out, bank transfer, or payment is available.</p><label class="muted">Demo amount</label><input class="demo-field" id="withdrawAmount" type="number" min="1" placeholder="Enter demo amount"><label class="muted">Demo method</label><select class="demo-field" id="withdrawMethod"><option>Demo Wallet</option><option>Bank (preview only)</option></select><button class="btn" onclick="demoWithdraw()">Submit Demo Request</button><p class="muted" id="withdrawMsg"></p></div><div id="walletHistoryPanel" class="me-section hidden"><h3>📜 Wallet History</h3><p class="muted">Your local demo coin activity is shown below.</p><div id="walletHistoryCopy" class="muted">No activity yet.</div></div>
 </section>
-<section id="profile" class="hidden">
-<h1>👤 Me</h1><p class="muted">Profile, VIP Club and all your member services in one place.</p>
-<div class="me-profile-hero">
- <div class="me-profile-toolbar"><b>Me</b><button class="me-icon-btn" onclick="show('settings')">⚙</button></div>
- <div class="me-profile-identity">
-  <button type="button" id="profileAvatarButton" class="profile-avatar profile-avatar-button" onclick="document.getElementById('profilePhotoInput').click()" aria-label="Upload profile photo"><span id="profileAvatarFallback">👤</span><img id="profileAvatarImage" class="profile-avatar-image hidden" alt="Profile photo"><small>＋ Photo</small></button>
-  <div class="me-profile-name"><h2 id="profileName">MR Dubai Member</h2><div class="me-profile-id">✦ LV 1 &nbsp; ID <span id="profileMemberId">—</span></div><div class="me-profile-family">🇦🇪 MR Dubai Family</div></div>
-  <button class="me-profile-edit" aria-label="Profile settings" onclick="document.getElementById('profilePreferences').classList.toggle('hidden');document.getElementById('profilePreferences').scrollIntoView({behavior:'smooth',block:'nearest'})">›</button>
+<section id="profile" class="hidden mrd-profile-page">
+ <div class="mrd-profile-top">
+  <div class="mrd-profile-top-icons"><span> </span><button class="mrd-gear" type="button" onclick="show('settings')" aria-label="Settings">⚙</button></div>
+  <button type="button" id="profileAvatarButton" class="mrd-avatar profile-avatar-button" onclick="document.getElementById('profilePhotoInput').click()" aria-label="Change profile photo"><span id="profileAvatarFallback">👤</span><img id="profileAvatarImage" class="profile-avatar-image hidden" alt="Profile photo"><small>＋</small></button>
+  <h2 id="profileName">MR Dubai Member</h2>
+  <div class="mrd-member-id"><span>👑</span> ID <b id="profileMemberId">—</b> <button type="button" onclick="copyProfileId()" aria-label="Copy member ID">▢</button></div>
+  <div class="mrd-levels"><span>♂</span><b>🛡 LV.1</b><b>💚 LV.1</b></div>
+  <div class="mrd-social-stats"><div><b>0</b><small>Friends</small></div><div><b>0</b><small>Followers</small></div><div><b>0</b><small>Fans</small></div></div>
  </div>
- <div class="me-social-stats">
-  <div><b>0</b><small>Friends</small></div><div><b>0</b><small>Following</small></div><div><b>0</b><small>Followers</small></div><div><b>0</b><small>Visitors</small></div>
+ <div class="mrd-balance-row">
+  <button class="mrd-balance mrd-coins" onclick="show('wallet')"><b id="profileCoins">1,000</b><span>🪙</span></button>
+  <button class="mrd-balance mrd-points" onclick="show('wallet')"><b id="profilePoints">0</b><span>💎</span></button>
  </div>
-</div>
-<div id="profilePreferences" class="preference-card hidden"><h3>⚙ Profile & Account Preferences</h3>
-<div class="preference-row"><div><b>Show online status</b><small>Let friends see when you are active</small></div><label class="switch"><input type="checkbox" data-pref="profileOnline" checked><span></span></label></div>
-<div class="preference-row"><div><b>Show profile to everyone</b><small>Allow other members to view your profile</small></div><label class="switch"><input type="checkbox" data-pref="profilePublic" checked><span></span></label></div>
-<div class="preference-row"><div><b>Allow friend requests</b><small>Receive requests from community members</small></div><label class="switch"><input type="checkbox" data-pref="friendRequests" checked><span></span></label></div>
-<div class="preference-row"><div><b>Profile language</b><small>Preferred app display language</small></div><select class="preference-select" data-pref="profileLanguage"><option>English</option><option>اردو</option><option>العربية</option></select></div>
-<div class="preference-row"><div><b>Profile activity notifications</b><small>Updates about followers and profile visits</small></div><label class="switch"><input type="checkbox" data-pref="profileAlerts" checked><span></span></label></div>
-<button class="btn settings-save" onclick="savePreferenceGroup('profilePreferences','profilePreferenceStatus')">Save Profile Settings</button><div id="profilePreferenceStatus" class="preference-status" aria-live="polite"></div></div>
-<div class="me-balance-row">
- <button class="me-balance coins-balance" onclick="show('wallet')"><small>Coins</small><b id="profileCoins">1,000</b><span>🪙</span></button>
- <button class="me-balance points-balance" onclick="show('wallet')"><small>Points</small><b>0</b><span>💎</span></button>
-</div>
-<div class="me-vip-banner" onclick="show('vip')"><div><b>👑 Diamond VIP</b><small>VIP privileges and daily rewards</small></div><span>View ›</span></div>
-<div class="me-shortcuts">
- <button onclick="show('reward')"><span>🎁</span>Reward</button><button onclick="show('rank')"><span>🏆</span>Rank</button><button onclick="show('games')"><span>🎮</span>Fun Island</button><button onclick="show('store')"><span>🛍️</span>Store</button>
- <button onclick="show('invite')"><span>🤝</span>Invite</button><button onclick="show('vip')"><span>💜</span>Honor Level</button><button onclick="show('agency')"><span>💗</span>Fan Club</button><button onclick="show('medal')"><span>🏅</span>Medal Wall</button>
-</div>
-<div class="me-agent-card">
- <div class="me-agent-head"><b>Agent</b><button onclick="show('agency')">All ›</button></div>
- <div class="me-agent-grid"><button onclick="show('agency')"><span>👤</span>Agent</button><button onclick="show('agency')"><span>➕</span>Add Host</button><button onclick="show('invite')"><span>🧑‍🤝‍🧑</span>Invite Agent</button><button onclick="show('wallet')"><span>🪙</span>Coins Trading</button></div>
- <div class="me-agent-links"><button onclick="show('agency')">📁 Agent Rewards</button><button onclick="show('rank')">📊 Agent Ranking</button><button onclick="show('agency')">💠 Diamond Agent</button><button onclick="show('agency')">🎁 Agent Activities</button></div>
- <p class="muted">Agent tools are preview links; agency services need a verified backend.</p>
-</div>
-<div class="profile-stats me-hidden-stats" aria-label="Activity statistics">
- <div class="profile-stat"><b id="roomsVisited">0</b><small>Rooms visited</small></div>
- <div class="profile-stat"><b id="giftsSent">0</b><small>Gifts sent</small></div>
- <div class="profile-stat"><b id="profileCoinsMirror">1,000</b><small>Coin balance</small></div>
-</div>
-<div class="card">
-  <h3 class="gold">Edit Profile</h3>
-  <label class="muted" for="editName">Display name</label><input id="editName" class="login-field" maxlength="30" placeholder="Your display name">
-  <label class="muted" for="editUsername">Username</label><input id="editUsername" class="login-field" maxlength="20" placeholder="@username">
-  <label class="muted" for="editBio">About me</label><textarea id="editBio" class="login-field" maxlength="120" rows="3" placeholder="Write a short introduction" style="resize:vertical"></textarea>
-  <label class="muted" for="editCountry">Country / City</label><input id="editCountry" class="login-field" maxlength="40" placeholder="e.g. Dubai">
-  <label class="muted" for="profilePhotoInput">Profile photo</label><input id="profilePhotoInput" class="login-field" type="file" accept="image/*" onchange="previewProfilePhoto(this)"><p class="muted">Choose a photo from your phone. It will be resized before saving.</p><label class="muted" for="editAvatar">Or choose an icon</label><select id="editAvatar" class="login-field"><option>👤</option><option>🌟</option><option>🎤</option><option>🌹</option><option>👑</option><option>💎</option></select>
-  <button class="btn login-wide" onclick="saveProfile()">Save Profile</button><p id="profileMessage" class="muted" aria-live="polite">Your profile is saved on this device in preview mode.</p>
-</div>
+ <div class="mrd-feature-card mrd-three">
+  <button onclick="show('store')"><span class="mrd-tile mall">🏬</span><b>Mall</b></button>
+  <button onclick="show('vip')"><span class="mrd-tile vip">🏅</span><b>VIP</b></button>
+  <button onclick="show('tasks')"><span class="mrd-tile task">🗓️</span><b>Task</b></button>
+ </div>
+ <div class="mrd-feature-card mrd-services">
+  <button onclick="show('bag')"><span>♔</span><b>Custom Gifts</b></button>
+  <button onclick="show('games')"><span>🎮</span><b>Game</b></button>
+  <button onclick="show('partySetup')"><span>◧</span><b>My Room</b></button>
+  <button onclick="show('agency')"><span>♧</span><b>CP Space</b></button>
+  <button onclick="show('vip')"><span>♜</span><b>Level</b></button>
+  <button onclick="show('medal')"><span>♙</span><b>Badge</b></button>
+  <button onclick="show('wallet')"><span>♧</span><b>Contribution</b></button>
+  <button onclick="show('settings');setTimeout(()=>toggleSettingsDetail('blacklistSettings'),0)"><span>♙</span><b>Blacklist</b></button>
+  <button onclick="show('help')"><span>✿</span><b>Host Verify</b></button>
+  <button onclick="show('agency')"><span>♙</span><b>My Agency</b></button>
+ </div>
+ <input id="profilePhotoInput" type="file" accept="image/*" onchange="previewProfilePhoto(this)" hidden>
+ <input id="editName" type="hidden"><input id="editUsername" type="hidden"><input id="editBio" type="hidden"><input id="editCountry" type="hidden"><select id="editAvatar" hidden><option>👤</option></select>
+ <span id="roomsVisited" hidden>0</span><span id="giftsSent" hidden>0</span><span id="profileCoinsMirror" hidden>1000</span>
 </section>
-<section id="settings" class="hidden">
-<button class="btn2 me-back" onclick="show('profile')">← Back to Me</button><h1>⚙️ Settings</h1><p class="muted">Account, security and app preferences.</p>
-<div class="settings-menu">
-<button class="settings-menu-row" onclick="toggleSettingsDetail('accountSecurity')"><span>🔐 Account and security</span><b>›</b></button><div id="accountSecurity" class="settings-detail hidden"><div class="adminrow"><span>Signed-in email</span><b id="settingsEmail">Loading…</b></div><div class="adminrow"><span>Account ID</span><b id="settingsUid">—</b></div><div class="adminrow"><span>Sign-in method</span><b id="settingsProvider">—</b></div></div>
-<button class="settings-menu-row" onclick="toggleSettingsDetail('securityPassword')"><span>🔑 Security password</span><b>›</b></button><div id="securityPassword" class="settings-detail hidden"><p class="muted">Send a password reset link to your registered email.</p><button class="btn2" style="width:100%" onclick="sendPasswordReset()">Send password reset email</button><p id="passwordResetStatus" class="muted">A reset link will be sent to your email.</p></div>
-<button class="settings-menu-row" onclick="toggleSettingsDetail('languageSettings')"><span>🌐 Language settings</span><b>›</b></button><div id="languageSettings" class="settings-detail hidden"><select id="settingsLanguage" class="preference-select"><option>English</option><option>اردو</option><option>العربية</option></select><button class="btn2" style="width:100%;margin-top:10px" onclick="saveSettingsLanguage()">Save language</button><p id="languageStatus" class="muted"></p></div>
-<button class="settings-menu-row" onclick="toggleSettingsDetail('blacklistSettings')"><span>🚫 Blacklist</span><b>›</b></button><div id="blacklistSettings" class="settings-detail hidden"><p class="muted">Blocked members will appear here when member blocking is connected.</p><div class="adminrow"><span>Blocked members</span><b>0</b></div></div>
-<button class="settings-menu-row" onclick="toggleSettingsDetail('privacySettings')"><span>🛡️ Privacy</span><b>›</b></button><div id="privacySettings" class="settings-detail hidden"><div class="preference-row"><div><b>Public profile</b><small>Allow members to view your profile</small></div><label class="switch"><input id="privacyPublic" type="checkbox" checked><span></span></label></div><div class="preference-row"><div><b>Allow friend requests</b><small>Receive requests from members</small></div><label class="switch"><input id="privacyFriends" type="checkbox" checked><span></span></label></div><button class="btn2" style="width:100%;margin-top:10px" onclick="savePrivacySettings()">Save privacy</button><p id="privacyStatus" class="muted"></p></div>
-<button class="settings-menu-row" onclick="toggleSettingsDetail('versionSettings')"><span>📱 Version</span><b>›</b></button><div id="versionSettings" class="settings-detail hidden"><div class="adminrow"><span>App version</span><b>1.0 Preview</b></div><div class="adminrow"><span>Platform</span><b>Web app / Android-ready project</b></div></div>
-<button class="settings-menu-row" onclick="toggleSettingsDetail('aboutSettings')"><span>ℹ️ About MR Dubai Live</span><b>›</b></button><div id="aboutSettings" class="settings-detail hidden"><div class="adminrow"><span>App name</span><b>MR Dubai Live</b></div><div class="adminrow"><span>License number</span><b>Not issued</b></div><p class="muted">A license number appears only after official registration.</p></div>
-<button class="settings-menu-row" onclick="clearAppCache()"><span>🧹 Clear cache</span><b>›</b></button><p id="cacheStatus" class="muted"></p>
-<button class="settings-menu-row" onclick="switchAccount()"><span>🔄 Switch account</span><b>›</b></button><button class="settings-menu-row settings-logout" onclick="confirmLogout()"><span>↪ Log out</span><b>›</b></button><p id="logoutStatus" class="muted">You can sign out of your account here.</p>
-</div></section>
+<section id="settings" class="hidden mrd-settings-page">
+ <div class="mrd-settings-head"><button type="button" onclick="show('profile')" aria-label="Back">‹</button><h2>Settings</h2><span></span></div>
+ <div class="settings-menu">
+  <button class="settings-menu-row" onclick="toggleSettingsDetail('accountSecurity')"><span>🔐 Account and security</span><b>›</b></button><div id="accountSecurity" class="settings-detail hidden"><div class="adminrow"><span>Signed-in email</span><b id="settingsEmail">Loading…</b></div><div class="adminrow"><span>Phone number</span><b id="settingsPhone">Not linked</b></div><div class="adminrow"><span>Account ID</span><b id="settingsUid">—</b></div><div class="adminrow"><span>Sign-in method</span><b id="settingsProvider">—</b></div></div>
+  <button class="settings-menu-row" onclick="toggleSettingsDetail('securityPassword')"><span>🔑 Security password</span><b>›</b></button><div id="securityPassword" class="settings-detail hidden"><p class="muted">Send a password reset link to your registered email.</p><button class="btn2" style="width:100%" onclick="sendPasswordReset()">Send password reset email</button><p id="passwordResetStatus" class="muted">A reset link will be sent to your email.</p></div>
+  <button class="settings-menu-row" onclick="toggleSettingsDetail('phoneBinding')"><span>📱 Bind phone number</span><b>›</b></button><div id="phoneBinding" class="settings-detail hidden"><p class="muted">Phone number: <b id="settingsPhoneBinding">Not linked</b></p><p class="muted">Phone binding needs Firebase phone verification. It is not activated in this preview.</p></div>
+  <button class="settings-menu-row" onclick="toggleSettingsDetail('gmailBinding')"><span>✉️ Bind Gmail</span><b>›</b></button><div id="gmailBinding" class="settings-detail hidden"><p class="muted">Signed-in email: <b id="settingsGmailBinding">Not linked</b></p><p class="muted">Email linking is shown here; changing or linking an address requires verified account authentication.</p></div>
+  <button class="settings-menu-row" onclick="toggleSettingsDetail('languageSettings')"><span>🌐 Language settings</span><b>›</b></button><div id="languageSettings" class="settings-detail hidden"><select id="settingsLanguage" class="preference-select"><option>English</option><option>اردو</option><option>العربية</option></select><button class="btn2" style="width:100%;margin-top:10px" onclick="saveSettingsLanguage()">Save language</button><p id="languageStatus" class="muted"></p></div>
+  <button class="settings-menu-row" onclick="toggleSettingsDetail('blacklistSettings')"><span>🚫 Blacklist</span><b>›</b></button><div id="blacklistSettings" class="settings-detail hidden"><p class="muted">Blocked members will appear here when member blocking is connected.</p><div class="adminrow"><span>Blocked members</span><b>0</b></div></div>
+  <button class="settings-menu-row" onclick="toggleSettingsDetail('privacySettings')"><span>🛡️ Privacy</span><b>›</b></button><div id="privacySettings" class="settings-detail hidden"><div class="preference-row"><div><b>Public profile</b><small>Allow members to view your profile</small></div><label class="switch"><input id="privacyPublic" type="checkbox" checked><span></span></label></div><div class="preference-row"><div><b>Allow friend requests</b><small>Receive requests from members</small></div><label class="switch"><input id="privacyFriends" type="checkbox" checked><span></span></label></div><button class="btn2" style="width:100%;margin-top:10px" onclick="savePrivacySettings()">Save privacy</button><p id="privacyStatus" class="muted"></p></div>
+  <button class="settings-menu-row" onclick="toggleSettingsDetail('versionSettings')"><span>📱 Version</span><b>›</b></button><div id="versionSettings" class="settings-detail hidden"><div class="adminrow"><span>App version</span><b>1.0 Preview</b></div></div>
+  <button class="settings-menu-row" onclick="toggleSettingsDetail('aboutSettings')"><span>ℹ️ About MR Dubai Live</span><b>›</b></button><div id="aboutSettings" class="settings-detail hidden"><div class="adminrow"><span>App name</span><b>MR Dubai Live</b></div><div class="adminrow"><span>Version</span><b>1.0 Preview</b></div></div>
+  <button class="settings-menu-row" onclick="clearAppCache()"><span>🧹 Clear cache</span><b>›</b></button><p id="cacheStatus" class="muted"></p>
+  <button class="settings-menu-row" onclick="switchAccount()"><span>🔄 Switch account</span><b>›</b></button>
+  <button class="settings-menu-row settings-logout" onclick="confirmLogout()"><span>↪ Log out</span><b>›</b></button><p id="logoutStatus" class="muted">You can sign out of your account here.</p>
+ </div>
+</section>
 <section id="vip" class="hidden"><button class="btn2 me-back" onclick="show('profile')">← Back to Me</button><h1>👑 VIP 1 Folder</h1><p class="muted">VIP levels, badges, entry effects, gift packs and daily demo return rewards.</p><div class="vip-grid" id="vipLevelsMirror"></div><div class="me-section"><h3>Daily VIP Return Reward</h3><p id="vipMirrorReward" class="muted">Select a VIP level to preview its reward.</p><button class="btn" onclick="show('profile');document.getElementById('claimVipDaily').click()">Claim Daily Demo Reward</button></div><div class="me-section"><h3>VIP Entry & Badge Preview</h3><span class="vip-entry">👑 VIP ENTRY</span><span class="vip-badge">V1</span><p class="muted">VIP gift pack and entry badge preview is available on the Me page.</p></div></section>
 <section id="reward" class="hidden"><button class="btn2 me-back" onclick="show('profile')">← Back to Me</button><h1>🎁 Reward Center</h1><div class="me-section"><h3>Daily Check-in</h3><p class="muted">Demo daily check-in reward: 100 test coins.</p><button class="btn" onclick="demoFeatureReward('Daily check-in',100)">Claim Demo Reward</button></div><div class="me-section"><h3>VIP Return Reward</h3><p class="muted">Open VIP Club to preview VIP 1–10 daily rewards.</p><button class="btn2" onclick="show('vip')">Open VIP Club</button></div></section>
 <section id="rank" class="hidden"><button class="btn2 me-back" onclick="show('profile')">← Back to Me</button><h1>🏆 Rank</h1><div class="me-section"><h3>Community Ranking</h3><div class="adminrow"><span>🥇 MR Dubai Member</span><b>Demo Rank #1</b></div><div class="adminrow"><span>🎤 Room Activity</span><b>Starter</b></div><p class="muted">Sample ranking only. Real rankings need shared server data.</p></div></section>
@@ -1087,7 +1121,8 @@ async function saveSettingsLanguage(){const u=window.mrDubaiCurrentUser&&window.
 async function savePrivacySettings(){const u=window.mrDubaiCurrentUser&&window.mrDubaiCurrentUser(),status=document.getElementById('privacyStatus');if(!u){status.textContent='Please sign in first.';return}try{await firebase.firestore().collection('users').doc(u.uid).set({preferences:{profilePublic:document.getElementById('privacyPublic').checked,friendRequests:document.getElementById('privacyFriends').checked}},{merge:true});status.textContent='Privacy preferences saved.'}catch(e){status.textContent='Could not save privacy: '+friendlyAuthError(e)}}
 async function clearAppCache(){const status=document.getElementById('cacheStatus');try{if('caches' in window){const keys=await caches.keys();await Promise.all(keys.map(k=>caches.delete(k)))}try{sessionStorage.clear()}catch(e){}status.textContent='Temporary cache cleared. Your account sign-in and saved account data were kept.'}catch(e){status.textContent='Could not clear all temporary cache.'}}
 function switchAccount(){const status=document.getElementById('logoutStatus');if(status)status.textContent='Signing out so you can sign in with another account…';confirmLogout()}
-function refreshSettingsInfo(){const u=window.mrDubaiCurrentUser&&window.mrDubaiCurrentUser();const email=document.getElementById('settingsEmail'),uid=document.getElementById('settingsUid'),provider=document.getElementById('settingsProvider');if(email)email.textContent=u?.email||'Not available';if(uid)uid.textContent=u?.uid||'Not available';if(provider)provider.textContent=u?.providerData?.map(p=>p.providerId).join(', ')||'Not available'}
+function refreshSettingsInfo(){const u=window.mrDubaiCurrentUser&&window.mrDubaiCurrentUser();const email=document.getElementById('settingsEmail'),uid=document.getElementById('settingsUid'),provider=document.getElementById('settingsProvider'),phone=document.getElementById('settingsPhone'),phoneBind=document.getElementById('settingsPhoneBinding'),gmailBind=document.getElementById('settingsGmailBinding');if(email)email.textContent=u?.email||'Not linked';if(uid)uid.textContent=u?.uid||'Not available';if(provider)provider.textContent=u?.providerData?.map(p=>p.providerId).join(', ')||'Not available';if(phone)phone.textContent=u?.phoneNumber||'Not linked';if(phoneBind)phoneBind.textContent=u?.phoneNumber||'Not linked';if(gmailBind)gmailBind.textContent=u?.email||'Not linked'}
+function copyProfileId(){const el=document.getElementById('profileMemberId');const value=el?.textContent?.trim();if(!value||value==='—')return; if(navigator.clipboard?.writeText)navigator.clipboard.writeText(value).catch(()=>{});}
 async function sendPasswordReset(){const u=window.mrDubaiCurrentUser&&window.mrDubaiCurrentUser(),status=document.getElementById('passwordResetStatus');if(!u?.email){status.textContent='No email address is linked to this account.';return}try{await firebase.auth().sendPasswordResetEmail(u.email);status.textContent='Password reset email sent. Check your inbox.'}catch(e){status.textContent='Could not send reset email: '+friendlyAuthError(e)}}
 async function confirmLogout(){const status=document.getElementById('logoutStatus');if(!window.mrDubaiLogout){status.textContent='Sign-out is not available right now.';return}try{await window.mrDubaiLogout();status.textContent='Signed out.'}catch(e){status.textContent='Sign-out failed. Please try again.'}}
 
