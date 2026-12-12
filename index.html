@@ -688,15 +688,13 @@ body.room-fullscreen #party.room-minimized .room-top{flex:0 0 auto!important}
 <div class="room-layout-picker">
 <div class="layout-picker-head"><b>Choose seat layout</b><span class="tag">ROOM SIZE</span></div>
 <div class="layout-options">
-<button class="layout-option selected" onclick="selectRoomLayout(4,this)"><span class="layout-dots"><i></i><i></i><i></i><i></i></span><b>4</b></button>
-<button class="layout-option" onclick="selectRoomLayout(5,this)"><span class="layout-dots"><i></i><i></i><i></i><i></i><i></i></span><b>5</b></button>
-<button class="layout-option" onclick="selectRoomLayout(8,this)"><span class="layout-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>8</b></button>
+<button class="layout-option selected" onclick="selectRoomLayout(6,this)"><span class="layout-dots"><i></i><i></i><i></i><i></i><i></i><i></i></span><b>6</b></button>
 <button class="layout-option" onclick="selectRoomLayout(10,this)"><span class="layout-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>10</b></button>
 <button class="layout-option" onclick="selectRoomLayout(12,this)"><span class="layout-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>12</b></button>
-<button class="layout-option" onclick="selectRoomLayout(15,this)"><span class="layout-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>15</b></button>
 <button class="layout-option" onclick="selectRoomLayout(16,this)"><span class="layout-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>16</b></button>
+<button class="layout-option" onclick="selectRoomLayout(25,this)"><span class="layout-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>25</b></button>
 </div>
-<div class="layout-preview-card"><div class="layout-preview-owner">👑</div><div id="layoutPreviewSeats" class="layout-preview-seats"><i></i><i></i><i></i></div><div class="layout-preview-caption"><b id="layoutPreviewTitle">4 Seat Voice Room</b><small id="layoutPreviewDesc">1 host + 3 member seats</small></div></div>
+<div class="layout-preview-card"><div class="layout-preview-owner">👑</div><div id="layoutPreviewSeats" class="layout-preview-seats"><i></i><i></i><i></i><i></i><i></i></div><div class="layout-preview-caption"><b id="layoutPreviewTitle">6 Seat Voice Room</b><small id="layoutPreviewDesc">1 host + 5 member seats</small></div></div>
 <button class="btn hold-party-btn" onclick="window.enterRoom(selectedRoomLayout)">🎙 Hold a Party</button>
 </div>
 <div class="card"><b class="gold">🔑 Join with Room ID</b><p style="margin:6px 0 10px">Enter the Room ID shared by the host to join that room.</p><input id="joinRoomIdInput" class="login-field" maxlength="40" placeholder="Enter Room ID" autocomplete="off"><button class="btn2" style="width:100%" onclick="joinRoomById()">Join Room</button><p id="joinRoomStatus" class="muted" aria-live="polite"></p></div>
@@ -887,7 +885,7 @@ body.room-fullscreen #party.room-minimized .room-top{flex:0 0 auto!important}
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
 let count=4,joined=false,muted=true,coins=1000,seatState=[],roomsVisited=0,giftsSent=0,activeRoomId='mr-dubai-family',roomChatUnsubscribe=null,roomSeatsUnsubscribe=null,profilePhotoData='',profilePhotoPending='';
-let selectedRoomLayout=4;
+let selectedRoomLayout=6;
 function selectRoomLayout(n,button){
  selectedRoomLayout=n;
  document.querySelectorAll(".layout-option").forEach(x=>x.classList.toggle("selected",x===button));
@@ -939,7 +937,7 @@ async function createPartyPreview(){
 }
 async function enterRoom(n,options={}){
  const size=Number(n),user=window.mrDubaiCurrentUser&&window.mrDubaiCurrentUser();
- if(!Number.isInteger(size)||![4,5,8,10,12,15,16].includes(size)){const msg=document.getElementById('partyCreateStatus')||document.getElementById('status');if(msg)msg.textContent='Please choose a supported room layout.';return false}
+ if(!Number.isInteger(size)||![6,10,12,16,25].includes(size)){const msg=document.getElementById('partyCreateStatus')||document.getElementById('status');if(msg)msg.textContent='Please choose a supported room layout.';return false}
  if(!user){const msg=document.getElementById('partyCreateStatus')||document.getElementById('status');if(msg)msg.textContent='Please sign in before creating or joining a room.';return false}
  show('party',document.querySelector('[data-nav="party"]'));
  const status=document.getElementById('status');
@@ -1003,11 +1001,11 @@ function makeSeat(i){const owner=i===0;const v=seatState[i];const user=window.mr
 function renderSeats(){
  const root=document.getElementById('seats');if(!root)return;
  const roomSize=Number(count);
- if(!Number.isInteger(roomSize)||roomSize<2||roomSize>16){root.replaceChildren();return}
+ if(!Number.isInteger(roomSize)||roomSize<2||roomSize>25){root.replaceChildren();return}
  if(!Array.isArray(seatState)||seatState.length!==roomSize){const previous=Array.isArray(seatState)?seatState:[];seatState=Array.from({length:roomSize},(_,i)=>previous[i]||null)}
  root.replaceChildren();
  root.className='seats room-seat-grid';
- root.style.cssText='display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-auto-flow:row!important;gap:6px 4px!important;width:100%!important;min-width:0!important;overflow:visible!important;align-items:stretch!important;justify-items:stretch!important;box-sizing:border-box!important;';
+ root.style.cssText='display:grid!important;grid-template-columns:repeat('+ (roomSize===25?5:4) +',minmax(0,1fr))!important;grid-auto-flow:row!important;gap:6px 4px!important;width:100%!important;min-width:0!important;overflow:visible!important;align-items:stretch!important;justify-items:stretch!important;box-sizing:border-box!important;';
  for(let index=0;index<roomSize;index++){
   const seat=makeSeat(index);
   seat.dataset.seatIndex=String(index+1);
