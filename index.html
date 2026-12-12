@@ -413,6 +413,7 @@ body.room-fullscreen #party>.btn2[onclick*="show('home')"]{order:5!important;}
 .room-settings-intro>span:first-child{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;background:#354c70;font-size:20px}
 .room-settings-intro div{flex:1}.room-settings-intro b{display:block;font-size:12px;color:#fff}.room-settings-intro small{display:block;font-size:10px;color:#b9c7dc;margin-top:4px}.room-settings-arrow{font-size:24px;color:#f2d58b}
 .poppo-room-settings .settings-section{padding:12px;margin:11px 0;background:#1c2b44;border:1px solid #8296bd33;border-radius:16px}
+ .room-settings-onebox{padding:12px;margin:12px 0;background:linear-gradient(155deg,#17263e,#101b2e);border:1px solid #8296bd55;border-radius:16px;box-shadow:0 8px 24px #0003}.room-settings-onebox .settings-section{padding:10px 4px;margin:0;background:transparent;border:0;border-radius:0;border-bottom:1px solid #8296bd33}.room-settings-onebox .settings-section:last-child{border-bottom:0}
 .poppo-room-settings .settings-title{font-size:10px;letter-spacing:1px;color:#f2d58b;margin:0 0 8px;padding-bottom:9px;border-bottom:1px solid #8296bd2b}
 .poppo-room-settings .setting-row{padding:12px 1px;border-bottom:1px solid #8296bd24}
 .poppo-room-settings .setting-row:last-child{border-bottom:0}
@@ -512,7 +513,7 @@ body.room-fullscreen #party>.btn2[onclick*="show('home')"]{order:5!important;}
  </div>
 </section>
 <section id="party" class="hidden">
-<div class="room-top"><button class="roundbtn" onclick="show('home',document.querySelector('[data-nav=party]'))">×</button><div class="room-info"><h2 id="roomtitle">4 Seat Party</h2><small>ROOM ID: <b id="roomIdDisplay">—</b> <button type="button" class="btn2" style="padding:4px 8px;margin-left:5px;font-size:11px" onclick="copyRoomId()">Copy</button> • OWNER: MR DUBAI LIVE</small></div><div class="room-stats"><span class="stat-pill">🟢 <b id="viewerCount">1</b></span><button class="roundbtn" onclick="togglePanel('roomsettings')">⚙</button></div></div>
+<div class="room-top"><button class="roundbtn" onclick="show('home',document.querySelector('[data-nav=party]'))" aria-label="Back to Party Rooms">←</button><div class="room-info"><h2 id="roomtitle">4 Seat Party</h2><small>ROOM ID: <b id="roomIdDisplay">—</b> <button type="button" class="btn2" style="padding:4px 8px;margin-left:5px;font-size:11px" onclick="copyRoomId()">Copy</button> • OWNER: MR DUBAI LIVE</small></div><div class="room-stats"><span class="stat-pill">🟢 <b id="viewerCount">1</b></span><button class="roundbtn" onclick="togglePanel('roomsettings')">⚙</button></div></div>
 <p id="roomAnnouncement" class="muted room-announcement">Good vibes • Respect everyone • Enjoy together</p>
 <span class="tag room-live-tag">● LIVE ROOM</span>
 <div class="stage"><div class="stage-head"><div><b>🎤 Voice Seats</b><small>Tap an empty seat to request a seat</small></div><span class="tag" id="seatCountLabel">0 / 4 SEATS</span></div><div class="seats" id="seats"></div><div class="stage-foot"><span>🔒 Safe community space</span><span>MR DUBAI LIVE</span></div></div>
@@ -522,7 +523,7 @@ body.room-fullscreen #party>.btn2[onclick*="show('home')"]{order:5!important;}
   <div class="settings-head"><div><b class="gold">⚙ Room Settings</b><div class="muted">Host control centre • MR Dubai Live</div></div><button class="roundbtn settings-close" onclick="togglePanel('roomsettings')" aria-label="Close room settings">×</button></div>
   <div class="room-settings-intro"><span>🎤</span><div><b>Room control panel</b><small>Manage access, seats and member permissions</small></div><span class="room-settings-arrow">›</span></div>
 
-  <div class="settings-section"><div class="settings-title">👑 HOST & ROOM MANAGEMENT</div>
+  <div class="room-settings-onebox"><div class="settings-section"><div class="settings-title">👑 HOST & ROOM MANAGEMENT</div>
     <button class="room-setting-link" onclick="togglePanel('hostpanel')"><span class="room-setting-icon">🪑</span><span><b>Seat & Member Management</b><small>Manage seats, members and requests</small></span><strong>›</strong></button>
     <button class="room-setting-link" onclick="leaveRoom()"><span class="room-setting-icon">↩️</span><span><b>Leave Room</b><small>Exit this voice room</small></span><strong>›</strong></button>
   </div>
@@ -555,6 +556,7 @@ body.room-fullscreen #party>.btn2[onclick*="show('home')"]{order:5!important;}
   <div class="settings-section"><div class="settings-title">🔔 NOTIFICATIONS & MODERATION</div>
     <div class="setting-row"><div><b>Room notifications</b><small>Notify members about room activity</small></div><label class="switch"><input id="roomNotifications" type="checkbox" checked><span></span></label></div>
     <div class="setting-row"><div><b>Chat slow mode</b><small>Enable slower message frequency (preview)</small></div><label class="switch"><input id="roomSlowMode" type="checkbox"><span></span></label></div>
+  </div>
   </div>
   <button class="btn settings-save" onclick="saveRoomSettings()">Save Room Settings</button>
   <div id="roomSettingMessage" class="muted" style="margin-top:9px" aria-live="polite"></div>
@@ -831,14 +833,17 @@ async function join(i){
  const ref=firebase.firestore().collection("rooms").doc(activeRoomId).collection("seats").doc("seat-"+i);
  try{
   await firebase.firestore().runTransaction(async tx=>{
-   const snap=await tx.get(ref);
-   if(snap.exists)throw new Error("This seat is already occupied. Please choose another.");
+   const seatRefs=Array.from({length:count-1},(_,index)=>roomSeats.doc("seat-"+(index+1)));
+   const seatSnaps=await Promise.all(seatRefs.map(seatRef=>tx.get(seatRef)));
+   if(seatSnaps.some(seatSnap=>seatSnap.exists&&seatSnap.data().uid===user.uid))throw new Error("Your account already has a seat in this room. Leave it before choosing another.");
+   const snap=seatSnaps[i-1];
+   if(snap&&snap.exists)throw new Error("This seat is already occupied. Please choose another.");
    const profileSnap=await tx.get(firebase.firestore().collection("users").doc(user.uid));const p=profileSnap.exists?profileSnap.data():{};tx.set(ref,{uid:user.uid,name:(p.displayName||user.displayName||"Member").trim().slice(0,30)||"Member",memberId:p.memberId||"",avatar:p.avatar||"👤",profilePhoto:p.profilePhoto||"",seatIndex:i,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
   });
   joined=true;status.textContent="✓ You joined seat "+i+". Your seat is now reserved.";
  }catch(e){status.textContent="Seat not joined: "+friendlyAuthError(e);if(btn)btn.disabled=false;}
 }
-function subscribeRoomSeats(){const user=window.mrDubaiCurrentUser&&window.mrDubaiCurrentUser();if(!user)return;roomSeatsUnsubscribe=firebase.firestore().collection('rooms').doc(activeRoomId).collection('seats').onSnapshot(snapshot=>{seatState=Array(count).fill(null);joined=false;snapshot.forEach(doc=>{const d=doc.data(),i=Number(d.seatIndex);if(i>0&&i<count){seatState[i]={uid:d.uid,name:d.name||'Member',memberId:d.memberId||'',avatar:d.avatar||'👤',photo:d.profilePhoto||''};if(d.uid===user.uid)joined=true}});const occupied=1+snapshot.size;const label=document.getElementById('seatCountLabel');if(label)label.textContent=occupied+' / '+count+' SEATS';const viewers=document.getElementById('viewerCount');if(viewers)viewers.textContent=occupied;renderSeats()},error=>{document.getElementById('status').textContent='Live seats unavailable: '+friendlyAuthError(error)})}
+function subscribeRoomSeats(){const user=window.mrDubaiCurrentUser&&window.mrDubaiCurrentUser();if(!user)return;roomSeatsUnsubscribe=firebase.firestore().collection('rooms').doc(activeRoomId).collection('seats').onSnapshot(snapshot=>{seatState=Array(count).fill(null);joined=false;const seenUsers=new Set();snapshot.forEach(doc=>{const d=doc.data(),i=Number(d.seatIndex);if(i>0&&i<count&&d.uid&&!seenUsers.has(d.uid)){seenUsers.add(d.uid);seatState[i]={uid:d.uid,name:d.name||'Member',memberId:d.memberId||'',avatar:d.avatar||'👤',photo:d.profilePhoto||''};if(d.uid===user.uid)joined=true}});const occupied=1+snapshot.size;const label=document.getElementById('seatCountLabel');if(label)label.textContent=occupied+' / '+count+' SEATS';const viewers=document.getElementById('viewerCount');if(viewers)viewers.textContent=occupied;renderSeats()},error=>{document.getElementById('status').textContent='Live seats unavailable: '+friendlyAuthError(error)})}
 async function leaveRoom(){const user=window.mrDubaiCurrentUser&&window.mrDubaiCurrentUser();if(user){try{const ref=firebase.firestore().collection('rooms').doc(activeRoomId).collection('seats');const snap=await ref.where('uid','==',user.uid).get();const batch=firebase.firestore().batch();snap.forEach(doc=>batch.delete(doc.ref));await batch.commit()}catch(e){document.getElementById('status').textContent='Could not leave seat: '+friendlyAuthError(e);return}}if(roomSeatsUnsubscribe){roomSeatsUnsubscribe();roomSeatsUnsubscribe=null}if(roomChatUnsubscribe){roomChatUnsubscribe();roomChatUnsubscribe=null}joined=false;show('partySetup')}
 function renderAdmin(){let a=document.getElementById('adminlist');if(!a)return;a.innerHTML='';const me=window.mrDubaiCurrentUser&&window.mrDubaiCurrentUser();seatState.forEach((v,i)=>{if(!v)return;let row=document.createElement('div');row.className='adminrow';let label=document.createElement('span');label.textContent='Seat '+(i+1)+' • '+(v.name||'Member')+(v.memberId?' • ID '+v.memberId:'');row.appendChild(label);if(v.uid!==me?.uid){let b=document.createElement('button');b.className='btn2';b.textContent='Remove';b.onclick=async()=>{try{await firebase.firestore().collection('rooms').doc(activeRoomId).collection('seats').doc('seat-'+i).delete();document.getElementById('status').textContent='Seat '+(i+1)+' has been released.'}catch(e){document.getElementById('status').textContent='Could not remove member: '+friendlyAuthError(e)}};row.appendChild(b)}else{let tag=document.createElement('span');tag.className='gold';tag.textContent='You';row.appendChild(tag)}a.appendChild(row)})}
 async function copyRoomId(){const id=String(activeRoomId||'').trim();if(!id)return;const status=document.getElementById('status');try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(id)}else{const field=document.createElement('textarea');field.value=id;field.setAttribute('readonly','');field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);field.select();const ok=document.execCommand('copy');field.remove();if(!ok)throw new Error('Copy is not supported on this browser.')}if(status)status.textContent='Room ID copied. Share it with your friends.'}catch(e){if(status)status.textContent='Could not copy automatically. Please select the Room ID and copy it.'}}
