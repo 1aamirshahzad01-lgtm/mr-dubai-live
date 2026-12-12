@@ -473,6 +473,7 @@ body.room-fullscreen #party>.btn2[onclick*="show('home')"]{order:5!important;}
 <div class="layout-preview-card"><div class="layout-preview-owner">👑</div><div id="layoutPreviewSeats" class="layout-preview-seats"><i></i><i></i><i></i></div><div class="layout-preview-caption"><b id="layoutPreviewTitle">4 Seat Voice Room</b><small id="layoutPreviewDesc">1 host + 3 member seats</small></div></div>
 <button class="btn hold-party-btn" onclick="window.enterRoom(selectedRoomLayout)">🎙 Hold a Party</button>
 </div>
+<div class="card"><b class="gold">🔑 Join with Room ID</b><p style="margin:6px 0 10px">Enter the Room ID shared by the host to join that room.</p><input id="joinRoomIdInput" class="login-field" maxlength="40" placeholder="Enter Room ID" autocomplete="off"><button class="btn2" style="width:100%" onclick="joinRoomById()">Join Room</button><p id="joinRoomStatus" class="muted" aria-live="polite"></p></div>
 <div class="card create-room-link"><b class="gold">＋ Create Party Room</b><p style="margin:6px 0 12px">Customize room name, welcome message and room settings.</p><button class="btn2" style="width:100%" onclick="show('partySetup')">Create a Room</button></div>
 </section>
 <section id="inbox" class="hidden">
@@ -692,7 +693,21 @@ function previewPartyCover(input){
  if(file.size>3*1024*1024){document.getElementById('partyCreateStatus').textContent='Please choose an image under 3 MB.';input.value='';return}
  const reader=new FileReader();reader.onload=()=>{partyCoverData=String(reader.result||'');const box=document.getElementById('partyCoverPreview');box.style.backgroundImage='url("'+partyCoverData+'")';box.textContent='';};reader.readAsDataURL(file);
 }
-async function createPartyPreview(){
+async async function joinRoomById(){
+ const input=document.getElementById('joinRoomIdInput'),status=document.getElementById('joinRoomStatus');
+ const roomId=(input?.value||'').trim();
+ if(!roomId){if(status)status.textContent='Please enter the Room ID shared by the host.';return}
+ if(status)status.textContent='Finding room…';
+ try{
+  const snap=await firebase.firestore().collection('rooms').doc(roomId).get();
+  if(!snap.exists)throw new Error('Room not found. Check the Room ID and try again.');
+  const data=snap.data()||{};
+  const size=Number(data.seatLimit);
+  const opened=await enterRoom(size,{roomId});
+  if(!opened&&status)status.textContent='Could not join this room. Please check the Room ID.';
+ }catch(e){if(status)status.textContent=e.message||'Could not join this room.'}
+}
+function createPartyPreview(){
  const name=document.getElementById('partyName').value.trim()||'MR Dubai Family';
  const welcome=document.getElementById('partyWelcome').value.trim()||'Welcome! Be kind and respect everyone.';
  const seats=Number(selectedRoomLayout)||4;
@@ -710,22 +725,38 @@ async function enterRoom(n,options={}){
  if(!user){const msg=document.getElementById('partyCreateStatus')||document.getElementById('status');if(msg)msg.textContent='Please sign in before creating or joining a room.';return false}
  show('party',document.querySelector('[data-nav="party"]'));
  const status=document.getElementById('status');
- if(status)status.textContent='Creating your room…';
+ if(status)status.textContent=options.roomId?'Joining room…':'Creating your room…';
  try{
-  const roomTitle=String(options.title||('MR Dubai Family • '+size+' Seats')).trim().slice(0,40);
-  const welcome=String(options.welcomeMessage||'Welcome! Be kind and respect everyone.').trim().slice(0,120);
-  const db=firebase.firestore(),roomRef=db.collection('rooms').doc();
-  await roomRef.set({
-   title:roomTitle,
-   topic:String(options.topic||'').trim().slice(0,120),
-   welcomeMessage:welcome,
-   ownerUid:user.uid,
-   status:'waiting',
-   seatLimit:size,
-   isPrivate:!!(roomSettings&&roomSettings.privateRoom),
-   createdAt:firebase.firestore.FieldValue.serverTimestamp(),
-   updatedAt:firebase.firestore.FieldValue.serverTimestamp()
-  });
+  const db=firebase.firestore();
+  let roomRef,roomTitle,welcome;
+  if(options.roomId){
+   const roomId=String(options.roomId).trim();
+   if(!/^[A-Za-z0-9_-]{10,40}$/.test(roomId))throw new Error('Room ID format is not valid.');
+   roomRef=db.collection('rooms').doc(roomId);
+   const roomSnap=await roomRef.get();
+   if(!roomSnap.exists)throw new Error('Room not found. Check the Room ID and try again.');
+   const roomData=roomSnap.data()||{};
+   if(roomData.status!=='waiting')throw new Error('This room is not available right now.');
+   if(Number(roomData.seatLimit)!==size)throw new Error('Room layout information is invalid.');
+   roomTitle=String(roomData.title||('MR Dubai Family • '+size+' Seats')).slice(0,40);
+   welcome=String(roomData.welcomeMessage||'Welcome! Be kind and respect everyone.').slice(0,120);
+  }else{
+   roomTitle=String(options.title||('MR Dubai Family • '+size+' Seats')).trim().slice(0,40);
+   welcome=String(options.welcomeMessage||'Welcome! Be kind and respect everyone.').trim().slice(0,120);
+   if(roomTitle.length<3)throw new Error('Room name must contain at least 3 characters.');
+   roomRef=db.collection('rooms').doc();
+   await roomRef.set({
+    title:roomTitle,
+    topic:String(options.topic||'').trim().slice(0,120),
+    welcomeMessage:welcome,
+    ownerUid:user.uid,
+    status:'waiting',
+    seatLimit:size,
+    isPrivate:!!(roomSettings&&roomSettings.privateRoom),
+    createdAt:firebase.firestore.FieldValue.serverTimestamp(),
+    updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+   });
+  }
   activeRoomId=roomRef.id;
   roomsVisited++;
   if(roomSeatsUnsubscribe){roomSeatsUnsubscribe();roomSeatsUnsubscribe=null}
@@ -738,10 +769,10 @@ async function enterRoom(n,options={}){
   const mic=document.getElementById('mic');if(mic){mic.innerHTML='<span>🎙</span>Mic Off';mic.classList.remove('active')}
   ['gifts','hostpanel','roomsettings','chat','roomgames'].forEach(x=>{const el=document.getElementById(x);if(el)el.classList.add('hidden')});
   renderSeats();subscribeRoomSeats();loadPreferenceGroups();
-  if(status)status.textContent='Room created. Room ID: '+activeRoomId+'. Loading room settings…';
+  if(status)status.textContent=(options.roomId?'Joined room. ':'Room created. ')+'Room ID: '+activeRoomId+'. Loading room settings…';
   await loadSavedRoomSettings();
   subscribeRoomChat();
-  if(status)status.textContent='Room created successfully. Tap an available member seat to join. Room ID: '+activeRoomId;
+  if(status)status.textContent=(options.roomId?'You joined the room. ':'Room created successfully. ')+'Tap an available member seat to join. Room ID: '+activeRoomId;
   return true;
  }catch(e){
   if(status)status.textContent='Room could not be created: '+(e&&e.message?e.message:'Please try again.');
