@@ -698,6 +698,14 @@ body.room-fullscreen #party.room-minimized .room-top{flex:0 0 auto!important}
 .mrd-avatar{width:142px!important;height:142px!important;border:7px solid #e8c75d!important;outline:3px solid #fff1ad!important;outline-offset:2px!important;box-shadow:0 0 0 5px #c49a3c88,0 8px 22px #9b762c66!important}
 .mrd-avatar:before{content:'✦';position:absolute;z-index:2;inset:-8px;border:3px solid #f5d879;border-radius:50%;pointer-events:none;display:grid;place-items:start center;color:#fff0ad;font-size:18px;text-shadow:0 1px 4px #9a681e}
 @media(max-width:390px){.party-home-screen{padding-left:12px!important;padding-right:12px!important}.family-title b{font-size:15px}.party-layout-strip{gap:3px}.party-layout-strip .layout-dots{max-width:40px}.mrd-avatar{width:130px!important;height:130px!important}}
+
+/* Final compact room-seat layout */
+#party #seats.room-seat-grid{display:grid!important;align-items:start!important;justify-items:center!important;overflow:visible!important}
+#party #seats.room-seat-grid>.seat{box-sizing:border-box!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;gap:2px!important}
+#party #seats.room-seat-grid>.seat .avatar{flex-shrink:0!important;border-radius:50%!important}
+#party #seats.room-seat-grid>.seat span{display:block!important;text-align:center!important;line-height:1!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#party #seats.room-seat-grid>.seat small{display:block!important;line-height:1!important;white-space:nowrap!important}
+@media(max-width:390px){#party #seats.room-seat-grid{column-gap:3px!important}#party #seats.room-seat-grid>.seat:not(.owner-seat){max-width:46px!important;height:51px!important;min-height:51px!important}}
 </style></head>
 <body>
 
@@ -734,13 +742,13 @@ body.room-fullscreen #party.room-minimized .room-top{flex:0 0 auto!important}
 <div class="party-income-banner"><b>✨ Income Ranking ✨</b><small>MR DUBAI LIVE • PARTY • FRIENDS</small></div>
 <div class="party-mode-switch" role="group" aria-label="Party mode"><button type="button" class="active" data-party-mode="voice" onclick="setPartyMode('voice',this)">Voice</button><button type="button" data-party-mode="video" onclick="setPartyMode('video',this)">Video</button></div>
 <div class="party-layout-strip" aria-label="Choose seat layout">
-<button class="layout-option selected" onclick="selectRoomLayout(6,this)" aria-label="6 seats"><span class="layout-dots"><i></i><i></i><i></i><i></i><i></i><i></i></span><b>6</b></button>
-<button class="layout-option" onclick="selectRoomLayout(10,this)" aria-label="10 seats"><span class="layout-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>10</b></button>
-<button class="layout-option" onclick="selectRoomLayout(12,this)" aria-label="12 seats"><span class="layout-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>12</b></button>
-<button class="layout-option" onclick="selectRoomLayout(16,this)" aria-label="16 seats"><span class="layout-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>16</b></button>
-<button class="layout-option" onclick="selectRoomLayout(25,this)" aria-label="25 seats"><span class="layout-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>25</b></button>
+<button class="layout-option selected" data-seat-count="6" aria-pressed="true" onclick="selectRoomLayout(6,this)" aria-label="6 seats"><span class="layout-dots"><i></i><i></i><i></i><i></i><i></i><i></i></span><b>6</b></button>
+<button class="layout-option" data-seat-count="10" aria-pressed="false" onclick="selectRoomLayout(10,this)" aria-label="10 seats"><span class="layout-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>10</b></button>
+<button class="layout-option" data-seat-count="12" aria-pressed="false" onclick="selectRoomLayout(12,this)" aria-label="12 seats"><span class="layout-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>12</b></button>
+<button class="layout-option" data-seat-count="16" aria-pressed="false" onclick="selectRoomLayout(16,this)" aria-label="16 seats"><span class="layout-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>16</b></button>
+<button class="layout-option" data-seat-count="25" aria-pressed="false" onclick="selectRoomLayout(25,this)" aria-label="25 seats"><span class="layout-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>25</b></button>
 </div>
-<div class="party-home-actions"><button class="btn hold-party-btn" onclick="window.enterRoom(selectedRoomLayout)">Hold A Party</button><button class="party-more" type="button" onclick="show('partySetup')" aria-label="More party options">•••</button></div>
+<div class="party-home-actions"><button class="btn hold-party-btn" onclick="window.enterRoom(Number(document.querySelector(&quot;#home .layout-option.selected&quot;)?.getAttribute(&quot;data-seat-count&quot;))||selectedRoomLayout)">Hold A Party</button><button class="party-more" type="button" onclick="show('partySetup')" aria-label="More party options">•••</button></div>
 <p id="partyHomeStatus" class="party-home-status" aria-live="polite"></p>
 <div class="card"><b class="gold">🔑 Join with Room ID</b><p style="margin:6px 0 10px">Enter the Room ID shared by the host to join that room.</p><input id="joinRoomIdInput" class="login-field" maxlength="40" placeholder="Enter Room ID" autocomplete="off"><button class="btn2" style="width:100%" onclick="joinRoomById()">Join Room</button><p id="joinRoomStatus" class="muted" aria-live="polite"></p></div>
 <div class="card create-room-link"><b class="gold">＋ Create Party Room</b><p style="margin:6px 0 12px">Customize room name, welcome message and room settings.</p><button class="btn2" style="width:100%" onclick="show('partySetup')">Create a Room</button></div>
@@ -934,15 +942,17 @@ let selectedRoomLayout=6;
 
 function setPartyMode(mode,button){document.querySelectorAll('[data-party-mode]').forEach(x=>x.classList.toggle('active',x===button));const status=document.getElementById('partyHomeStatus');if(status)status.textContent=mode==='video'?'Video mode selected. Video broadcasting is not connected yet.':'Voice mode selected.';}
 function selectRoomLayout(n,button){
- selectedRoomLayout=n;
- document.querySelectorAll(".layout-option").forEach(x=>x.classList.toggle("selected",x===button));
- const sizeLabel=document.getElementById("partySelectedSize");if(sizeLabel)sizeLabel.textContent=n+" seats";
- const box=document.getElementById("layoutPreviewSeats");
- if(box){box.innerHTML="";for(let i=1;i<n;i++){const d=document.createElement("i");box.appendChild(d)}}
+ const size=Number(n);if(![6,10,12,16,25].includes(size))return false;
+ selectedRoomLayout=size;
+ document.querySelectorAll("#home .layout-option").forEach(x=>{const active=x===button;x.classList.toggle("selected",active);x.setAttribute("aria-pressed",String(active))});
+ const sizeLabel=document.getElementById("partySelectedSize");if(sizeLabel)sizeLabel.textContent=size+" seats";
+ const box=document.getElementById("layoutPreviewSeats");if(box){box.innerHTML="";for(let i=1;i<size;i++)box.appendChild(document.createElement("i"))}
  const previewTitle=document.getElementById("layoutPreviewTitle"),previewDesc=document.getElementById("layoutPreviewDesc");
- if(previewTitle)previewTitle.textContent=n+" Seat Voice Room";
- if(previewDesc)previewDesc.textContent="1 host + "+(n-1)+" member seats";
+ if(previewTitle)previewTitle.textContent=size+" Seat Voice Room";if(previewDesc)previewDesc.textContent="1 host + "+(size-1)+" member seats";
+ const status=document.getElementById("partyHomeStatus");if(status)status.textContent=size+" seats selected";
+ return true;
 }
+
 function show(id,el){document.body.classList.toggle('room-fullscreen',id==='party');['home','inbox','center','settings','partySetup','trending','party','bag','wallet','profile','vip','reward','rank','games','store','medal','invite','agency','help','tasks'].forEach(x=>{const section=document.getElementById(x);if(section)section.classList.toggle('hidden',x!==id)});['profilePreferences','chatPreferences','roomsettings','gifts','hostpanel'].forEach(x=>{const panel=document.getElementById(x);if(panel)panel.classList.add('hidden')});document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));const navButton=el||document.querySelector('[data-nav="'+(id==='home'?'party':id)+'"]');if(navButton)navButton.classList.add('active');window.scrollTo({top:0,behavior:'instant'});if(id==='profile'){refreshProfileStats();renderVipLevels()}if(id==='settings'){refreshSettingsInfo()}if(id==='vip'){renderVipMirror()}if(id==='wallet'){document.getElementById('walletbal').textContent=coins.toLocaleString();walletTab('coins')}}
 const defaultRoomSettings={theme:'royal',topic:'',privateRoom:false,approveSeats:true,allowMic:true,allowChat:true,allowGifts:true,roomNotifications:true,showMemberList:true,roomTextChat:true,roomGifts:true,muteNewMembers:false,roomSlowMode:false};
 let roomSettings={...defaultRoomSettings};
@@ -1049,38 +1059,32 @@ function makeSeat(i){const owner=i===0;const v=seatState[i];const user=window.mr
 function renderSeats(){
  const root=document.getElementById('seats');if(!root)return;
  const roomSize=Number(count);
- if(!Number.isInteger(roomSize)||roomSize<2||roomSize>25){root.replaceChildren();return}
+ if(!Number.isInteger(roomSize)||![6,10,12,16,25].includes(roomSize)){root.replaceChildren();return}
  if(!Array.isArray(seatState)||seatState.length!==roomSize){const previous=Array.isArray(seatState)?seatState:[];seatState=Array.from({length:roomSize},(_,i)=>previous[i]||null)}
- root.replaceChildren();
- root.className='seats room-seat-grid';
- root.style.cssText='display:grid!important;grid-template-columns:repeat('+ (roomSize===25?5:4) +',minmax(0,1fr))!important;grid-auto-flow:row!important;gap:6px 4px!important;width:100%!important;min-width:0!important;overflow:visible!important;align-items:stretch!important;justify-items:stretch!important;box-sizing:border-box!important;';
+ root.replaceChildren();root.className='seats room-seat-grid';
+ const columns=roomSize===25?5:4;
+ const set=(el,k,v)=>el.style.setProperty(k,v,'important');
+ set(root,'display','grid');set(root,'grid-template-columns','repeat('+columns+',minmax(0,1fr))');set(root,'grid-auto-flow','row');set(root,'grid-auto-rows','auto');set(root,'gap',roomSize===25?'7px 5px':'9px 7px');set(root,'width','100%');set(root,'min-width','0');set(root,'overflow','visible');set(root,'align-items','start');set(root,'justify-items','center');set(root,'box-sizing','border-box');
  for(let index=0;index<roomSize;index++){
-  const seat=makeSeat(index);
-  seat.dataset.seatIndex=String(index+1);
-  seat.style.setProperty('display','flex','important');
-  seat.style.setProperty('visibility','visible','important');
-  seat.style.setProperty('opacity','1','important');
-  seat.style.setProperty('position','relative','important');
-  seat.style.setProperty('width','100%','important');
-  seat.style.setProperty('min-width','0','important');
-  seat.style.setProperty('min-height',index===0?'64px':'56px','important');
-  seat.style.setProperty('height','auto','important');
-  seat.style.setProperty('aspect-ratio',index===0?'auto':'1 / 1','important');
-  seat.style.setProperty('flex','none','important');
-  seat.style.setProperty('grid-column',index===0?'1 / -1':'auto','important');
-  seat.style.setProperty('justify-self',index===0?'center':'stretch','important');
-  seat.style.setProperty('max-width',index===0?'76px':'none','important');
-  seat.style.setProperty('padding','5px 2px','important');
-  if(index===0){seat.classList.add('room-owner-grid-seat');seat.style.setProperty('width','76px','important');seat.style.setProperty('border-radius','38px','important')}
+  const seat=makeSeat(index);seat.dataset.seatIndex=String(index+1);
+  set(seat,'display','flex');set(seat,'visibility','visible');set(seat,'opacity','1');set(seat,'position','relative');set(seat,'box-sizing','border-box');set(seat,'min-width','0');set(seat,'flex','none');set(seat,'grid-column',index===0?'1 / -1':'auto');set(seat,'justify-self','center');set(seat,'padding',roomSize===25?'3px 1px':'4px 2px');
+  if(index===0){seat.classList.add('room-owner-grid-seat');set(seat,'width','66px');set(seat,'max-width','66px');set(seat,'height','70px');set(seat,'min-height','70px');set(seat,'border-radius','35px')}
+  else{
+   const side=roomSize===25?'48px':'56px',avatar=roomSize===25?'25px':'30px';
+   set(seat,'width','100%');set(seat,'max-width',side);set(seat,'height',roomSize===25?'53px':'62px');set(seat,'min-height',roomSize===25?'53px':'62px');set(seat,'aspect-ratio','auto');set(seat,'border-radius','50%');
+   const pic=seat.querySelector('.avatar');if(pic){set(pic,'width',avatar);set(pic,'height',avatar);set(pic,'flex','0 0 '+avatar);set(pic,'font-size',roomSize===25?'14px':'17px')}
+   const name=seat.querySelector('span');if(name){set(name,'font-size',roomSize===25?'7px':'8px');set(name,'line-height','1');set(name,'max-width','100%');set(name,'white-space','nowrap');set(name,'overflow','hidden');set(name,'text-overflow','ellipsis')}
+   const small=seat.querySelector('small');if(small)set(small,'font-size','6px');
+  }
   root.appendChild(seat);
  }
- const rendered=root.querySelectorAll(':scope > .seat').length;
- const occupied=1+seatState.slice(1).filter(Boolean).length;
+ const rendered=root.querySelectorAll(':scope > .seat').length,occupied=1+seatState.slice(1).filter(Boolean).length;
  const label=document.getElementById('seatCountLabel');if(label)label.textContent=occupied+' / '+roomSize+' SEATS';
  const status=document.getElementById('status');if(status)status.textContent='Room ready • '+rendered+' of '+roomSize+' seats displayed.';
  const announcement=document.getElementById('roomAnnouncement');if(announcement)announcement.textContent=roomSettings.topic||'Good vibes • Respect everyone • Enjoy together';
  renderAdmin();
 }
+
 async function join(i){
  const status=document.getElementById("status"),user=window.mrDubaiCurrentUser&&window.mrDubaiCurrentUser();
  if(!status)return;
