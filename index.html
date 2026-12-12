@@ -939,8 +939,9 @@ function selectRoomLayout(n,button){
  const sizeLabel=document.getElementById("partySelectedSize");if(sizeLabel)sizeLabel.textContent=n+" seats";
  const box=document.getElementById("layoutPreviewSeats");
  if(box){box.innerHTML="";for(let i=1;i<n;i++){const d=document.createElement("i");box.appendChild(d)}}
- document.getElementById("layoutPreviewTitle").textContent=n+" Seat Voice Room";
- document.getElementById("layoutPreviewDesc").textContent="1 host + "+(n-1)+" member seats";
+ const previewTitle=document.getElementById("layoutPreviewTitle"),previewDesc=document.getElementById("layoutPreviewDesc");
+ if(previewTitle)previewTitle.textContent=n+" Seat Voice Room";
+ if(previewDesc)previewDesc.textContent="1 host + "+(n-1)+" member seats";
 }
 function show(id,el){document.body.classList.toggle('room-fullscreen',id==='party');['home','inbox','center','settings','partySetup','trending','party','bag','wallet','profile','vip','reward','rank','games','store','medal','invite','agency','help','tasks'].forEach(x=>{const section=document.getElementById(x);if(section)section.classList.toggle('hidden',x!==id)});['profilePreferences','chatPreferences','roomsettings','gifts','hostpanel'].forEach(x=>{const panel=document.getElementById(x);if(panel)panel.classList.add('hidden')});document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));const navButton=el||document.querySelector('[data-nav="'+(id==='home'?'party':id)+'"]');if(navButton)navButton.classList.add('active');window.scrollTo({top:0,behavior:'instant'});if(id==='profile'){refreshProfileStats();renderVipLevels()}if(id==='settings'){refreshSettingsInfo()}if(id==='vip'){renderVipMirror()}if(id==='wallet'){document.getElementById('walletbal').textContent=coins.toLocaleString();walletTab('coins')}}
 const defaultRoomSettings={theme:'royal',topic:'',privateRoom:false,approveSeats:true,allowMic:true,allowChat:true,allowGifts:true,roomNotifications:true,showMemberList:true,roomTextChat:true,roomGifts:true,muteNewMembers:false,roomSlowMode:false};
@@ -984,7 +985,7 @@ async function createPartyPreview(){
 }
 async function enterRoom(n,options={}){
  const size=Number(n),user=window.mrDubaiCurrentUser&&window.mrDubaiCurrentUser();
- if(!Number.isInteger(size)||![6,10,12,16,25].includes(size)){const msg=document.getElementById('partyCreateStatus')||document.getElementById('status');if(msg)msg.textContent='Please choose a supported room layout.';return false}
+ if(!Number.isInteger(size)||![6,10,12,16,25].includes(size)){const msg=document.getElementById('partyHomeStatus')||document.getElementById('partyCreateStatus')||document.getElementById('status');if(msg)msg.textContent='Please choose a supported room layout.';return false}
  if(!user){const msg=document.getElementById('partyCreateStatus')||document.getElementById('status');if(msg)msg.textContent='Please sign in before creating or joining a room.';return false}
  show('party',document.querySelector('[data-nav="party"]'));
  const status=document.getElementById('status');
