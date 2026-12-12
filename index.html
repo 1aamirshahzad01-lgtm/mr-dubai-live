@@ -441,6 +441,33 @@ body.room-fullscreen #party #roomsettings.hidden,body.room-fullscreen #party #gi
 body.room-fullscreen #party #status{display:none!important}
 body.room-fullscreen #party.room-minimized .stage,body.room-fullscreen #party.room-minimized #roomAnnouncement,body.room-fullscreen #party.room-minimized .room-live-tag{display:none!important}
 body.room-fullscreen #party.room-minimized .room-top{flex:0 0 auto!important}
+
+/* FINAL MOBILE ROOM FIX: fixed header/back, four-button dock, overlay panels */
+@media (max-width: 900px) {
+ body.room-fullscreen { overflow:hidden!important; height:100dvh!important; }
+ body.room-fullscreen main { position:fixed!important; inset:0!important; height:100dvh!important; padding:calc(env(safe-area-inset-top) + 5px) 9px calc(env(safe-area-inset-bottom) + 5px)!important; overflow:hidden!important; }
+ body.room-fullscreen #party { display:flex!important; flex-direction:column!important; justify-content:flex-start!important; gap:6px!important; height:100%!important; min-height:0!important; padding:0 0 calc(env(safe-area-inset-bottom) + 68px)!important; overflow:hidden!important; }
+ body.room-fullscreen #party .room-top { display:flex!important; align-items:center!important; flex:0 0 auto!important; min-height:54px!important; position:relative!important; z-index:50!important; }
+ body.room-fullscreen #party .room-back-button { display:grid!important; place-items:center!important; flex:0 0 42px!important; width:42px!important; height:42px!important; min-width:42px!important; font-size:25px!important; color:#ffe2a0!important; background:#263956!important; border:1px solid #d9b76b!important; border-radius:50%!important; visibility:visible!important; opacity:1!important; }
+ body.room-fullscreen #party .stage { flex:1 1 auto!important; min-height:0!important; overflow-y:auto!important; padding-bottom:8px!important; }
+ body.room-fullscreen #party .room-control-dock { position:fixed!important; display:block!important; left:9px!important; right:9px!important; bottom:calc(env(safe-area-inset-bottom) + 5px)!important; z-index:100!important; margin:0!important; padding:5px!important; }
+ body.room-fullscreen #party .room-bottom-menu { display:grid!important; grid-template-columns:repeat(4,minmax(0,1fr))!important; gap:5px!important; margin:0!important; }
+ body.room-fullscreen #party .room-bottom-menu button { display:flex!important; flex-direction:column!important; align-items:center!important; justify-content:center!important; min-width:0!important; min-height:51px!important; padding:4px 1px!important; font-size:10px!important; }
+ body.room-fullscreen #party .room-bottom-menu button span { display:block!important; font-size:20px!important; line-height:1.1!important; margin:0 0 2px!important; }
+ body.room-fullscreen #party #roomsettings,
+ body.room-fullscreen #party #gifts,
+ body.room-fullscreen #party #roomgames,
+ body.room-fullscreen #party #chat,
+ body.room-fullscreen #party #hostpanel { position:fixed!important; display:block!important; left:9px!important; right:9px!important; top:auto!important; bottom:calc(env(safe-area-inset-bottom) + 66px)!important; z-index:90!important; width:auto!important; max-height:calc(100dvh - env(safe-area-inset-top) - 145px)!important; overflow-y:auto!important; margin:0!important; }
+ body.room-fullscreen #party #roomsettings.hidden,
+ body.room-fullscreen #party #gifts.hidden,
+ body.room-fullscreen #party #roomgames.hidden,
+ body.room-fullscreen #party #chat.hidden,
+ body.room-fullscreen #party #hostpanel.hidden { display:none!important; }
+ body.room-fullscreen #party #chat:not(.hidden) { display:block!important; }
+ body.room-fullscreen #party #status { display:none!important; }
+}
+
 </style></head>
 <body>
 
@@ -527,7 +554,7 @@ body.room-fullscreen #party.room-minimized .room-top{flex:0 0 auto!important}
  </div>
 </section>
 <section id="party" class="hidden">
-<div class="room-top"><button class="roundbtn" onclick="show('home',document.querySelector('[data-nav=party]'))" aria-label="Back to Party Rooms">←</button><div class="room-info"><h2 id="roomtitle">4 Seat Party</h2><small>ROOM ID: <b id="roomIdDisplay">—</b> <button type="button" class="btn2" style="padding:4px 8px;margin-left:5px;font-size:11px" onclick="copyRoomId()">Copy</button> • OWNER: MR DUBAI LIVE</small></div><div class="room-stats"><span class="stat-pill">🟢 <b id="viewerCount">1</b></span><button class="roundbtn" onclick="togglePanel('roomsettings')">⚙</button></div></div>
+<div class="room-top"><button id="roomBackBtn" class="roundbtn room-back-button" type="button" onclick="show('home',document.querySelector('[data-nav=party]'))" aria-label="Back to Party Rooms">←</button><div class="room-info"><h2 id="roomtitle">4 Seat Party</h2><small>ROOM ID: <b id="roomIdDisplay">—</b> <button type="button" class="btn2" style="padding:4px 8px;margin-left:5px;font-size:11px" onclick="copyRoomId()">Copy</button> • OWNER: MR DUBAI LIVE</small></div><div class="room-stats"><span class="stat-pill">🟢 <b id="viewerCount">1</b></span><button class="roundbtn" onclick="togglePanel('roomsettings')">⚙</button></div></div>
 <p id="roomAnnouncement" class="muted room-announcement">Good vibes • Respect everyone • Enjoy together</p>
 <span class="tag room-live-tag">● LIVE ROOM</span>
 <div class="stage"><div class="stage-head"><div><b>🎤 Voice Seats</b><small>Tap an empty seat to request a seat</small></div><span class="tag" id="seatCountLabel">0 / 4 SEATS</span></div><div class="seats" id="seats"></div><div class="stage-foot"><span>🔒 Safe community space</span><span>MR DUBAI LIVE</span></div></div>
