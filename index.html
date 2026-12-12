@@ -391,8 +391,11 @@ button:focus-visible{outline:2px solid #ffe0a0;outline-offset:3px}
 <div class="layout-picker-head"><b>Choose seat layout</b><span class="tag">ROOM SIZE</span></div>
 <div class="layout-options">
 <button class="layout-option selected" onclick="selectRoomLayout(4,this)"><span class="layout-dots"><i></i><i></i><i></i><i></i></span><b>4</b></button>
+<button class="layout-option" onclick="selectRoomLayout(5,this)"><span class="layout-dots"><i></i><i></i><i></i><i></i><i></i></span><b>5</b></button>
 <button class="layout-option" onclick="selectRoomLayout(8,this)"><span class="layout-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>8</b></button>
+<button class="layout-option" onclick="selectRoomLayout(10,this)"><span class="layout-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>10</b></button>
 <button class="layout-option" onclick="selectRoomLayout(12,this)"><span class="layout-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>12</b></button>
+<button class="layout-option" onclick="selectRoomLayout(15,this)"><span class="layout-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>15</b></button>
 <button class="layout-option" onclick="selectRoomLayout(16,this)"><span class="layout-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>16</b></button>
 </div>
 <div class="layout-preview-card"><div class="layout-preview-owner">👑</div><div id="layoutPreviewSeats" class="layout-preview-seats"><i></i><i></i><i></i></div><div class="layout-preview-caption"><b id="layoutPreviewTitle">4 Seat Voice Room</b><small id="layoutPreviewDesc">1 host + 3 member seats</small></div></div>
@@ -429,7 +432,7 @@ button:focus-visible{outline:2px solid #ffe0a0;outline-offset:3px}
   <div id="partyCoverPreview" class="party-cover-preview">✦<small>Cover preview</small></div>
   <label class="gold" for="partyName">Room name</label><input id="partyName" class="login-field" maxlength="40" placeholder="MR Dubai Family">
   <label class="gold" for="partyWelcome">Welcome message</label><textarea id="partyWelcome" class="login-field" maxlength="120" rows="3" placeholder="Welcome! Be kind and respect everyone."></textarea>
-  <label class="gold" for="partySeats">Room size</label><select id="partySeats" class="login-field"><option>4</option><option selected>5</option><option>8</option><option>10</option><option>12</option><option>15</option><option>16</option></select>
+  <p class="muted">Room size: <b id="partySelectedSize" class="gold">4 seats</b> (selected on the Party Rooms page)</p>
   <p class="muted">Local preview only. Audio/video broadcasting and public access are not connected.</p>
   <button class="btn" style="width:100%" onclick="createPartyPreview()">Create Room Preview</button><p id="partyCreateStatus" class="muted" aria-live="polite"></p>
  </div>
@@ -583,6 +586,7 @@ let selectedRoomLayout=4;
 function selectRoomLayout(n,button){
  selectedRoomLayout=n;
  document.querySelectorAll(".layout-option").forEach(x=>x.classList.toggle("selected",x===button));
+ const sizeLabel=document.getElementById("partySelectedSize");if(sizeLabel)sizeLabel.textContent=n+" seats";
  const box=document.getElementById("layoutPreviewSeats");
  if(box){box.innerHTML="";for(let i=1;i<n;i++){const d=document.createElement("i");box.appendChild(d)}}
  document.getElementById("layoutPreviewTitle").textContent=n+" Seat Voice Room";
@@ -604,7 +608,7 @@ function previewPartyCover(input){
 function createPartyPreview(){
  const name=document.getElementById('partyName').value.trim()||'MR Dubai Family';
  const welcome=document.getElementById('partyWelcome').value.trim()||'Welcome! Be kind and respect everyone.';
- const seats=Number(document.getElementById('partySeats').value)||5;
+ const seats=Number(selectedRoomLayout)||4;
  enterRoom(seats);
  document.getElementById('roomtitle').textContent=name+' • '+seats+' Seats';
  document.getElementById('roomAnnouncement').textContent=welcome;
@@ -637,7 +641,7 @@ async function enterRoom(n){
   console.error('MR Dubai room opening error:',e);
  }
 }
-function makeSeat(i){const owner=i===0;const v=seatState[i];const user=window.mrDubaiCurrentUser&&window.mrDubaiCurrentUser();const profile=owner?{name:'MR DUBAI LIVE',memberId:'',photo:profilePhotoData,avatar:document.getElementById('editAvatar')?.value||'👤'}:v;const d=document.createElement('button');d.type='button';d.className='seat'+(owner?' owner-seat':'')+(v?' taken':'')+(v&&v.uid===user?.uid?' mine':'');const label=owner?profile.name:(v?(v.name||'Member'):'Open Seat');const avatar=d.querySelector?.('.avatar');d.innerHTML='<div class="avatar"></div><span></span>'+(owner?'<small>ROOM OWNER</small>':(v?'<small>MEMBER</small>':'<small>TAP TO JOIN</small>'));const pic=d.querySelector('.avatar');if(profile.photo){const im=document.createElement('img');im.src=profile.photo;im.alt='';im.style.cssText='width:100%;height:100%;object-fit:cover;border-radius:50%';pic.appendChild(im)}else pic.textContent=owner? '👑':(v?(v.avatar||'👤'):'＋');const text=d.querySelector('span');text.textContent=label+(profile.memberId?' • ID '+profile.memberId:(v&&v.memberId?' • ID '+v.memberId:''));d.disabled=owner||!!v;d.onclick=()=>{if(!owner&&!v)join(i);else document.getElementById('status').textContent='This seat is already occupied.'};return d}
+function makeSeat(i){const owner=i===0;const v=seatState[i];const user=window.mrDubaiCurrentUser&&window.mrDubaiCurrentUser();const profile=owner?{name:'MR DUBAI LIVE',memberId:'',photo:profilePhotoData,avatar:document.getElementById('editAvatar')?.value||'👤'}:(v||{});const d=document.createElement('button');d.type='button';d.className='seat'+(owner?' owner-seat':'')+(v?' taken':'')+(v&&v.uid===user?.uid?' mine':'');const label=owner?profile.name:(v?(v.name||'Member'):'Open Seat');const avatar=d.querySelector?.('.avatar');d.innerHTML='<div class="avatar"></div><span></span>'+(owner?'<small>ROOM OWNER</small>':(v?'<small>MEMBER</small>':'<small>TAP TO JOIN</small>'));const pic=d.querySelector('.avatar');if(profile.photo){const im=document.createElement('img');im.src=profile.photo;im.alt='';im.style.cssText='width:100%;height:100%;object-fit:cover;border-radius:50%';pic.appendChild(im)}else pic.textContent=owner? '👑':(v?(v.avatar||'👤'):'＋');const text=d.querySelector('span');text.textContent=label+(profile.memberId?' • ID '+profile.memberId:(v&&v.memberId?' • ID '+v.memberId:''));d.disabled=owner||!!v;d.onclick=()=>{if(!owner&&!v)join(i);else document.getElementById('status').textContent='This seat is already occupied.'};return d}
 function renderSeats(){
  const root=document.getElementById('seats');if(!root)return;
  const roomSize=Number(count);
