@@ -96,7 +96,7 @@ service cloud.firestore {
         request.resource.data.welcomeMessage is string &&
         request.resource.data.welcomeMessage.size() <= 120 &&
         request.resource.data.status == 'waiting' &&
-        request.resource.data.seatLimit in [4,5,8,10,12,15,16] &&
+        request.resource.data.seatLimit in [6,10,12,16,25] &&
         request.resource.data.isPrivate is bool &&
         request.resource.data.createdAt == request.time &&
         request.resource.data.updatedAt == request.time;
@@ -116,7 +116,7 @@ service cloud.firestore {
         (!('profilePhoto' in request.resource.data) || (request.resource.data.profilePhoto is string && request.resource.data.profilePhoto.size() <= 300000)) &&
         request.resource.data.seatIndex is int &&
         request.resource.data.seatIndex > 0 &&
-        request.resource.data.seatIndex <= 15 &&
+        request.resource.data.seatIndex <= 24 &&
         request.resource.data.createdAt == request.time;
       allow delete: if signedIn() && resource.data.uid == request.auth.uid;
       allow update: if false;
