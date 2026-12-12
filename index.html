@@ -468,6 +468,121 @@ body.room-fullscreen #party.room-minimized .room-top{flex:0 0 auto!important}
  body.room-fullscreen #party #status { display:none!important; }
 }
 
+
+/* MR DUBAI LIVE — final fixed-screen party room layout */
+@media (max-width: 900px) {
+  html, body.room-fullscreen { height:100%; overflow:hidden!important; }
+  body.room-fullscreen main {
+    position:fixed!important; inset:0!important; width:100%!important;
+    height:100dvh!important; min-height:0!important; max-width:none!important;
+    margin:0!important; padding:calc(env(safe-area-inset-top) + 5px) 9px calc(env(safe-area-inset-bottom) + 5px)!important;
+    overflow:hidden!important;
+  }
+  body.room-fullscreen #party {
+    display:flex!important; flex-direction:column!important; gap:5px!important;
+    width:100%!important; height:100%!important; min-height:0!important;
+    padding:0 0 calc(env(safe-area-inset-bottom) + 62px)!important;
+    overflow:hidden!important;
+  }
+  body.room-fullscreen #party .room-top {
+    display:flex!important; flex:0 0 48px!important; min-height:48px!important;
+    margin:0!important; padding:2px 3px!important; position:relative!important; z-index:50!important;
+  }
+  body.room-fullscreen #party .room-back-button {
+    display:grid!important; visibility:visible!important; opacity:1!important;
+    place-items:center!important; flex:0 0 40px!important; width:40px!important;
+    height:40px!important; min-width:40px!important; border-radius:50%!important;
+    color:#ffe2a0!important; background:#263956!important; border:1px solid #d9b76b!important;
+  }
+  body.room-fullscreen #party .room-info h2 {font-size:14px!important}
+  body.room-fullscreen #party .room-info small {font-size:8px!important}
+  body.room-fullscreen #party .room-stats {gap:4px!important}
+  body.room-fullscreen #party .room-announcement,
+  body.room-fullscreen #party .room-live-tag {display:none!important}
+  body.room-fullscreen #party .stage {
+    display:flex!important; flex:1 1 auto!important; flex-direction:column!important;
+    min-height:0!important; margin:0!important; padding:7px 6px!important;
+    overflow:hidden!important;
+  }
+  body.room-fullscreen #party .stage-head {flex:0 0 auto!important; margin:0 2px 5px!important}
+  body.room-fullscreen #party #seats.room-seat-grid {
+    display:grid!important; flex:1 1 auto!important; min-height:0!important;
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    grid-auto-rows:minmax(0,1fr)!important; grid-auto-flow:row!important;
+    align-content:stretch!important; justify-items:stretch!important;
+    gap:5px!important; overflow:hidden!important;
+  }
+  body.room-fullscreen #party #seats.room-seat-grid > .seat,
+  body.room-fullscreen #party #seats.room-seat-grid > .room-owner-grid-seat {
+    display:flex!important; position:relative!important; grid-column:auto!important;
+    justify-self:stretch!important; width:100%!important; max-width:none!important;
+    height:100%!important; min-height:0!important; max-height:none!important;
+    aspect-ratio:auto!important; flex:none!important; border-radius:13px!important;
+    padding:3px 1px!important; gap:2px!important;
+  }
+  body.room-fullscreen #party #seats.room-seat-grid > .seat .avatar {
+    width:clamp(21px,7vw,30px)!important; height:clamp(21px,7vw,30px)!important;
+    flex:0 0 clamp(21px,7vw,30px)!important; font-size:14px!important;
+  }
+  body.room-fullscreen #party #seats.room-seat-grid > .seat span {
+    display:block!important; width:100%!important; max-width:100%!important;
+    font-size:clamp(6px,1.9vw,8px)!important; line-height:1.05!important;
+    text-align:center!important; white-space:normal!important; overflow-wrap:anywhere!important;
+  }
+  body.room-fullscreen #party #seats.room-seat-grid > .seat small {font-size:6px!important; line-height:1!important}
+  body.room-fullscreen #party .stage-foot {flex:0 0 auto!important; margin:4px 2px 0!important; padding-top:4px!important; font-size:7px!important}
+  body.room-fullscreen #party .room-control-dock {
+    display:block!important; position:fixed!important; left:9px!important; right:9px!important;
+    bottom:calc(env(safe-area-inset-bottom) + 4px)!important; z-index:100!important;
+    margin:0!important; padding:5px!important; border-radius:15px!important;
+  }
+  body.room-fullscreen #party .room-bottom-menu {
+    display:grid!important; grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    gap:5px!important; margin:0!important;
+  }
+  body.room-fullscreen #party .room-bottom-menu button {
+    display:flex!important; flex-direction:column!important; align-items:center!important;
+    justify-content:center!important; min-width:0!important; min-height:49px!important;
+    padding:3px 1px!important; font-size:9px!important; border-radius:11px!important;
+  }
+  body.room-fullscreen #party .room-bottom-menu button span {
+    display:block!important; font-size:19px!important; line-height:1!important; margin:0 0 2px!important;
+  }
+  body.room-fullscreen #party #roomsettings,
+  body.room-fullscreen #party #gifts,
+  body.room-fullscreen #party #roomgames,
+  body.room-fullscreen #party #chat,
+  body.room-fullscreen #party #hostpanel {
+    display:block!important; position:fixed!important; left:9px!important; right:9px!important;
+    top:auto!important; bottom:calc(env(safe-area-inset-bottom) + 62px)!important;
+    z-index:90!important; width:auto!important; max-height:72dvh!important;
+    min-height:0!important; overflow-y:auto!important; overflow-x:hidden!important;
+    margin:0!important; overscroll-behavior:contain!important;
+    -webkit-overflow-scrolling:touch!important; box-shadow:0 18px 45px #000b!important;
+  }
+  body.room-fullscreen #party #roomsettings {padding:12px!important}
+  body.room-fullscreen #party #roomsettings .room-settings-onebox {
+    display:block!important; margin:9px 0!important; padding:9px!important;
+  }
+  body.room-fullscreen #party #roomsettings .settings-section {padding:8px 3px!important; margin:0!important}
+  body.room-fullscreen #party #roomsettings .setting-row {padding:8px 1px!important}
+  body.room-fullscreen #party #roomsettings .room-tool-grid {gap:5px!important}
+  body.room-fullscreen #party #roomsettings .room-tool-grid button {min-height:40px!important}
+  body.room-fullscreen #party #roomsettings.hidden,
+  body.room-fullscreen #party #gifts.hidden,
+  body.room-fullscreen #party #roomgames.hidden,
+  body.room-fullscreen #party #chat.hidden,
+  body.room-fullscreen #party #hostpanel.hidden {display:none!important}
+  body.room-fullscreen #party #status,
+  body.room-fullscreen #party > .btn2[onclick*="show('home')"] {display:none!important}
+}
+@media (max-height:650px) and (max-width:900px) {
+  body.room-fullscreen #party .stage {padding:4px!important}
+  body.room-fullscreen #party #seats.room-seat-grid {gap:3px!important}
+  body.room-fullscreen #party #seats.room-seat-grid > .seat {border-radius:9px!important}
+  body.room-fullscreen #party .room-top {flex-basis:43px!important;min-height:43px!important}
+}
+
 </style></head>
 <body>
 
