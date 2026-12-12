@@ -85,7 +85,22 @@ service cloud.firestore {
 
     match /rooms/{roomId} {
       allow read: if signedIn();
-      allow create, update, delete: if false;
+      allow create: if signedIn() &&
+        request.resource.data.keys().hasOnly(['title','topic','welcomeMessage','ownerUid','status','seatLimit','isPrivate','createdAt','updatedAt']) &&
+        request.resource.data.ownerUid == request.auth.uid &&
+        request.resource.data.title is string &&
+        request.resource.data.title.size() >= 3 &&
+        request.resource.data.title.size() <= 40 &&
+        request.resource.data.topic is string &&
+        request.resource.data.topic.size() <= 120 &&
+        request.resource.data.welcomeMessage is string &&
+        request.resource.data.welcomeMessage.size() <= 120 &&
+        request.resource.data.status == 'waiting' &&
+        request.resource.data.seatLimit in [4,5,8,10,12,15,16] &&
+        request.resource.data.isPrivate is bool &&
+        request.resource.data.createdAt == request.time &&
+        request.resource.data.updatedAt == request.time;
+      allow update, delete: if false;
     }
     match /rooms/{roomId}/seats/{seatId} {
       allow read: if signedIn();
