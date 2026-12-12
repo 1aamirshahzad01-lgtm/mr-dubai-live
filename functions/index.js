@@ -46,10 +46,18 @@ async function ensureUser(uid) {
 
 exports.createRoom = onCall(async (request) => {
   const uid = requireUser(request);
-  const title = cleanText(request.data?.title, 60);
+  const title = cleanText(request.data?.title, 40);
   const topic = cleanText(request.data?.topic, 120);
+  const welcomeMessage = cleanText(request.data?.welcomeMessage, 120) ||
+    "Welcome! Be kind and respect everyone.";
+  const seatLimit = Number(request.data?.seatLimit);
+  const allowedSeatLimits = [6, 10, 12, 16, 25];
+
   if (title.length < 3) {
-    throw new HttpsError("invalid-argument", "Room title must be 3–60 characters.");
+    throw new HttpsError("invalid-argument", "Room title must be 3–40 characters.");
+  }
+  if (!allowedSeatLimits.includes(seatLimit)) {
+    throw new HttpsError("invalid-argument", "Choose 6, 10, 12, 16 or 25 seats.");
   }
 
   await ensureUser(uid);
@@ -57,15 +65,16 @@ exports.createRoom = onCall(async (request) => {
   await roomRef.create({
     title,
     topic,
+    welcomeMessage,
     ownerUid: uid,
     status: "waiting",
     memberCount: 1,
-    seatLimit: 8,
+    seatLimit,
     isPrivate: request.data?.isPrivate === true,
     createdAt: FieldValue.serverTimestamp(),
     updatedAt: FieldValue.serverTimestamp()
   });
-  return { roomId: roomRef.id, status: "waiting" };
+  return { roomId: roomRef.id, seatLimit, status: "waiting" };
 });
 
 exports.sendGift = onCall(async (request) => {
