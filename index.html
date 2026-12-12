@@ -354,6 +354,36 @@ button:focus-visible{outline:2px solid #ffe0a0;outline-offset:3px}
 #party #seats.room-seat-grid>.seat span{display:block!important;width:100%!important;max-width:100%!important;font-size:8px!important;line-height:1.1!important;white-space:normal!important;overflow-wrap:anywhere!important;text-align:center!important;}
 #party #seats.room-seat-grid>.seat small{font-size:7px!important;}
 @media(max-width:390px){#party #seats.room-seat-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px 5px!important}#party #seats.room-seat-grid>.seat{min-height:66px!important;padding:4px 1px!important}#party #seats.room-seat-grid>.room-owner-grid-seat{width:70px!important;max-width:70px!important;height:72px!important;min-height:72px!important}}
+
+/* Full-screen room layout: keep the room on one screen; panels open from the top settings icon. */
+body.room-fullscreen{overflow:hidden!important;height:100dvh!important;min-height:100dvh!important}
+body.room-fullscreen>header,body.room-fullscreen>nav{display:none!important}
+body.room-fullscreen main{position:fixed!important;inset:0!important;width:100%!important;max-width:none!important;height:100dvh!important;min-height:100dvh!important;margin:0!important;padding:calc(env(safe-area-inset-top) + 6px) 10px calc(env(safe-area-inset-bottom) + 8px)!important;overflow:hidden!important}
+body.room-fullscreen #party{display:flex!important;flex-direction:column!important;gap:6px!important;width:100%!important;height:100%!important;min-height:0!important;padding:0!important;overflow:hidden!important}
+body.room-fullscreen #party .room-top{position:relative!important;top:auto!important;flex:0 0 auto!important;margin:0!important;padding:5px 4px!important}
+body.room-fullscreen #party .room-announcement{flex:0 0 auto!important;margin:0!important;padding:6px 9px!important;font-size:10px!important;line-height:1.25!important}
+body.room-fullscreen #party .room-live-tag{flex:0 0 auto!important;margin:0 0 2px 2px!important;font-size:8px!important;padding:4px 7px!important}
+body.room-fullscreen #party .stage{flex:1 1 auto!important;min-height:0!important;display:flex!important;flex-direction:column!important;margin:0!important;padding:8px 7px!important;overflow:hidden!important}
+body.room-fullscreen #party .stage-head{flex:0 0 auto!important;margin:0 3px 6px!important}
+body.room-fullscreen #party .stage-head b{font-size:13px!important}
+body.room-fullscreen #party .stage-head small{font-size:9px!important}
+body.room-fullscreen #party #seats.room-seat-grid{flex:1 1 auto!important;min-height:0!important;align-content:space-evenly!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-auto-rows:minmax(0,1fr)!important;gap:5px!important;overflow:hidden!important}
+body.room-fullscreen #party #seats.room-seat-grid>.seat{min-height:0!important;height:100%!important;max-height:76px!important;aspect-ratio:auto!important;padding:3px 1px!important;gap:2px!important;border-radius:13px!important}
+body.room-fullscreen #party #seats.room-seat-grid>.room-owner-grid-seat{height:62px!important;min-height:62px!important;max-height:62px!important;width:62px!important;max-width:62px!important;justify-self:center!important;border-radius:50%!important}
+body.room-fullscreen #party #seats.room-seat-grid>.seat .avatar{width:27px!important;height:27px!important;flex-basis:27px!important;font-size:15px!important}
+body.room-fullscreen #party #seats.room-seat-grid>.seat span{font-size:7px!important;line-height:1!important}
+body.room-fullscreen #party #seats.room-seat-grid>.seat small{font-size:6px!important}
+body.room-fullscreen #party .stage-foot{flex:0 0 auto!important;margin:5px 2px 0!important;padding-top:5px!important;font-size:8px!important}
+body.room-fullscreen #party .room-control-dock{flex:0 0 auto!important;margin:0!important;padding:5px!important;border-radius:15px!important}
+body.room-fullscreen #party .controls{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important;margin:0!important}
+body.room-fullscreen #party .controls button{min-height:49px!important;padding:4px 2px!important;font-size:9px!important;border-radius:11px!important}
+body.room-fullscreen #party .controls button span{font-size:17px!important;margin-bottom:1px!important}
+body.room-fullscreen #party #status{flex:0 0 auto!important;margin:0!important;padding:5px 8px!important;font-size:9px!important;line-height:1.2!important}
+body.room-fullscreen #party>.btn2[onclick*="show('home')"]{display:none!important}
+body.room-fullscreen #party .panel{flex:0 0 auto!important;max-height:42dvh!important;overflow-y:auto!important;margin:0!important}
+body.room-fullscreen #party #roomsettings{position:absolute!important;z-index:30!important;top:55px!important;right:8px!important;left:8px!important;max-height:calc(100dvh - 75px)!important;box-shadow:0 18px 45px #000b!important}
+body.room-fullscreen #party #gifts,body.room-fullscreen #party #chat,body.room-fullscreen #party #hostpanel{position:absolute!important;z-index:25!important;left:8px!important;right:8px!important;bottom:calc(env(safe-area-inset-bottom) + 8px)!important;max-height:55dvh!important;overflow-y:auto!important;box-shadow:0 18px 45px #000b!important}
+@media(max-height:700px){body.room-fullscreen #party .room-announcement{display:none!important}body.room-fullscreen #party .stage{padding:5px!important}body.room-fullscreen #party #seats.room-seat-grid{gap:3px!important}body.room-fullscreen #party #seats.room-seat-grid>.seat{max-height:60px!important}body.room-fullscreen #party #seats.room-seat-grid>.room-owner-grid-seat{height:50px!important;min-height:50px!important;max-height:50px!important;width:50px!important;max-width:50px!important}}
 </style></head>
 <body>
 
@@ -442,11 +472,11 @@ button:focus-visible{outline:2px solid #ffe0a0;outline-offset:3px}
 <p id="roomAnnouncement" class="muted room-announcement">Good vibes • Respect everyone • Enjoy together</p>
 <span class="tag room-live-tag">● LIVE ROOM</span>
 <div class="stage"><div class="stage-head"><div><b>🎤 Voice Seats</b><small>Tap an empty seat to request a seat</small></div><span class="tag" id="seatCountLabel">0 / 4 SEATS</span></div><div class="seats" id="seats"></div><div class="stage-foot"><span>🔒 Safe community space</span><span>MR DUBAI LIVE</span></div></div>
-<div class="room-control-dock"><div class="controls"><button id="mic" onclick="micToggle()"><span>🎙</span>Mic Off</button><button onclick="togglePanel('gifts')"><span>🎁</span>Gifts</button><button onclick="document.getElementById('chat').scrollIntoView({behavior:'smooth',block:'center'});document.getElementById('message').focus()"><span>💬</span>Chat</button><button onclick="raiseHand()"><span>✋</span>Raise Hand</button></div>
-<div class="room-quick-actions"><button onclick="togglePanel('hostpanel')">👑 Owner Tools</button><button onclick="togglePanel('roomsettings')">⚙ Settings</button><button onclick="leaveRoom()">↙ Leave Room</button></div></div>
+<div class="room-control-dock"><div class="controls"><button id="mic" onclick="micToggle()"><span>🎙</span>Mic Off</button><button onclick="togglePanel('gifts')"><span>🎁</span>Gifts</button><button onclick="togglePanel('chat');if(!document.getElementById('chat').classList.contains('hidden'))document.getElementById('message').focus()"><span>💬</span>Chat</button><button onclick="raiseHand()"><span>✋</span>Raise Hand</button></div></div>
 
 <div id="roomsettings" class="panel room-settings hidden">
   <div class="settings-head"><div><b class="gold">⚙ Room Settings</b><div class="muted">Manage your room experience</div></div><button class="roundbtn settings-close" onclick="togglePanel('roomsettings')" aria-label="Close room settings">×</button></div>
+  <div class="settings-section"><div class="settings-title">👑 Room management</div><button class="btn2" style="width:100%" onclick="togglePanel('hostpanel')">Open Owner Tools / Manage Seats</button><button class="btn2" style="width:100%;margin-top:8px" onclick="leaveRoom()">Leave Room</button></div>
   <div class="settings-section"><div class="settings-title">✦ Room appearance</div>
     <label class="muted" for="roomTheme">Room theme</label><select id="roomTheme" class="login-field" onchange="setRoomTheme(this.value)"><option value="royal">Royal Purple & Gold</option><option value="rose">Rose Night</option><option value="ocean">Ocean Blue</option></select>
     <label class="muted" for="roomTopic">Room announcement</label><input id="roomTopic" class="login-field" maxlength="70" placeholder="Welcome to MR Dubai Family">
@@ -473,7 +503,7 @@ button:focus-visible{outline:2px solid #ffe0a0;outline-offset:3px}
 <button class="btn settings-save" onclick="saveRoomSettings()">Save Room Settings</button><div id="roomSettingMessage" class="muted" style="margin-top:9px" aria-live="polite"></div>
 </div>
 <div id="gifts" class="panel hidden"><div class="settings-head"><div><b class="gold">🎁 Send a Gift</b><div class="muted">Choose a gift</div></div><button class="roundbtn" onclick="closeGiftPanel()" aria-label="Close gifts">×</button></div><p class="muted">Preview gifts use demo coins only.</p><div class="giftgrid"><button class="gift" onclick="sendGift('Rose',10,'🌹')"><span>🌹</span>Rose<small>10</small></button><button class="gift" onclick="sendGift('Heart',20,'💖')"><span>💖</span>Heart<small>20</small></button><button class="gift" onclick="sendGift('Crown',100,'👑')"><span>👑</span>Crown<small>100</small></button><button class="gift" onclick="sendGift('Diamond',200,'💎')"><span>💎</span>Diamond<small>200</small></button></div></div>
-<div id="chat" class="panel room-chat"><b class="gold">Room Chat</b><div id="chatlog" class="chatlog"><div class="chatline"><b>MR DUBAI:</b> Welcome to the room!</div></div><div class="sendrow"><input id="message" maxlength="160" placeholder="Write a message..." onkeydown="if(event.key==='Enter')sendMessage()"><button class="btn" onclick="sendMessage()">Send</button></div></div>
+<div id="chat" class="panel room-chat hidden"><b class="gold">Room Chat</b><div id="chatlog" class="chatlog"><div class="chatline"><b>MR DUBAI:</b> Welcome to the room!</div></div><div class="sendrow"><input id="message" maxlength="160" placeholder="Write a message..." onkeydown="if(event.key==='Enter')sendMessage()"><button class="btn" onclick="sendMessage()">Send</button></div></div>
 <div id="hostpanel" class="panel hidden"><b class="gold">Room Owner Tools</b><p>Local demo controls for seats in this room.</p><div class="adminlist" id="adminlist"></div><p class="muted">In a real app, only the verified room owner/admin can use these controls.</p></div>
 <div class="panel" id="status">Choose an empty seat to join the room.</div><button class="btn2" style="margin-top:13px" onclick="show('home')">← Back to Home</button></section>
 <section id="trending" class="hidden">
@@ -592,7 +622,7 @@ function selectRoomLayout(n,button){
  document.getElementById("layoutPreviewTitle").textContent=n+" Seat Voice Room";
  document.getElementById("layoutPreviewDesc").textContent="1 host + "+(n-1)+" member seats";
 }
-function show(id,el){['home','inbox','center','settings','partySetup','trending','party','bag','wallet','profile','vip','reward','rank','games','store','medal','invite','agency','help','tasks'].forEach(x=>{const section=document.getElementById(x);if(section)section.classList.toggle('hidden',x!==id)});['profilePreferences','chatPreferences','roomsettings','gifts','hostpanel'].forEach(x=>{const panel=document.getElementById(x);if(panel)panel.classList.add('hidden')});document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));const navButton=el||document.querySelector('[data-nav="'+(id==='home'?'party':id)+'"]');if(navButton)navButton.classList.add('active');window.scrollTo({top:0,behavior:'instant'});if(id==='profile'){refreshProfileStats();renderVipLevels()}if(id==='settings'){refreshSettingsInfo()}if(id==='vip'){renderVipMirror()}if(id==='wallet'){document.getElementById('walletbal').textContent=coins.toLocaleString();walletTab('coins')}}
+function show(id,el){document.body.classList.toggle('room-fullscreen',id==='party');['home','inbox','center','settings','partySetup','trending','party','bag','wallet','profile','vip','reward','rank','games','store','medal','invite','agency','help','tasks'].forEach(x=>{const section=document.getElementById(x);if(section)section.classList.toggle('hidden',x!==id)});['profilePreferences','chatPreferences','roomsettings','gifts','hostpanel'].forEach(x=>{const panel=document.getElementById(x);if(panel)panel.classList.add('hidden')});document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));const navButton=el||document.querySelector('[data-nav="'+(id==='home'?'party':id)+'"]');if(navButton)navButton.classList.add('active');window.scrollTo({top:0,behavior:'instant'});if(id==='profile'){refreshProfileStats();renderVipLevels()}if(id==='settings'){refreshSettingsInfo()}if(id==='vip'){renderVipMirror()}if(id==='wallet'){document.getElementById('walletbal').textContent=coins.toLocaleString();walletTab('coins')}}
 const defaultRoomSettings={theme:'royal',topic:'',privateRoom:false,approveSeats:true,allowMic:true,allowChat:true,allowGifts:true,roomNotifications:true,showMemberList:true,roomTextChat:true,roomGifts:true,muteNewMembers:false,roomSlowMode:false};
 let roomSettings={...defaultRoomSettings};
 function loadRoomSettings(saved){roomSettings={...defaultRoomSettings,...(saved||{})}}
