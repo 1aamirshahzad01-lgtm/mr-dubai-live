@@ -505,12 +505,12 @@ body.room-fullscreen #party>.btn2[onclick*="show('home')"]{order:5!important;}
   <label class="gold" for="partyName">Room name</label><input id="partyName" class="login-field" maxlength="40" placeholder="MR Dubai Family">
   <label class="gold" for="partyWelcome">Welcome message</label><textarea id="partyWelcome" class="login-field" maxlength="120" rows="3" placeholder="Welcome! Be kind and respect everyone."></textarea>
   <p class="muted">Room size: <b id="partySelectedSize" class="gold">4 seats</b> (selected on the Party Rooms page)</p>
-  <p class="muted">Local preview only. Audio/video broadcasting and public access are not connected.</p>
-  <button class="btn" style="width:100%" onclick="createPartyPreview()">Create Room Preview</button><p id="partyCreateStatus" class="muted" aria-live="polite"></p>
+  <p class="muted">A new room will be saved to your account. Live voice broadcasting is not connected yet.</p>
+  <button class="btn" style="width:100%" onclick="createPartyPreview()">Create Room</button><p id="partyCreateStatus" class="muted" aria-live="polite"></p>
  </div>
 </section>
 <section id="party" class="hidden">
-<div class="room-top"><button class="roundbtn" onclick="show('home',document.querySelector('[data-nav=party]'))">×</button><div class="room-info"><h2 id="roomtitle">4 Seat Party</h2><small>🌐 OWNER: MR DUBAI LIVE • SUPER ADMIN: KAINAT MD</small></div><div class="room-stats"><span class="stat-pill">🟢 <b id="viewerCount">1</b></span><button class="roundbtn" onclick="togglePanel('roomsettings')">⚙</button></div></div>
+<div class="room-top"><button class="roundbtn" onclick="show('home',document.querySelector('[data-nav=party]'))">×</button><div class="room-info"><h2 id="roomtitle">4 Seat Party</h2><small>ROOM ID: <b id="roomIdDisplay">—</b> • OWNER: MR DUBAI LIVE</small></div><div class="room-stats"><span class="stat-pill">🟢 <b id="viewerCount">1</b></span><button class="roundbtn" onclick="togglePanel('roomsettings')">⚙</button></div></div>
 <p id="roomAnnouncement" class="muted room-announcement">Good vibes • Respect everyone • Enjoy together</p>
 <span class="tag room-live-tag">● LIVE ROOM</span>
 <div class="stage"><div class="stage-head"><div><b>🎤 Voice Seats</b><small>Tap an empty seat to request a seat</small></div><span class="tag" id="seatCountLabel">0 / 4 SEATS</span></div><div class="seats" id="seats"></div><div class="stage-foot"><span>🔒 Safe community space</span><span>MR DUBAI LIVE</span></div></div>
@@ -692,40 +692,62 @@ function previewPartyCover(input){
  if(file.size>3*1024*1024){document.getElementById('partyCreateStatus').textContent='Please choose an image under 3 MB.';input.value='';return}
  const reader=new FileReader();reader.onload=()=>{partyCoverData=String(reader.result||'');const box=document.getElementById('partyCoverPreview');box.style.backgroundImage='url("'+partyCoverData+'")';box.textContent='';};reader.readAsDataURL(file);
 }
-function createPartyPreview(){
+async function createPartyPreview(){
  const name=document.getElementById('partyName').value.trim()||'MR Dubai Family';
  const welcome=document.getElementById('partyWelcome').value.trim()||'Welcome! Be kind and respect everyone.';
  const seats=Number(selectedRoomLayout)||4;
- enterRoom(seats);
- document.getElementById('roomtitle').textContent=name+' • '+seats+' Seats';
- document.getElementById('roomAnnouncement').textContent=welcome;
+ const status=document.getElementById('partyCreateStatus');
+ if(status)status.textContent='Creating your room securely…';
+ const opened=await enterRoom(seats,{title:name,welcomeMessage:welcome});
+ if(!opened)return;
  const cover=document.querySelector('.room-cover');
  if(cover&&partyCoverData){cover.style.backgroundImage='linear-gradient(90deg,#10182bd9,#10182b88),url("'+partyCoverData+'")';cover.style.backgroundSize='cover';cover.style.backgroundPosition='center'}
- document.getElementById('partyCreateStatus').textContent='Local room preview opened. It is not broadcasting live.';
+ if(status)status.textContent='Your room has been created. Share the Room ID with invited members. Voice broadcasting is not connected yet.';
 }
-async function enterRoom(n){
- const size=Number(n);
- if(!Number.isInteger(size)||size<2||size>16){const msg=document.getElementById('partyCreateStatus')||document.getElementById('status');if(msg)msg.textContent='Please choose a room layout first.';return}
- // Open the room screen immediately so a slow Firebase request cannot block navigation.
+async function enterRoom(n,options={}){
+ const size=Number(n),user=window.mrDubaiCurrentUser&&window.mrDubaiCurrentUser();
+ if(!Number.isInteger(size)||![4,5,8,10,12,15,16].includes(size)){const msg=document.getElementById('partyCreateStatus')||document.getElementById('status');if(msg)msg.textContent='Please choose a supported room layout.';return false}
+ if(!user){const msg=document.getElementById('partyCreateStatus')||document.getElementById('status');if(msg)msg.textContent='Please sign in before creating or joining a room.';return false}
  show('party',document.querySelector('[data-nav="party"]'));
  const status=document.getElementById('status');
- if(status)status.textContent='Opening your room…';
+ if(status)status.textContent='Creating your room…';
  try{
-  roomsVisited++;activeRoomId='mr-dubai-family-'+size+'-seats';
+  const roomTitle=String(options.title||('MR Dubai Family • '+size+' Seats')).trim().slice(0,40);
+  const welcome=String(options.welcomeMessage||'Welcome! Be kind and respect everyone.').trim().slice(0,120);
+  const db=firebase.firestore(),roomRef=db.collection('rooms').doc();
+  await roomRef.set({
+   title:roomTitle,
+   topic:String(options.topic||'').trim().slice(0,120),
+   welcomeMessage:welcome,
+   ownerUid:user.uid,
+   status:'waiting',
+   seatLimit:size,
+   isPrivate:!!(roomSettings&&roomSettings.privateRoom),
+   createdAt:firebase.firestore.FieldValue.serverTimestamp(),
+   updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+  activeRoomId=roomRef.id;
+  roomsVisited++;
   if(roomSeatsUnsubscribe){roomSeatsUnsubscribe();roomSeatsUnsubscribe=null}
+  if(roomChatUnsubscribe){roomChatUnsubscribe();roomChatUnsubscribe=null}
   count=size;joined=false;muted=true;seatState=Array(size).fill(null);
-  const title=document.getElementById('roomtitle');if(title)title.textContent=size+' Seat Party';
+  const title=document.getElementById('roomtitle');if(title)title.textContent=roomTitle;
+  const announcement=document.getElementById('roomAnnouncement');if(announcement)announcement.textContent=welcome;
+  const roomId=document.getElementById('roomIdDisplay');if(roomId)roomId.textContent=activeRoomId;
   const label=document.getElementById('seatCountLabel');if(label)label.textContent='1 / '+size+' SEATS';
   const mic=document.getElementById('mic');if(mic){mic.innerHTML='<span>🎙</span>Mic Off';mic.classList.remove('active')}
-  ['gifts','hostpanel','roomsettings'].forEach(x=>{const el=document.getElementById(x);if(el)el.classList.add('hidden')});
+  ['gifts','hostpanel','roomsettings','chat','roomgames'].forEach(x=>{const el=document.getElementById(x);if(el)el.classList.add('hidden')});
   renderSeats();subscribeRoomSeats();loadPreferenceGroups();
-  if(status)status.textContent='Loading your room settings…';
+  if(status)status.textContent='Room created. Room ID: '+activeRoomId+'. Loading room settings…';
   await loadSavedRoomSettings();
   subscribeRoomChat();
-  if(status)status.textContent='Room ready. Tap an available member seat to join.';
+  if(status)status.textContent='Room created successfully. Tap an available member seat to join. Room ID: '+activeRoomId;
+  return true;
  }catch(e){
-  if(status)status.textContent='Room opened, but some room data could not load: '+(e&&e.message?e.message:'Please try again.');
-  console.error('MR Dubai room opening error:',e);
+  if(status)status.textContent='Room could not be created: '+(e&&e.message?e.message:'Please try again.');
+  const msg=document.getElementById('partyCreateStatus');if(msg)msg.textContent='Room creation failed: '+friendlyAuthError(e);
+  console.error('MR Dubai room creation error:',e);
+  return false;
  }
 }
 function makeSeat(i){const owner=i===0;const v=seatState[i];const user=window.mrDubaiCurrentUser&&window.mrDubaiCurrentUser();const profile=owner?{name:'MR DUBAI LIVE',memberId:'',photo:profilePhotoData,avatar:document.getElementById('editAvatar')?.value||'👤'}:(v||{});const d=document.createElement('button');d.type='button';d.className='seat'+(owner?' owner-seat':'')+(v?' taken':'')+(v&&v.uid===user?.uid?' mine':'');const label=owner?profile.name:(v?(v.name||'Member'):'Open Seat');const avatar=d.querySelector?.('.avatar');d.innerHTML='<div class="avatar"></div><span></span>'+(owner?'<small>ROOM OWNER</small>':(v?'<small>MEMBER</small>':'<small>TAP TO JOIN</small>'));const pic=d.querySelector('.avatar');if(profile.photo){const im=document.createElement('img');im.src=profile.photo;im.alt='';im.style.cssText='width:100%;height:100%;object-fit:cover;border-radius:50%';pic.appendChild(im)}else pic.textContent=owner? '👑':(v?(v.avatar||'👤'):'＋');const text=d.querySelector('span');text.textContent=label+(profile.memberId?' • ID '+profile.memberId:(v&&v.memberId?' • ID '+v.memberId:''));d.disabled=owner||!!v;d.onclick=()=>{if(!owner&&!v)join(i);else document.getElementById('status').textContent='This seat is already occupied.'};return d}
