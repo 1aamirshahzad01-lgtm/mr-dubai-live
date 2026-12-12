@@ -1191,7 +1191,7 @@ try {
     loadPreferenceGroups(data.preferences||{});
     loadRoomSettings(data.roomSettings||null);
     applyRoomSettings();
-    document.getElementById("profileMessage").textContent="Profile connected to your Firebase account.";
+    const profileMessage=document.getElementById("profileMessage");if(profileMessage)profileMessage.textContent="Profile connected to your Firebase account.";
     document.getElementById("authGate").classList.add("hidden");
     document.getElementById("appShell").classList.remove("auth-locked");
     document.getElementById("appShell").style.display="";
