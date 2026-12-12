@@ -707,7 +707,7 @@ async async function joinRoomById(){
   if(!opened&&status)status.textContent='Could not join this room. Please check the Room ID.';
  }catch(e){if(status)status.textContent=e.message||'Could not join this room.'}
 }
-function createPartyPreview(){
+async function createPartyPreview(){
  const name=document.getElementById('partyName').value.trim()||'MR Dubai Family';
  const welcome=document.getElementById('partyWelcome').value.trim()||'Welcome! Be kind and respect everyone.';
  const seats=Number(selectedRoomLayout)||4;
@@ -775,8 +775,8 @@ async function enterRoom(n,options={}){
   if(status)status.textContent=(options.roomId?'You joined the room. ':'Room created successfully. ')+'Tap an available member seat to join. Room ID: '+activeRoomId;
   return true;
  }catch(e){
-  if(status)status.textContent='Room could not be created: '+(e&&e.message?e.message:'Please try again.');
-  const msg=document.getElementById('partyCreateStatus');if(msg)msg.textContent='Room creation failed: '+friendlyAuthError(e);
+  if(status)status.textContent='Room could not be opened: '+(e&&e.message?e.message:'Please try again.');
+  const msg=document.getElementById('partyCreateStatus');if(msg)msg.textContent='Room could not be opened: '+friendlyAuthError(e);
   console.error('MR Dubai room creation error:',e);
   return false;
  }
