@@ -693,7 +693,7 @@ function previewPartyCover(input){
  if(file.size>3*1024*1024){document.getElementById('partyCreateStatus').textContent='Please choose an image under 3 MB.';input.value='';return}
  const reader=new FileReader();reader.onload=()=>{partyCoverData=String(reader.result||'');const box=document.getElementById('partyCoverPreview');box.style.backgroundImage='url("'+partyCoverData+'")';box.textContent='';};reader.readAsDataURL(file);
 }
-async async function joinRoomById(){
+async function joinRoomById(){
  const input=document.getElementById('joinRoomIdInput'),status=document.getElementById('joinRoomStatus');
  const roomId=(input?.value||'').trim();
  if(!roomId){if(status)status.textContent='Please enter the Room ID shared by the host.';return}
