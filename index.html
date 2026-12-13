@@ -615,7 +615,9 @@ body.room-fullscreen #party.room-minimized .room-top{flex:0 0 auto!important}
 .mrd-tile.mall{background:linear-gradient(145deg,#ffb34e,#e44b05)}
 .mrd-tile.vip{background:linear-gradient(145deg,#76aaff,#1750c8)}
 .mrd-tile.task{background:linear-gradient(145deg,#e77aff,#9b16cb)}
-.mrd-services{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:24px;padding:25px 8px}
+.mrd-services{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:20px;padding:22px 8px}
+.mrd-services button{min-width:0;overflow-wrap:anywhere}
+@media(max-width:360px){.mrd-services{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:17px}.mrd-services button b{font-size:10px}}
 .mrd-services button{min-height:72px;gap:8px}
 .mrd-services button>span{font-size:31px;line-height:1.1;color:#555}
 .mrd-settings-page{background:#f5f5f5!important;color:#222!important;min-height:calc(100dvh - 65px);padding:0 14px 90px!important;margin:-10px -10px 0!important}
@@ -898,6 +900,11 @@ body.room-fullscreen #party.room-minimized .room-top{flex:0 0 auto!important}
   <button onclick="show('settings');setTimeout(()=>toggleSettingsDetail('blacklistSettings'),0)"><span>♙</span><b>Blacklist</b></button>
   <button onclick="show('help')"><span>✿</span><b>Host Verify</b></button>
   <button onclick="show('agency')"><span>♙</span><b>My Agency</b></button>
+  <button onclick="show('reward')"><span>🎁</span><b>Reward</b></button>
+  <button onclick="show('rank')"><span>🏆</span><b>Rank</b></button>
+  <button onclick="show('invite')"><span>🔗</span><b>Invite</b></button>
+  <button onclick="show('trending')"><span>📈</span><b>Coins Trending</b></button>
+  <button onclick="show('help')"><span>❔</span><b>Help Center</b></button>
  </div>
  <input id="profilePhotoInput" type="file" accept="image/*" onchange="previewProfilePhoto(this)" hidden>
  <input id="editName" type="hidden"><input id="editUsername" type="hidden"><input id="editBio" type="hidden"><input id="editCountry" type="hidden"><select id="editAvatar" hidden><option>👤</option></select>
