@@ -743,6 +743,24 @@ body.room-fullscreen #party .room-bottom-menu button span{filter:drop-shadow(0 2
 /* MD LIVE eagle brand */
 .md-live-logo{display:block;width:clamp(118px,38vw,190px);height:auto;aspect-ratio:1;object-fit:cover;border:2px solid #e9bd62;border-radius:24px;box-shadow:0 0 28px #e9bd6255;margin:0 auto 18px}header .brand-logo{width:38px;height:38px;object-fit:cover;border-radius:11px;border:1px solid #e9bd62;vertical-align:middle;margin-right:8px}#mrDubaiSplash .splash-copy{border-color:#e9bd62;background:linear-gradient(145deg,rgba(8,10,18,.94),rgba(5,7,13,.94))}
 </style><style>main > p.note{display:none!important}</style>
+<style>
+/* Requested mobile navigation and profile visibility fixes */
+header .coins{display:none!important}
+body:not(.room-fullscreen){overflow-x:hidden!important;overflow-y:auto!important}
+body:not(.room-fullscreen) main{overflow:visible!important}
+#profile.mrd-profile-page{display:block;overflow:visible!important;height:auto!important;max-height:none!important;min-height:calc(100dvh - 60px)!important;padding-bottom:110px!important}
+#profile .mrd-services{padding-bottom:28px!important;margin-bottom:18px!important}
+.bottom-nav button{font-weight:800!important}
+.bottom-nav .center-tab span{font-size:21px!important}
+/* Always keep the room action dock visible below the seats */
+@media(max-width:900px){
+ body.room-fullscreen #party .room-control-dock{display:block!important;visibility:visible!important;opacity:1!important;position:fixed!important;left:9px!important;right:9px!important;bottom:calc(env(safe-area-inset-bottom) + 5px)!important;z-index:1000!important;min-height:60px!important}
+ body.room-fullscreen #party .room-bottom-menu{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ body.room-fullscreen #party .room-bottom-menu button{display:flex!important;visibility:visible!important;opacity:1!important}
+ body.room-fullscreen #party #seats.room-seat-grid>.seat{background:radial-gradient(circle at 28% 12%,#627da4 0%,#314c72 30%,#1a2b49 68%,#101a2d 100%)!important;border:1.5px solid #e8c879!important;box-shadow:inset 0 3px 5px #ffffff45,inset 0 -7px 12px #050b17aa,0 5px 0 #0a1221,0 8px 15px #0008!important}
+ body.room-fullscreen #party #seats.room-seat-grid>.room-owner-grid-seat{background:radial-gradient(circle at 30% 12%,#fff0b8 0%,#d7a84d 32%,#89602a 70%,#3b2817 100%)!important;border:2px solid #ffe7a0!important;box-shadow:inset 0 3px 7px #fff9d9aa,inset 0 -8px 12px #42290d99,0 5px 0 #39240e,0 9px 18px #0009!important}
+}
+</style>
 </head>
 <body>
 
@@ -979,7 +997,7 @@ body.room-fullscreen #party .room-bottom-menu button span{filter:drop-shadow(0 2
 <section id="help" class="hidden"><button class="btn2 me-back" onclick="show('profile')">← Back to Me</button><h1>🛟 Help Center</h1><div class="me-section"><h3>How can we help?</h3><button class="profile-menu" onclick="helpTopic('Account & Profile')"><span>👤 Account & Profile</span><span>›</span></button><button class="profile-menu" onclick="helpTopic('VIP & Rewards')"><span>👑 VIP & Rewards</span><span>›</span></button><button class="profile-menu" onclick="helpTopic('Wallet & Coins')"><span>🪙 Wallet & Coins</span><span>›</span></button><button class="profile-menu" onclick="helpTopic('Rooms & Gifts')"><span>🎤 Rooms & Gifts</span><span>›</span></button><p id="helpMsg" class="muted">Select a topic for demo help information.</p></div></section>
 <section id="tasks" class="hidden"><button class="btn2 me-back" onclick="show('profile')">← Back to Me</button><h1>🎯 Room Tasks</h1><p class="muted">Daily room tasks and local demo rewards are shown on Home.</p><button class="btn2" onclick="show('home')">Open Home Tasks</button></section>
 <p class="note">MR Dubai Live preview • Profile, rooms, gifts and coin balance are saved or simulated on this device only. Live voice and shared online features are not connected yet.</p></main>
-<nav class="bottom-nav"><button class="active" data-nav="profile" onclick="show('profile',this)"><span>♙</span>Me</button><button data-nav="inbox" onclick="show('inbox',this)"><span>💬</span>Chat</button><button data-nav="center" onclick="show('center',this)"><span>＋</span>Center</button><button data-nav="party" onclick="show('home',this)"><span>🎙</span>Party Rooms</button></nav>
+<nav class="bottom-nav"><button class="active" data-nav="profile" onclick="show('profile',this)"><span>♙</span>Me</button><button data-nav="inbox" onclick="show('inbox',this)"><span>💬</span>Chat</button><button data-nav="center" class="center-tab" onclick="show('center',this)"><span>▶</span>Video</button><button data-nav="party" onclick="show('home',this)"><span>🎙</span>Party</button></nav>
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
