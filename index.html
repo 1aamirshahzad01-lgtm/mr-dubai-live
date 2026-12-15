@@ -1546,4 +1546,31 @@ async function saveProfile(){
 })();
 </script>
 
+
+<style id="mrd-final-room-profile-layout">
+/* Final mobile layout: room actions stay visible and profile services remain scrollable */
+@media(max-width:900px){
+ body.room-fullscreen{height:100dvh!important;overflow:hidden!important}
+ body.room-fullscreen>header,body.room-fullscreen>nav.bottom-nav{display:none!important}
+ body.room-fullscreen main{position:fixed!important;inset:0!important;height:100dvh!important;max-height:100dvh!important;overflow:hidden!important;padding:env(safe-area-inset-top) 8px calc(env(safe-area-inset-bottom) + 66px)!important;box-sizing:border-box!important}
+ body.room-fullscreen #party{display:flex!important;height:100%!important;max-height:100%!important;min-height:0!important;overflow:hidden!important;flex-direction:column!important;gap:4px!important;padding:0!important}
+ body.room-fullscreen #party .room-top{flex:0 0 44px!important;min-height:44px!important;max-height:44px!important}
+ body.room-fullscreen #party .room-back-button{display:grid!important;visibility:visible!important;opacity:1!important}
+ body.room-fullscreen #party .stage{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;padding:5px!important;margin:0!important}
+ body.room-fullscreen #party #seats.room-seat-grid{grid-auto-rows:clamp(30px,5.2dvh,43px)!important;gap:3px 2px!important}
+ body.room-fullscreen #party #seats.room-seat-grid>.seat{height:clamp(29px,5dvh,41px)!important;min-height:clamp(29px,5dvh,41px)!important;max-height:clamp(29px,5dvh,41px)!important;max-width:52px!important}
+ body.room-fullscreen #party #seats.room-seat-grid>.room-owner-grid-seat{width:clamp(36px,10vw,48px)!important;height:clamp(36px,6dvh,48px)!important;min-height:clamp(36px,6dvh,48px)!important;max-height:clamp(36px,6dvh,48px)!important}
+ body.room-fullscreen #party .room-control-dock{display:block!important;position:fixed!important;left:8px!important;right:8px!important;bottom:calc(env(safe-area-inset-bottom) + 4px)!important;z-index:500!important}
+ body.room-fullscreen #party .room-bottom-menu{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ body.room-fullscreen #party .room-bottom-menu button{display:flex!important;visibility:visible!important;opacity:1!important;min-height:48px!important}
+ body.room-fullscreen #party #roomsettings,body.room-fullscreen #party #gifts,body.room-fullscreen #party #roomgames,body.room-fullscreen #party #chat,body.room-fullscreen #party #hostpanel{position:fixed!important;left:8px!important;right:8px!important;bottom:calc(env(safe-area-inset-bottom) + 62px)!important;top:auto!important;z-index:450!important;max-height:58dvh!important;overflow:auto!important}
+ body:not(.room-fullscreen) main{padding-bottom:calc(env(safe-area-inset-bottom) + 78px)!important}
+ #profile.mrd-profile-page{display:block!important;height:auto!important;max-height:none!important;min-height:0!important;overflow:visible!important;padding:0 12px 150px!important;margin:0!important}
+ #profile .mrd-feature-card,#profile .mrd-services{display:grid!important;visibility:visible!important;opacity:1!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;width:100%!important;height:auto!important;max-height:none!important;overflow:visible!important}
+ #profile .mrd-feature-card button,#profile .mrd-services button{display:flex!important;visibility:visible!important;opacity:1!important;min-width:0!important;min-height:86px!important}
+ #profile .mrd-services{padding-bottom:35px!important;margin-bottom:20px!important;row-gap:12px!important}
+ nav.bottom-nav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:600!important}
+}
+</style>
+
 </body></html>
