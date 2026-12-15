@@ -879,6 +879,33 @@ body.room-fullscreen #party #status{flex:0 0 auto!important;font-size:8px!import
 .mrd-profile-details .mrd-profile-details-summary small{color:#667085}
 .mrd-profile-details .mrd-services{margin-top:12px}
 body.room-fullscreen>header,body.room-fullscreen>nav.bottom-nav{display:none!important}
+</style><style id="md-profile-v2-style">
+.mrd-profile-v2{background:#0a1020!important;color:#f6f2e8!important;padding:12px 13px calc(105px + env(safe-area-inset-bottom))!important;min-height:100%;overflow-y:auto!important}
+.mrd-profile-v2 .mdp-hero{position:relative;text-align:center;padding:27px 14px 15px;border:1px solid #d8bd70;border-radius:24px;background:radial-gradient(circle at 50% 0%,#fff0b9 0,#c6a45b 25%,#25324c 67%,#111b31 100%);color:#17213a;box-shadow:0 12px 30px #0005}
+.mrd-profile-v2 .mdp-settings{position:absolute;right:13px;top:12px;width:40px;height:40px;border-radius:50%;border:1px solid #d7bd7b;background:#fff4cf;color:#26324a;font-size:21px}
+.mrd-profile-v2 .mdp-avatar-wrap{display:flex;justify-content:center;margin:5px auto 10px}
+.mrd-profile-v2 .mdp-avatar{width:112px!important;height:112px!important;border:4px solid #f6d982!important;box-shadow:0 5px 18px #0005}
+.mrd-profile-v2 .mdp-hero h2{margin:7px 0 2px;font-size:23px;font-weight:900;color:#1b2c51}
+.mrd-profile-v2 .mdp-tag{font-size:12px;font-weight:800;letter-spacing:1.2px;color:#8a5a13;margin:5px 0 12px}
+.mrd-profile-v2 .mdp-id{display:flex;justify-content:center;align-items:center;gap:9px;margin:0 auto 12px;padding:9px 12px;max-width:260px;border-radius:22px;background:#fff3ce;color:#51401d;font-size:12px}
+.mrd-profile-v2 .mdp-id button{border:0;border-radius:12px;padding:5px 9px;background:#e5c879;color:#302744;font-weight:800}
+.mrd-profile-v2 .mdp-levels{justify-content:center;margin:7px 0 12px}
+.mrd-profile-v2 .mdp-stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #fff8d4aa;padding-top:12px}
+.mrd-profile-v2 .mdp-stats div{display:flex;flex-direction:column;gap:3px;border-right:1px solid #fff8d466}
+.mrd-profile-v2 .mdp-stats div:last-child{border:0}
+.mrd-profile-v2 .mdp-stats b{font-size:22px}.mrd-profile-v2 .mdp-stats small{font-size:11px}
+.mrd-profile-v2 .mdp-wallet{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:13px 0}
+.mrd-profile-v2 .mdp-wallet button{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:14px;border:1px solid #ffffff22;border-radius:17px;color:white;text-align:left;min-height:83px}
+.mrd-profile-v2 .mdp-coin{background:linear-gradient(120deg,#ed9a22,#c75b10)}.mrd-profile-v2 .mdp-diamond{background:linear-gradient(120deg,#3988ed,#1745a6)}
+.mrd-profile-v2 .mdp-wallet small{font-size:9px;letter-spacing:1px;opacity:.85}.mrd-profile-v2 .mdp-wallet b{font-size:23px}.mrd-profile-v2 .mdp-wallet span{position:absolute;right:13px;top:25px;font-size:25px}
+.mrd-profile-v2 .mdp-section-title{display:flex;align-items:baseline;justify-content:space-between;margin:18px 3px 9px}.mrd-profile-v2 .mdp-section-title b{font-size:15px}.mrd-profile-v2 .mdp-section-title small{font-size:10px;color:#aebbd1}
+.mrd-profile-v2 .mdp-quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:13px 8px;background:#17243b;border:1px solid #ffffff18;border-radius:18px}
+.mrd-profile-v2 .mdp-quick button{display:flex;flex-direction:column;align-items:center;gap:7px;background:transparent;color:#f5e8c5;border:0;font-size:11px}
+.mrd-profile-v2 .mdp-quick i{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#f8d985,#b8792e);font-style:normal;font-size:24px;box-shadow:0 5px 12px #0004}
+.mrd-profile-v2 .mdp-details-entry,.mrd-profile-v2 .mdp-settings-entry{display:flex;align-items:center;gap:12px;width:100%;margin-top:11px;padding:14px;border:1px solid #ffffff20;border-radius:16px;background:#17243b;color:#fff;text-align:left}
+.mrd-profile-v2 .mdp-details-entry>span:nth-child(2),.mrd-profile-v2 .mdp-settings-entry>span:nth-child(2){display:flex;flex:1;flex-direction:column;gap:4px}
+.mrd-profile-v2 .mdp-details-entry small,.mrd-profile-v2 .mdp-settings-entry small{font-size:10px;color:#b9c5d8}.mrd-profile-v2 .mdp-details-entry strong,.mrd-profile-v2 .mdp-settings-entry strong{font-size:24px;color:#f0ce79}
+.mrd-profile-v2 .mdp-entry-icon,.mrd-profile-v2 .mdp-settings-entry>span:first-child{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#35445f;font-size:21px}
 </style></head>
 <body>
 
@@ -1078,25 +1105,29 @@ body.room-fullscreen>header,body.room-fullscreen>nav.bottom-nav{display:none!imp
 <div class="card"><h3 class="gold">Gift Guide</h3><div class="adminrow"><span>🌹 Rose</span><b>10 coins</b></div><div class="adminrow"><span>💖 Heart</span><b>20 coins</b></div><div class="adminrow"><span>👑 Crown</span><b>100 coins</b></div><div class="adminrow"><span>💎 Diamond</span><b>200 coins</b></div></div>
 </div><div id="walletWithdrawPanel" class="me-section hidden"><h3>💸 Withdraw (Demo)</h3><p class="muted">This is a layout preview only. No real cash-out, bank transfer, or payment is available.</p><label class="muted">Demo amount</label><input class="demo-field" id="withdrawAmount" type="number" min="1" placeholder="Enter demo amount"><label class="muted">Demo method</label><select class="demo-field" id="withdrawMethod"><option>Demo Wallet</option><option>Bank (preview only)</option></select><button class="btn" onclick="demoWithdraw()">Submit Demo Request</button><p class="muted" id="withdrawMsg"></p></div><div id="walletHistoryPanel" class="me-section hidden"><h3>📜 Wallet History</h3><p class="muted">Your local demo coin activity is shown below.</p><div id="walletHistoryCopy" class="muted">No activity yet.</div></div>
 </section>
-<section id="profile" class="hidden mrd-profile-page">
- <div class="mrd-profile-top">
-  <div class="mrd-profile-top-icons"><span> </span><button class="mrd-gear" type="button" onclick="show('settings')" aria-label="Settings">⚙</button></div>
-  <button type="button" id="profileAvatarButton" class="mrd-avatar profile-avatar-button" onclick="document.getElementById('profilePhotoInput').click()" aria-label="Change profile photo"><span id="profileAvatarFallback">👤</span><img id="profileAvatarImage" class="profile-avatar-image hidden" alt="Profile photo"><small>＋</small></button>
+<section id="profile" class="hidden mrd-profile-page mrd-profile-v2">
+ <div class="mdp-hero">
+  <button class="mdp-settings" type="button" onclick="show('settings')" aria-label="Settings">⚙</button>
+  <div class="mdp-avatar-wrap"><button type="button" id="profileAvatarButton" class="mrd-avatar profile-avatar-button mdp-avatar" onclick="document.getElementById('profilePhotoInput').click()" aria-label="Change profile photo"><span id="profileAvatarFallback">👤</span><img id="profileAvatarImage" class="profile-avatar-image hidden" alt="Profile photo"><small>＋</small></button></div>
   <h2 id="profileName">MR Dubai Member</h2>
-  <div class="mrd-member-id"><span>👑</span> ID <b id="profileMemberId">—</b> <button type="button" onclick="copyProfileId()" aria-label="Copy member ID">▢</button></div>
-  <div class="mrd-levels"><span>♂</span><b>🛡 LV.1</b><b>💚 LV.1</b></div>
-  <div class="mrd-social-stats"><div><b>0</b><small>Friends</small></div><div><b>0</b><small>Followers</small></div><div><b>0</b><small>Fans</small></div></div>
+  <div class="mdp-tag">🔥 MR Dubai</div>
+  <div class="mdp-id"><span>👑 Member ID</span><b id="profileMemberId">—</b><button type="button" onclick="copyProfileId()" aria-label="Copy member ID">Copy</button></div>
+  <div class="mrd-levels mdp-levels"><span>♂</span><b>🛡 LV.1</b><b>💚 LV.1</b></div>
+  <div class="mdp-stats"><div><b>0</b><small>Friends</small></div><div><b>0</b><small>Followers</small></div><div><b>0</b><small>Fans</small></div></div>
  </div>
- <div class="mrd-balance-row">
-  <button class="mrd-balance mrd-coins" onclick="show('wallet')"><b id="profileCoins">1,000</b><span>🪙</span></button>
-  <button class="mrd-balance mrd-points" onclick="show('wallet')"><b id="profilePoints">0</b><span>💎</span></button>
+ <div class="mdp-wallet">
+  <button class="mdp-coin" onclick="show('wallet')"><small>MY COINS</small><b id="profileCoins">1,000</b><span>🪙</span></button>
+  <button class="mdp-diamond" onclick="show('wallet')"><small>MY DIAMONDS</small><b id="profilePoints">0</b><span>💎</span></button>
  </div>
- <div class="mrd-feature-card mrd-three">
-  <button onclick="show('store')"><span class="mrd-tile mall">🏬</span><b>Mall</b></button>
-  <button onclick="show('vip')"><span class="mrd-tile vip">🏅</span><b>VIP</b></button>
-  <button onclick="show('tasks')"><span class="mrd-tile task">🗓️</span><b>Task</b></button>
+ <div class="mdp-section-title"><b>Quick Access</b><small>Member services</small></div>
+ <div class="mdp-quick">
+  <button onclick="show('store')"><i>🏬</i><b>Mall</b></button>
+  <button onclick="show('vip')"><i>🏅</i><b>VIP</b></button>
+  <button onclick="show('tasks')"><i>🗓️</i><b>Tasks</b></button>
+  <button onclick="show('bag')"><i>🎁</i><b>Bag</b></button>
  </div>
- <button class="mrd-profile-details-entry" type="button" onclick="show('profileDetails')"><span>👤</span><span><b>Profile Details</b><small>Game • Store • VIP • Rewards • More</small></span><strong>›</strong></button>
+ <button class="mdp-details-entry" type="button" onclick="show('profileDetails')"><span class="mdp-entry-icon">👤</span><span><b>My Profile & Services</b><small>Game, room, rewards, agency and more</small></span><strong>›</strong></button>
+ <button class="mdp-settings-entry" type="button" onclick="show('settings')"><span>⚙️</span><span><b>Account & Settings</b><small>Security, language, privacy and app settings</small></span><strong>›</strong></button>
  <input id="profilePhotoInput" type="file" accept="image/*" onchange="previewProfilePhoto(this)" hidden>
  <input id="editName" type="hidden"><input id="editUsername" type="hidden"><input id="editBio" type="hidden"><input id="editCountry" type="hidden"><select id="editAvatar" hidden><option>👤</option></select>
  <span id="roomsVisited" hidden>0</span><span id="giftsSent" hidden>0</span><span id="profileCoinsMirror" hidden>1000</span>
