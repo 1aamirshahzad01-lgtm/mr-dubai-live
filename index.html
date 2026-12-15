@@ -1316,6 +1316,7 @@ try {
     document.getElementById("authGate").classList.add("hidden");
     document.getElementById("appShell").classList.remove("auth-locked");
     document.getElementById("appShell").style.display="";
+    show("profile",document.querySelector('[data-nav="profile"]'));
     authReady=true;
   }
   document.getElementById("emailLoginBtn").addEventListener("click",async()=>{
