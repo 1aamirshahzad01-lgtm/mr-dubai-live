@@ -782,6 +782,23 @@ body.room-fullscreen #party .room-bottom-menu button{display:block!important;vis
 body.room-fullscreen #party .room-bottom-menu button span{display:block!important}
 body.room-fullscreen #party #gifts:not(.hidden),body.room-fullscreen #party #chat:not(.hidden),body.room-fullscreen #party #roomgames:not(.hidden),body.room-fullscreen #party #roomsettings:not(.hidden),body.room-fullscreen #party #hostpanel:not(.hidden){position:absolute!important;left:8px!important;right:8px!important;bottom:calc(env(safe-area-inset-bottom) + 72px)!important;z-index:60!important;max-height:45dvh!important;overflow:auto!important;background:#14213a!important}
 </style>
+<style id="mrd-layout-final-fix">
+body:not(.room-fullscreen) main{height:auto!important;min-height:calc(100dvh - 60px)!important;overflow:visible!important;padding-bottom:calc(105px + env(safe-area-inset-bottom))!important}
+body:not(.room-fullscreen) #profile.hidden{display:none!important}
+body:not(.room-fullscreen) #profile:not(.hidden){display:block!important;position:relative!important;height:auto!important;max-height:none!important;min-height:calc(100dvh - 65px)!important;overflow:visible!important;padding-bottom:calc(110px + env(safe-area-inset-bottom))!important}
+body:not(.room-fullscreen) #profile .mrd-services{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;row-gap:22px!important;padding-bottom:28px!important}
+body:not(.room-fullscreen) #profile .mrd-services button{min-height:84px!important}
+body:not(.room-fullscreen) #profile .mrd-services button b{white-space:normal!important;text-align:center!important;font-size:11px!important}
+#party .stage{background:radial-gradient(ellipse at 50% 0%,#f6d88b55 0%,transparent 48%),radial-gradient(ellipse at 50% 100%,#3d6a9c44 0%,transparent 55%),linear-gradient(155deg,#253c61 0%,#14243f 48%,#091426 100%)!important;border:2px solid #d9bd79!important;box-shadow:inset 0 3px 14px #ffffff24,inset 0 -12px 25px #02091799,0 16px 32px #0008!important}
+#party #seats.room-seat-grid>.seat{background:radial-gradient(circle at 30% 18%,#fff4d966,transparent 30%),linear-gradient(145deg,#526b91 0%,#243958 42%,#101c32 100%)!important;border:2px solid #e3c77f!important;box-shadow:inset 0 2px 4px #fff8,inset 0 -5px 9px #030b1b99,0 7px 13px #0009!important;color:#fff3d4!important}
+#party #seats.room-seat-grid>.seat .avatar{border:2px solid #f7dfa1!important;box-shadow:0 0 0 3px #e6c77a44,0 4px 8px #0009!important}
+body.room-fullscreen #party .room-control-dock{display:block!important;position:fixed!important;left:12px!important;right:12px!important;bottom:calc(env(safe-area-inset-bottom) + 10px)!important;width:auto!important;z-index:100!important;order:99!important;margin:0!important;padding:8px!important;background:linear-gradient(145deg,#293e60,#0b172b)!important;border:1px solid #e1c47c99!important;box-shadow:0 8px 25px #000b,inset 0 1px #fff4!important}
+body.room-fullscreen #party .room-bottom-menu{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important;margin:0!important}
+body.room-fullscreen #party .room-bottom-menu button{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;min-height:56px!important;visibility:visible!important;opacity:1!important;background:linear-gradient(145deg,#3b5276,#172943)!important;border:1px solid #d9bd7977!important;border-radius:13px!important;color:#fff0c9!important}
+body.room-fullscreen #party .room-bottom-menu button span{display:block!important;font-size:21px!important;margin-bottom:3px!important}
+body.room-fullscreen #party .stage{padding-bottom:82px!important}
+body.room-fullscreen #party #gifts:not(.hidden),body.room-fullscreen #party #chat:not(.hidden),body.room-fullscreen #party #roomgames:not(.hidden),body.room-fullscreen #party #roomsettings:not(.hidden),body.room-fullscreen #party #hostpanel:not(.hidden){position:fixed!important;left:10px!important;right:10px!important;bottom:calc(env(safe-area-inset-bottom) + 82px)!important;top:auto!important;z-index:110!important;width:auto!important;max-height:48dvh!important;overflow-y:auto!important;background:linear-gradient(145deg,#243a5b,#0d192e)!important;box-shadow:0 12px 35px #000c!important}
+</style>
 </head>
 <body>
 
@@ -1157,6 +1174,12 @@ function renderSeats(){
   set(seat,'display','flex');set(seat,'visibility','visible');set(seat,'opacity','1');set(seat,'position','relative');set(seat,'box-sizing','border-box');set(seat,'min-width','0');set(seat,'flex','none');set(seat,'grid-column',index===0?'1 / -1':'auto');set(seat,'justify-self','center');set(seat,'padding',roomSize===25?'3px 1px':'4px 2px');
   if(index===0){seat.classList.add('room-owner-grid-seat');set(seat,'width','66px');set(seat,'max-width','66px');set(seat,'height','70px');set(seat,'min-height','70px');set(seat,'border-radius','35px')}
   else{
+   const memberIndex=index-1;
+   let row,start;
+   if(memberIndex<2){row=2;start=2+memberIndex}
+   else if(memberIndex<5){row=3;start=1+(memberIndex-2)}
+   else {const k=memberIndex-5;row=4+Math.floor(k/4);const inRow=k%4;const remaining=Math.min(4,roomSize-1-(5+Math.floor(k/4)*4));start=1+Math.floor((4-remaining)/2)+inRow}
+   set(seat,'grid-column',String(start));set(seat,'grid-row',String(row));
    const side=roomSize===25?'48px':'56px',avatar=roomSize===25?'25px':'30px';
    set(seat,'width','100%');set(seat,'max-width',side);set(seat,'height',roomSize===25?'53px':'62px');set(seat,'min-height',roomSize===25?'53px':'62px');set(seat,'aspect-ratio','auto');set(seat,'border-radius','50%');
    const pic=seat.querySelector('.avatar');if(pic){set(pic,'width',avatar);set(pic,'height',avatar);set(pic,'flex','0 0 '+avatar);set(pic,'font-size',roomSize===25?'14px':'17px')}
