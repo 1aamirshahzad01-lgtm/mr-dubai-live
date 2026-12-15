@@ -967,7 +967,17 @@ body.room-fullscreen #party #status{flex:0 0 auto!important;font-size:8px!import
 <p id="roomAnnouncement" class="muted room-announcement">Good vibes • Respect everyone • Enjoy together</p>
 <span class="tag room-live-tag">● LIVE ROOM</span>
 <div class="stage"><div class="stage-head"><div><b>🎤 Voice Seats</b><small>Tap an empty seat to request a seat</small></div><span class="tag" id="seatCountLabel">0 / 4 SEATS</span></div><div class="seats" id="seats"></div><div class="stage-foot"><span>🔒 Safe community space</span><span>MR DUBAI LIVE</span></div></div>
-<div class="room-control-dock"><div class="controls room-bottom-menu"><button onclick="togglePanel('gifts')"><span>🎁</span>Gifts</button><button onclick="togglePanel('chat');if(!document.getElementById('chat').classList.contains('hidden'))document.getElementById('message').focus()"><span>💬</span>Chat</button><button onclick="togglePanel('roomgames')"><span>🎮</span>Games</button><button onclick="togglePanel('roomsettings')"><span>⚙️</span>Settings</button></div></div>
+<div class="room-control-dock mrd-poppo-dock">
+ <div class="mrd-room-tabs"><button class="active" onclick="setRoomFeedTab('all',this)">All</button><button onclick="setRoomFeedTab('room',this)">Room</button><button onclick="setRoomFeedTab('chat',this)">Chat</button><span id="roomFeedHint">All room notifications</span></div>
+ <div class="mrd-action-row">
+  <button onclick="togglePanel('gifts')"><span>🎁</span><small>Gift</small></button>
+  <button onclick="togglePanel('roomgames')"><span>🎮</span><small>Games</small></button>
+  <button class="mrd-center-action" onclick="togglePanel('roomsettings')"><span>⚙</span><small>Room</small></button>
+  <button onclick="roomTool('pk')"><span>⚔️</span><small>PK</small></button>
+  <button onclick="togglePanel('hostpanel')"><span>🪑</span><small>Seats</small></button>
+ </div>
+ <div class="mrd-quick-row"><button onclick="roomTool('emoji')">😊</button><button id="mic" onclick="micToggle()">🎙 Mic Off</button><button onclick="togglePanel('chat');if(!document.getElementById('chat').classList.contains('hidden'))document.getElementById('message').focus()">💬 Chat</button></div>
+</div>
 
 <div id="roomsettings" class="panel room-settings poppo-room-settings hidden">
   <div class="settings-head"><div><b class="gold">⚙ Room Settings</b><div class="muted">Host control centre • MR Dubai Live</div></div><button class="roundbtn settings-close" onclick="togglePanel('roomsettings')" aria-label="Close room settings">×</button></div>
@@ -1573,4 +1583,35 @@ async function saveProfile(){
 }
 </style>
 
+<script id="mrd-poppo-room-controls">
+function setRoomFeedTab(tab,button){
+ document.querySelectorAll('.mrd-room-tabs button').forEach(b=>b.classList.toggle('active',b===button));
+ const hint=document.getElementById('roomFeedHint');
+ if(hint)hint.textContent=tab==='all'?'All room notifications':tab==='room'?'Room notices and seat updates':'Chat messages';
+ const chat=document.getElementById('chat');
+ if(tab==='chat'){togglePanel('chat');const input=document.getElementById('message');if(input)input.focus()}
+ else if(chat&&!chat.classList.contains('hidden'))chat.classList.add('hidden');
+}
+</script>
+<style id="mrd-poppo-room-style">
+@media(max-width:900px){
+ body.room-fullscreen main{padding-bottom:calc(env(safe-area-inset-bottom) + 158px)!important}
+ body.room-fullscreen #party .stage{padding:5px 5px 10px!important}
+ body.room-fullscreen #party .room-announcement,body.room-fullscreen #party .room-live-tag,body.room-fullscreen #party .stage-foot{display:none!important}
+ body.room-fullscreen #party .room-control-dock.mrd-poppo-dock{position:fixed!important;display:flex!important;flex-direction:column!important;gap:5px!important;left:0!important;right:0!important;bottom:calc(env(safe-area-inset-bottom) + 2px)!important;padding:6px 9px 7px!important;background:linear-gradient(180deg,#111a31f5,#080d1dfc)!important;border-top:1px solid #d8b85c77!important;z-index:700!important;box-sizing:border-box!important}
+ body.room-fullscreen #party .mrd-room-tabs{display:flex!important;align-items:center!important;gap:7px!important;min-height:27px!important}
+ body.room-fullscreen #party .mrd-room-tabs button{border:0!important;border-radius:16px!important;padding:5px 13px!important;background:#26344d!important;color:#dce4f4!important;font-size:12px!important}
+ body.room-fullscreen #party .mrd-room-tabs button.active{background:#d9b75e!important;color:#172039!important;font-weight:800!important}
+ body.room-fullscreen #party #roomFeedHint{margin-left:auto!important;color:#c9d1e3!important;font-size:10px!important}
+ body.room-fullscreen #party .mrd-action-row{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:5px!important}
+ body.room-fullscreen #party .mrd-action-row button{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px!important;min-height:43px!important;border:1px solid #d7b65d66!important;border-radius:12px!important;background:#202d48!important;color:#fff!important}
+ body.room-fullscreen #party .mrd-action-row button span{font-size:20px!important;line-height:22px!important}
+ body.room-fullscreen #party .mrd-action-row button small{font-size:10px!important;color:#f5dfa0!important}
+ body.room-fullscreen #party .mrd-action-row button.mrd-center-action{background:linear-gradient(145deg,#e7c86d,#9d7225)!important;color:#171d2e!important;min-height:48px!important}
+ body.room-fullscreen #party .mrd-action-row button.mrd-center-action small{color:#171d2e!important;font-weight:800!important}
+ body.room-fullscreen #party .mrd-quick-row{display:grid!important;grid-template-columns:48px 1fr 1fr!important;gap:7px!important}
+ body.room-fullscreen #party .mrd-quick-row button{min-height:34px!important;border:0!important;border-radius:20px!important;background:#293650!important;color:white!important;font-size:13px!important}
+ body.room-fullscreen #party #roomsettings,body.room-fullscreen #party #gifts,body.room-fullscreen #party #roomgames,body.room-fullscreen #party #chat,body.room-fullscreen #party #hostpanel{bottom:calc(env(safe-area-inset-bottom) + 151px)!important;max-height:55dvh!important}
+}
+</style>
 </body></html>
