@@ -885,8 +885,28 @@ body.room-fullscreen #party .controls button{display:flex!important;visibility:v
 <p class="muted">Online video publishing requires Firebase Storage and secure upload rules; selecting a file here does not upload it.</p>
 </section>
 <section id="video" class="hidden">
- <div class="section-title"><b>Video</b><span class="tag">MR DUBAI LIVE</span></div>
- <div class="card"><div class="empty-note">Video feed will appear here when community videos are available.</div><button class="btn" style="width:100%;margin-top:12px" onclick="show('center',document.querySelector('[data-nav=center]'))">＋ Upload a video in Center</button></div>
+ <div class="section-title"><b>Video Live</b><span class="tag">MR DUBAI LIVE</span></div>
+ <div class="card" style="background:linear-gradient(145deg,#263e62,#101a30);border:1px solid #d9bd7988;padding:18px">
+  <div style="display:flex;align-items:center;gap:12px"><div style="font-size:34px">🔴</div><div><b style="font-size:18px;color:#ffe1a0">Go Live</b><div class="muted">Start a video or audio broadcast</div></div></div>
+  <button class="btn" style="width:100%;margin-top:15px" onclick="show('liveSetup',this)">＋ Create Live Room</button>
+  <div class="muted" style="font-size:11px;margin-top:9px">Live streaming activation requires a secure streaming service and server setup.</div>
+ </div>
+ <div class="section-title" style="margin-top:18px"><b>Live Hosts</b><span class="tag">LIVE</span></div>
+ <div class="card"><div class="empty-note">Live hosts will appear here when broadcasting is connected.</div></div>
+ <div class="section-title" style="margin-top:18px"><b>Video Feed</b><span class="tag">VIDEOS</span></div>
+ <div class="card"><div class="empty-note">Community videos will appear here.</div><button class="btn" style="width:100%;margin-top:12px" onclick="show('center',document.querySelector('[data-nav=center]'))">＋ Upload a video in Center</button></div>
+ <div class="section-title" style="margin-top:18px"><b>My Videos</b></div>
+ <div class="card"><div class="empty-note">Your published videos will appear here.</div></div>
+</section>
+<section id="liveSetup" class="hidden">
+ <div class="room-top"><button class="roundbtn" onclick="show('video',document.querySelector('[data-nav=video]'))">‹</button><div class="room-info"><h2>Create Live Room</h2><small>MR DUBAI LIVE • Video & Audio</small></div></div>
+ <div class="card" style="background:linear-gradient(145deg,#263e62,#101a30);border:1px solid #d9bd7988">
+  <label class="gold" for="liveTitle">Live title</label><input id="liveTitle" class="login-field" maxlength="60" placeholder="Welcome to MR DUBAI LIVE">
+  <label class="gold" for="liveMode">Broadcast type</label><select id="liveMode" class="login-field"><option value="video">Video Live</option><option value="audio">Audio Live</option></select>
+  <label class="gold" for="liveAudience">Audience</label><select id="liveAudience" class="login-field"><option value="followers">Followers</option><option value="public">Public (18+ only)</option></select>
+  <div class="empty-note" style="margin-top:12px">Live broadcasting is not connected yet. A streaming provider, secure server configuration, and age/safety controls must be set up before anyone can go live.</div>
+  <button class="btn" style="width:100%;margin-top:12px;opacity:.55" disabled>Live Service Not Connected</button>
+ </div>
 </section>
 <section id="partySetup" class="hidden">
  <div class="room-top"><button class="roundbtn" onclick="leaveRoom()">‹</button><div class="room-info"><h2>Create Party Room</h2><small>Set up your community room</small></div></div>
@@ -1081,7 +1101,7 @@ function selectRoomLayout(n,button){
  return true;
 }
 
-function show(id,el){document.body.classList.toggle('room-fullscreen',id==='party');['home','inbox','center','settings','partySetup','trending','party','bag','wallet','profile','vip','reward','rank','games','store','medal','invite','agency','help','tasks','video'].forEach(x=>{const section=document.getElementById(x);if(section)section.classList.toggle('hidden',x!==id)});['profilePreferences','chatPreferences','roomsettings','gifts','hostpanel'].forEach(x=>{const panel=document.getElementById(x);if(panel)panel.classList.add('hidden')});document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));const navButton=el||document.querySelector('[data-nav="'+(id==='home'?'party':id)+'"]');if(navButton)navButton.classList.add('active');window.scrollTo({top:0,behavior:'instant'});if(id==='profile'){refreshProfileStats();renderVipLevels()}if(id==='settings'){refreshSettingsInfo()}if(id==='vip'){renderVipMirror()}if(id==='wallet'){document.getElementById('walletbal').textContent=coins.toLocaleString();walletTab('coins')}}
+function show(id,el){document.body.classList.toggle('room-fullscreen',id==='party');['home','inbox','center','settings','partySetup','trending','party','bag','wallet','profile','vip','reward','rank','games','store','medal','invite','agency','help','tasks','video','liveSetup'].forEach(x=>{const section=document.getElementById(x);if(section)section.classList.toggle('hidden',x!==id)});['profilePreferences','chatPreferences','roomsettings','gifts','hostpanel'].forEach(x=>{const panel=document.getElementById(x);if(panel)panel.classList.add('hidden')});document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));const navButton=el||document.querySelector('[data-nav="'+(id==='home'?'party':id)+'"]');if(navButton)navButton.classList.add('active');window.scrollTo({top:0,behavior:'instant'});if(id==='profile'){refreshProfileStats();renderVipLevels()}if(id==='settings'){refreshSettingsInfo()}if(id==='vip'){renderVipMirror()}if(id==='wallet'){document.getElementById('walletbal').textContent=coins.toLocaleString();walletTab('coins')}}
 const defaultRoomSettings={theme:'royal',topic:'',privateRoom:false,approveSeats:true,allowMic:true,allowChat:true,allowGifts:true,roomNotifications:true,showMemberList:true,roomTextChat:true,roomGifts:true,muteNewMembers:false,roomSlowMode:false};
 let roomSettings={...defaultRoomSettings};
 function loadRoomSettings(saved){roomSettings={...defaultRoomSettings,...(saved||{})}}
