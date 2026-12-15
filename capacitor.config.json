@@ -1,0 +1,15 @@
+{
+  "appId": "com.mrdubai.live",
+  "appName": "MR DUBAI LIVE",
+  "webDir": "www",
+  "server": {
+    "url": "https://1aamirshahzad01-lgtm.github.io/mr-dubai-live/",
+    "cleartext": false,
+    "allowNavigation": [
+      "1aamirshahzad01-lgtm.github.io",
+      "*.firebaseapp.com",
+      "*.googleapis.com",
+      "*.google.com"
+    ]
+  }
+}
