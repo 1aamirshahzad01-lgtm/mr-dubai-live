@@ -812,6 +812,16 @@ body.room-fullscreen main{padding-bottom:calc(env(safe-area-inset-bottom) + 8px)
 body.room-fullscreen #party .room-control-dock{position:fixed!important;left:12px!important;right:12px!important;bottom:calc(env(safe-area-inset-bottom) + 8px)!important;z-index:200!important;margin:0!important;padding:7px!important;background:linear-gradient(145deg,#293e60,#0b172b)!important;border:1px solid #e1c47c!important}
 body.room-fullscreen #party .controls{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important}
 body.room-fullscreen #party .controls button{display:flex!important;visibility:visible!important;opacity:1!important;min-height:52px!important}
+
+/* Seat grid stability and raised navy/gold seat treatment */
+#party #seats.room-seat-grid>.seat{background:linear-gradient(150deg,#314d73 0%,#1a2d49 58%,#101d32 100%)!important;border:1px solid #d9bd7b!important;box-shadow:inset 0 2px 0 #ffffff2b,inset 0 -5px 10px #050d1b99,0 5px 12px #0008!important;color:#fff5d9!important;text-shadow:0 1px 2px #0008!important;transform:translateY(0);transition:transform .15s ease,box-shadow .15s ease}
+#party #seats.room-seat-grid>.seat:active{transform:translateY(2px);box-shadow:inset 0 2px 5px #0008,0 2px 5px #0008!important}
+#party #seats.room-seat-grid>.seat .avatar{border:2px solid #f0d58f!important;box-shadow:0 2px 9px #0008,inset 0 1px 3px #fff8!important}
+#party #seats.room-seat-grid>.seat small{color:#f6d991!important;font-weight:800!important;letter-spacing:.25px}
+#party .room-control-dock{position:relative!important;z-index:12!important;flex:0 0 auto!important}
+#party .room-bottom-menu{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important}
+#party .room-bottom-menu button{min-width:0!important;visibility:visible!important;opacity:1!important}
+@media(max-height:700px){body.room-fullscreen #party #seats.room-seat-grid{gap:3px!important}body.room-fullscreen #party #seats.room-seat-grid>.seat{max-height:59px!important}body.room-fullscreen #party .room-control-dock{padding:3px!important}}
 </style>
 </head>
 <body>
@@ -1207,26 +1217,28 @@ function makeSeat(i){const owner=i===0;const v=seatState[i];const user=window.mr
 function renderSeats(){
  const root=document.getElementById('seats');if(!root)return;
  const roomSize=Number(count);
- if(!Number.isInteger(roomSize)||![6,10,12,16,25].includes(roomSize)){root.replaceChildren();return}
+ const layouts={6:[2,3],10:[2,3,4],12:[2,3,3,3],16:[2,3,4,4,2],25:[2,3,4,4,4,4,3]};
+ const rowSizes=layouts[roomSize];
+ if(!Number.isInteger(roomSize)||!rowSizes||rowSizes.reduce((a,b)=>a+b,0)!==roomSize-1){root.replaceChildren();const status=document.getElementById('status');if(status)status.textContent='Room layout error. Please reopen this room.';return}
  if(!Array.isArray(seatState)||seatState.length!==roomSize){const previous=Array.isArray(seatState)?seatState:[];seatState=Array.from({length:roomSize},(_,i)=>previous[i]||null)}
  root.replaceChildren();root.className='seats room-seat-grid';
- const rowsBySize={6:[2,3],10:[2,3,4],12:[2,3,3,3],16:[2,3,4,4,2],25:[2,3,4,4,4,4,3]};
- const rowSizes=rowsBySize[roomSize],set=(el,k,v)=>el.style.setProperty(k,v,'important');
- set(root,'display','grid');set(root,'grid-template-columns','repeat(12,minmax(0,1fr))');set(root,'grid-auto-flow','row');set(root,'grid-auto-rows','minmax(58px,auto)');set(root,'gap',roomSize===25?'8px 3px':'10px 5px');set(root,'width','100%');set(root,'min-width','0');set(root,'overflow','visible');set(root,'align-items','center');set(root,'justify-items','center');set(root,'box-sizing','border-box');
+ const set=(el,k,v)=>el.style.setProperty(k,v,'important');
+ set(root,'display','grid');set(root,'grid-template-columns','repeat(12,minmax(0,1fr))');set(root,'grid-auto-flow','row');set(root,'grid-auto-rows','minmax(54px,auto)');set(root,'gap',roomSize===25?'7px 3px':'9px 5px');set(root,'width','100%');set(root,'min-width','0');set(root,'overflow','visible');set(root,'align-items','center');set(root,'justify-items','center');set(root,'box-sizing','border-box');
  for(let index=0;index<roomSize;index++){
-  const seat=makeSeat(index);seat.dataset.seatIndex=String(index+1);
+  const seat=makeSeat(index);seat.dataset.seatIndex=String(index+1);seat.setAttribute('aria-label',index===0?'Room owner seat':'Seat '+(index+1)+(seatState[index]?' occupied':' available'));seat.title=index===0?'Room owner':'Seat '+(index+1);
   set(seat,'display','flex');set(seat,'visibility','visible');set(seat,'opacity','1');set(seat,'position','relative');set(seat,'box-sizing','border-box');set(seat,'min-width','0');set(seat,'flex','none');set(seat,'justify-self','center');set(seat,'align-self','center');set(seat,'padding','4px 2px');
   if(index===0){seat.classList.add('room-owner-grid-seat');set(seat,'grid-column','1 / -1');set(seat,'grid-row','1');set(seat,'width','68px');set(seat,'max-width','68px');set(seat,'height','70px');set(seat,'min-height','70px');set(seat,'border-radius','50%')}
   else{
-   const member=index-1;let offset=0,row=0,within=0;
+   const member=index-1;let offset=0,row=-1,within=0;
    for(let r=0;r<rowSizes.length;r++){if(member<offset+rowSizes[r]){row=r;within=member-offset;break}offset+=rowSizes[r]}
-   const inRow=rowSizes[row],span=12/inRow,start=Math.floor((12-inRow*span)/2)+1+within*span;
-   set(seat,'grid-column',start+' / span '+span);set(seat,'grid-row',String(row+2));
+   if(row<0)continue;
+   const inRow=rowSizes[row],span=12/inRow,startColumn=Math.floor((12-inRow*span)/2)+1+within*span;
+   set(seat,'grid-column',startColumn+' / span '+span);set(seat,'grid-row',String(row+2));
    const side=roomSize===25?'48px':'56px',avatar=roomSize===25?'25px':'30px';
    set(seat,'width','100%');set(seat,'max-width',side);set(seat,'height',roomSize===25?'56px':'64px');set(seat,'min-height',roomSize===25?'56px':'64px');set(seat,'border-radius','50%');
    const pic=seat.querySelector('.avatar');if(pic){set(pic,'width',avatar);set(pic,'height',avatar);set(pic,'flex','0 0 '+avatar);set(pic,'font-size',roomSize===25?'14px':'17px')}
    const name=seat.querySelector('span');if(name){set(name,'font-size',roomSize===25?'7px':'8px');set(name,'line-height','1');set(name,'max-width','100%');set(name,'white-space','nowrap');set(name,'overflow','hidden');set(name,'text-overflow','ellipsis')}
-   const small=seat.querySelector('small');if(small)set(small,'font-size','6px');
+   const small=seat.querySelector('small');if(small){small.textContent=(seatState[index]?'MEMBER':'SEAT '+String(index+1).padStart(2,'0'));set(small,'font-size','6px')}
   }
   root.appendChild(seat);
  }
