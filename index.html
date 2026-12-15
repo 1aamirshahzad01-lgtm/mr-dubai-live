@@ -1614,4 +1614,21 @@ function setRoomFeedTab(tab,button){
  body.room-fullscreen #party #roomsettings,body.room-fullscreen #party #gifts,body.room-fullscreen #party #roomgames,body.room-fullscreen #party #chat,body.room-fullscreen #party #hostpanel{bottom:calc(env(safe-area-inset-bottom) + 151px)!important;max-height:55dvh!important}
 }
 </style>
+
+<style id="mrd-visibility-and-room-layout-fix">
+/* Respect section visibility: never let room/profile CSS reveal a hidden page */
+#party.hidden{display:none!important}
+#profile.mrd-profile-page.hidden{display:none!important}
+@media(max-width:900px){
+ body.room-fullscreen #party:not(.hidden){display:flex!important;flex-direction:column!important;height:100dvh!important;max-height:100dvh!important;overflow:hidden!important}
+ body.room-fullscreen main{padding:env(safe-area-inset-top) 7px calc(env(safe-area-inset-bottom) + 142px)!important;box-sizing:border-box!important}
+ body.room-fullscreen #party .stage{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important}
+ body.room-fullscreen #party .room-control-dock.mrd-poppo-dock{display:flex!important;position:fixed!important;left:0!important;right:0!important;bottom:calc(env(safe-area-inset-bottom) + 1px)!important;z-index:9999!important}
+ body.room-fullscreen #party .mrd-action-row,body.room-fullscreen #party .mrd-quick-row,body.room-fullscreen #party .mrd-room-tabs{visibility:visible!important;opacity:1!important}
+ body.room-fullscreen #party #roomsettings,body.room-fullscreen #party #gifts,body.room-fullscreen #party #roomgames,body.room-fullscreen #party #chat,body.room-fullscreen #party #hostpanel{z-index:9998!important}
+ #profile.mrd-profile-page:not(.hidden){display:block!important;position:relative!important;inset:auto!important;height:auto!important;max-height:none!important;overflow:visible!important;padding-bottom:145px!important}
+ #profile.mrd-profile-page.hidden{display:none!important}
+}
+</style>
+
 </body></html>
