@@ -40,6 +40,33 @@ jobs:
       - name: Generate Android project
         run: npx cap add android
 
+
+      - name: Apply MD LIVE Android launcher icon
+        run: |
+          npm install --no-save sharp
+          mkdir -p /tmp/mdlive
+          cat resources/md-live-icon.svg > /tmp/mdlive/icon.svg
+          node - <<'NODE'
+          const sharp = require('sharp');
+          const fs = require('fs');
+          const svg = fs.readFileSync('/tmp/mdlive/icon.svg');
+          const sizes = {mdpi:48,hdpi:72,xhdpi:96,xxhdpi:144,xxxhdpi:192};
+          (async()=>{
+            for (const [density,size] of Object.entries(sizes)) {
+              const dir = `android/app/src/main/res/mipmap-${density}`;
+              fs.mkdirSync(dir,{recursive:true});
+              await sharp(svg).resize(size,size).png().toFile(dir+'/ic_launcher.png');
+              await sharp(svg).resize(size,size).png().toFile(dir+'/ic_launcher_round.png');
+            }
+            const manifest='android/app/src/main/AndroidManifest.xml';
+            let xml=fs.readFileSync(manifest,'utf8');
+            xml=xml.replace(/android:icon="@[^"]+"/, 'android:icon="@mipmap/ic_launcher"');
+            xml=xml.replace(/android:roundIcon="@[^"]+"/, 'android:roundIcon="@mipmap/ic_launcher_round"');
+            xml=xml.replace(/android:label="[^"]+"/, 'android:label="MD LIVE"');
+            fs.writeFileSync(manifest,xml);
+          })().catch(e=>{console.error(e);process.exit(1)});
+          NODE
+
       - name: Sync Capacitor
         run: npx cap sync android
 
