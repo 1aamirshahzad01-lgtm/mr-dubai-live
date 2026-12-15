@@ -761,6 +761,27 @@ body:not(.room-fullscreen) main{overflow:visible!important}
  body.room-fullscreen #party #seats.room-seat-grid>.room-owner-grid-seat{background:radial-gradient(circle at 30% 12%,#fff0b8 0%,#d7a84d 32%,#89602a 70%,#3b2817 100%)!important;border:2px solid #ffe7a0!important;box-shadow:inset 0 3px 7px #fff9d9aa,inset 0 -8px 12px #42290d99,0 5px 0 #39240e,0 9px 18px #0009!important}
 }
 </style>
+<style id="mrd-mobile-layout-fix">
+/* Keep the complete Me page scrollable above the fixed navigation */
+html,body{min-height:100%;height:auto;overflow-x:hidden}
+body:not(.room-fullscreen) main{padding-bottom:calc(90px + env(safe-area-inset-bottom))!important}
+body:not(.room-fullscreen) #profile{display:block;max-height:none;min-height:calc(100dvh - 70px);overflow:visible!important;padding-bottom:calc(100px + env(safe-area-inset-bottom))!important}
+body:not(.room-fullscreen) #profile .mrd-profile-page,
+body:not(.room-fullscreen) .mrd-profile-page{overflow:visible!important;max-height:none!important}
+header .coins{display:none!important}
+/* Room mode: reserve a fixed bottom dock so controls never disappear below the fold */
+body.room-fullscreen{height:100dvh!important;overflow:hidden!important}
+body.room-fullscreen>header,body.room-fullscreen>nav{display:none!important}
+body.room-fullscreen main{position:fixed!important;inset:0!important;height:100dvh!important;max-height:100dvh!important;overflow:hidden!important;padding:calc(env(safe-area-inset-top) + 6px) 10px calc(env(safe-area-inset-bottom) + 8px)!important}
+body.room-fullscreen #party{display:flex!important;flex-direction:column!important;height:100%!important;min-height:0!important;overflow:hidden!important;padding:0!important;gap:5px!important}
+body.room-fullscreen #party .stage{flex:1 1 auto!important;min-height:0!important;overflow:hidden!important;display:flex!important;flex-direction:column!important}
+body.room-fullscreen #party #seats{flex:1 1 auto!important;min-height:0!important;overflow:auto!important;align-content:space-evenly!important}
+body.room-fullscreen #party .room-control-dock{display:block!important;position:relative!important;z-index:50!important;flex:0 0 auto!important;order:5!important;margin:4px 0 0!important;padding:7px!important}
+body.room-fullscreen #party .room-bottom-menu{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;margin:0!important}
+body.room-fullscreen #party .room-bottom-menu button{display:block!important;visibility:visible!important;opacity:1!important;min-height:54px!important;padding:6px 2px!important}
+body.room-fullscreen #party .room-bottom-menu button span{display:block!important}
+body.room-fullscreen #party #gifts:not(.hidden),body.room-fullscreen #party #chat:not(.hidden),body.room-fullscreen #party #roomgames:not(.hidden),body.room-fullscreen #party #roomsettings:not(.hidden),body.room-fullscreen #party #hostpanel:not(.hidden){position:absolute!important;left:8px!important;right:8px!important;bottom:calc(env(safe-area-inset-bottom) + 72px)!important;z-index:60!important;max-height:45dvh!important;overflow:auto!important;background:#14213a!important}
+</style>
 </head>
 <body>
 
