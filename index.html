@@ -868,7 +868,18 @@ body.room-fullscreen #party #roomsettings.hidden,body.room-fullscreen #party #gi
 body.room-fullscreen #party #status{flex:0 0 auto!important;font-size:8px!important;line-height:1.15!important;margin:2px 0!important;padding:2px 5px!important}
 @media(max-height:620px){body.room-fullscreen #party .room-top{flex-basis:42px!important;min-height:42px!important;max-height:42px!important}body.room-fullscreen #party #seats.room-seat-grid{grid-auto-rows:35px!important;gap:2px!important}body.room-fullscreen #party #seats.room-seat-grid>.seat{height:33px!important;min-height:33px!important;max-height:33px!important}body.room-fullscreen #party #seats.room-seat-grid>.room-owner-grid-seat{height:36px!important;min-height:36px!important;max-height:36px!important;width:36px!important;max-width:36px!important}body.room-fullscreen #party #seats.room-seat-grid>.seat .avatar{width:18px!important;height:18px!important;flex-basis:18px!important}}
 </style>
-</head>
+<style id="mrd-profile-details-cleanup">
+#profile .mrd-profile-details-entry{width:calc(100% - 28px);margin:14px auto 22px;padding:14px 16px;display:flex;align-items:center;gap:12px;text-align:left;border:1px solid #e4cb83;border-radius:16px;background:linear-gradient(110deg,#fff8df,#f4e5b9);color:#28334b}
+#profile .mrd-profile-details-entry>span:first-child{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#e8c875;font-size:23px}
+#profile .mrd-profile-details-entry>span:nth-child(2){display:flex;flex:1;flex-direction:column;gap:4px}
+#profile .mrd-profile-details-entry small{font-size:11px;color:#697184}
+#profile .mrd-profile-details-entry strong{font-size:25px}
+.mrd-profile-details{padding:0 12px calc(100px + env(safe-area-inset-bottom))!important}
+.mrd-profile-details .mrd-profile-details-summary{margin:12px 0;padding:16px;border-radius:16px;background:linear-gradient(135deg,#fff2c8,#f7e6b2);color:#26334e;display:flex;flex-direction:column;gap:5px}
+.mrd-profile-details .mrd-profile-details-summary small{color:#667085}
+.mrd-profile-details .mrd-services{margin-top:12px}
+body.room-fullscreen>header,body.room-fullscreen>nav.bottom-nav{display:none!important}
+</style></head>
 <body>
 
 <div id="mrDubaiSplash" role="dialog" aria-label="MR Dubai Live welcome screen">
@@ -1085,6 +1096,14 @@ body.room-fullscreen #party #status{flex:0 0 auto!important;font-size:8px!import
   <button onclick="show('vip')"><span class="mrd-tile vip">🏅</span><b>VIP</b></button>
   <button onclick="show('tasks')"><span class="mrd-tile task">🗓️</span><b>Task</b></button>
  </div>
+ <button class="mrd-profile-details-entry" type="button" onclick="show('profileDetails')"><span>👤</span><span><b>Profile Details</b><small>Game • Store • VIP • Rewards • More</small></span><strong>›</strong></button>
+ <input id="profilePhotoInput" type="file" accept="image/*" onchange="previewProfilePhoto(this)" hidden>
+ <input id="editName" type="hidden"><input id="editUsername" type="hidden"><input id="editBio" type="hidden"><input id="editCountry" type="hidden"><select id="editAvatar" hidden><option>👤</option></select>
+ <span id="roomsVisited" hidden>0</span><span id="giftsSent" hidden>0</span><span id="profileCoinsMirror" hidden>1000</span>
+</section>
+<section id="profileDetails" class="hidden mrd-profile-details">
+ <div class="mrd-settings-head"><button type="button" onclick="show('profile')" aria-label="Back">‹</button><h2>Profile Details</h2><span></span></div>
+ <div class="mrd-profile-details-summary"><b id="profileDetailsName">MR Dubai Member</b><small>MR DUBAI LIVE • Member Services</small></div>
  <div class="mrd-feature-card mrd-services">
   <button onclick="show('bag')"><span>♔</span><b>Custom Gifts</b></button>
   <button onclick="show('games')"><span>🎮</span><b>Game</b></button>
@@ -1112,9 +1131,6 @@ body.room-fullscreen #party #status{flex:0 0 auto!important;font-size:8px!import
   <button onclick="show('invite')"><span>🤝</span><b>Invite Friends</b></button>
   <button onclick="show('medal')"><span>🏅</span><b>Medals</b></button>
  </div>
- <input id="profilePhotoInput" type="file" accept="image/*" onchange="previewProfilePhoto(this)" hidden>
- <input id="editName" type="hidden"><input id="editUsername" type="hidden"><input id="editBio" type="hidden"><input id="editCountry" type="hidden"><select id="editAvatar" hidden><option>👤</option></select>
- <span id="roomsVisited" hidden>0</span><span id="giftsSent" hidden>0</span><span id="profileCoinsMirror" hidden>1000</span>
 </section>
 <section id="settings" class="hidden mrd-settings-page">
  <div class="mrd-settings-head"><button type="button" onclick="show('profile')" aria-label="Back">‹</button><h2>Settings</h2><span></span></div>
@@ -1172,7 +1188,7 @@ function selectRoomLayout(n,button){
  return true;
 }
 
-function show(id,el){document.body.classList.toggle('room-fullscreen',id==='party');['home','inbox','center','settings','partySetup','trending','party','bag','wallet','profile','vip','reward','rank','games','store','medal','invite','agency','help','tasks','video','liveSetup'].forEach(x=>{const section=document.getElementById(x);if(section)section.classList.toggle('hidden',x!==id)});['profilePreferences','chatPreferences','roomsettings','gifts','hostpanel'].forEach(x=>{const panel=document.getElementById(x);if(panel)panel.classList.add('hidden')});document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));const navButton=el||document.querySelector('[data-nav="'+(id==='home'?'party':id)+'"]');if(navButton)navButton.classList.add('active');window.scrollTo({top:0,behavior:'instant'});if(id==='profile'){refreshProfileStats();renderVipLevels()}if(id==='settings'){refreshSettingsInfo()}if(id==='vip'){renderVipMirror()}if(id==='wallet'){document.getElementById('walletbal').textContent=coins.toLocaleString();walletTab('coins')}}
+function show(id,el){document.body.classList.toggle('room-fullscreen',id==='party');['home','inbox','center','settings','profileDetails','partySetup','trending','party','bag','wallet','profile','vip','reward','rank','games','store','medal','invite','agency','help','tasks','video','liveSetup'].forEach(x=>{const section=document.getElementById(x);if(section)section.classList.toggle('hidden',x!==id)});['profilePreferences','chatPreferences','roomsettings','gifts','hostpanel'].forEach(x=>{const panel=document.getElementById(x);if(panel)panel.classList.add('hidden')});document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));const navButton=el||document.querySelector('[data-nav="'+(id==='home'?'party':id)+'"]');if(navButton)navButton.classList.add('active');window.scrollTo({top:0,behavior:'instant'});if(id==='profile'){refreshProfileStats();renderVipLevels()}if(id==='profileDetails'){const n=document.getElementById('profileName'),d=document.getElementById('profileDetailsName');if(n&&d)d.textContent=n.textContent;}if(id==='settings'){refreshSettingsInfo()}if(id==='vip'){renderVipMirror()}if(id==='wallet'){document.getElementById('walletbal').textContent=coins.toLocaleString();walletTab('coins')}}
 const defaultRoomSettings={theme:'royal',topic:'',privateRoom:false,approveSeats:true,allowMic:true,allowChat:true,allowGifts:true,roomNotifications:true,showMemberList:true,roomTextChat:true,roomGifts:true,muteNewMembers:false,roomSlowMode:false};
 let roomSettings={...defaultRoomSettings};
 function loadRoomSettings(saved){roomSettings={...defaultRoomSettings,...(saved||{})}}
