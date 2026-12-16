@@ -915,7 +915,30 @@ body.room-fullscreen>header,body.room-fullscreen>nav.bottom-nav{display:none!imp
 .mrd-profile-v2 .mdp-quick button:active,.mrd-profile-v2 .mdp-details-entry:active,.mrd-profile-v2 .mdp-settings-entry:active{transform:scale(.98)}
 .mrd-profile-v2 .mdp-details-entry,.mrd-profile-v2 .mdp-settings-entry{min-height:68px;box-shadow:0 5px 16px #0003}
 .mrd-profile-v2 .mdp-wallet button{box-shadow:0 7px 18px #0003}
-</style></head>
+</style>
+<style id="mr-dubai-visual-polish">
+/* MR DUBAI LIVE visual polish: header logo + profile */
+header .brand{display:flex!important;align-items:center!important;gap:10px!important;min-width:0}
+header .brand-logo{width:46px!important;height:46px!important;flex:0 0 46px!important;object-fit:contain!important;border-radius:50%!important;border:2px solid #e6c66f!important;background:#fff!important;box-shadow:0 0 0 3px #e6c66f22,0 4px 12px #0005!important}
+header .brand>div{font-weight:900;letter-spacing:.35px}
+.mrd-profile-v2{background:linear-gradient(180deg,#101a30 0%,#080d19 100%)!important;padding:12px 12px calc(110px + env(safe-area-inset-bottom))!important}
+.mrd-profile-v2 .mdp-hero{border:1px solid #e5ca80!important;border-radius:25px!important;padding:23px 14px 17px!important;background:radial-gradient(ellipse at 50% 0%,#fff1c9 0%,#d7b66b 24%,#344363 62%,#111a2d 100%)!important;box-shadow:0 12px 28px #0006, inset 0 1px 0 #fff8!important}
+.mrd-profile-v2 .mdp-avatar{width:108px!important;height:108px!important;border:4px solid #ffe6a0!important;box-shadow:0 0 0 5px #d5ad5840,0 7px 20px #0007!important}
+.mrd-profile-v2 .mdp-hero h2{font-size:24px!important;letter-spacing:.2px!important;text-shadow:0 1px #fff8}
+.mrd-profile-v2 .mdp-wallet{gap:11px!important;margin:14px 0 17px!important}
+.mrd-profile-v2 .mdp-wallet button{min-height:88px!important;border-radius:18px!important;border:1px solid #fff5!important;box-shadow:0 7px 16px #0003!important}
+.mrd-profile-v2 .mdp-section-title{display:flex!important;align-items:center!important;justify-content:space-between!important;margin:18px 3px 10px!important;color:#f5d987!important}
+.mrd-profile-v2 .mdp-quick{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;padding:13px 7px!important;border:1px solid #ffffff18!important;border-radius:19px!important;background:#17233a!important;box-shadow:0 7px 18px #0003!important}
+.mrd-profile-v2 .mdp-quick button{min-width:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:8px!important;color:#f6f1e6!important;font-size:12px!important}
+.mrd-profile-v2 .mdp-quick button i{width:48px!important;height:48px!important;display:grid!important;place-items:center!important;border-radius:15px!important;background:linear-gradient(145deg,#f7d98a,#b98432)!important;color:#26314a!important;font-size:25px!important;font-style:normal!important;box-shadow:inset 0 1px 3px #fff9,0 4px 9px #0004!important}
+.mrd-profile-v2 .mdp-details-entry,.mrd-profile-v2 .mdp-settings-entry{width:100%!important;min-height:68px!important;display:flex!important;align-items:center!important;gap:12px!important;margin:10px 0!important;padding:12px 14px!important;border:1px solid #ffffff20!important;border-radius:17px!important;background:#17233a!important;color:#f7f1e5!important;text-align:left!important;box-shadow:0 5px 14px #0003!important}
+.mrd-profile-v2 .mdp-details-entry>span:nth-child(2),.mrd-profile-v2 .mdp-settings-entry>span:nth-child(2){display:flex!important;flex:1!important;flex-direction:column!important;gap:4px!important}
+.mrd-profile-v2 .mdp-details-entry small,.mrd-profile-v2 .mdp-settings-entry small{color:#b9c2d4!important;font-size:11px!important}
+.mrd-profile-v2 .mdp-details-entry strong,.mrd-profile-v2 .mdp-settings-entry strong{font-size:24px!important;color:#f1d17c!important}
+@media(max-width:360px){header .brand-logo{width:40px!important;height:40px!important;flex-basis:40px!important}.mrd-profile-v2 .mdp-quick button i{width:43px!important;height:43px!important}}
+</style>
+
+</head>
 <body>
 
 <div id="mrDubaiSplash" role="dialog" aria-label="MR Dubai Live welcome screen">
