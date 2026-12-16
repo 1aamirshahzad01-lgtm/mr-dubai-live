@@ -995,6 +995,44 @@ body.room-fullscreen #party .mrd-royal-actions button small{font-size:8px!import
 #profile .mdp-main-services button b{font-size:9px!important;text-align:center!important;line-height:1.2!important}
 @media(max-width:380px){#profile .mdp-main-services{gap:6px!important;padding:9px 5px!important}#profile .mdp-main-services button{min-height:70px!important}}
 </style>
+
+<style id="mrd-compact-fix-v4">
+/* MR DUBAI LIVE compact profile + genuinely smaller seats v4 */
+/* Make the real profile section compact so service tiles appear sooner */
+#profile.mrd-profile-v2{height:calc(100dvh - 145px)!important;min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain!important;padding:8px 9px 24px!important}
+#profile .mdp-hero{padding:13px 10px 12px!important;border-radius:20px!important}
+#profile .mdp-avatar{width:78px!important;height:78px!important}
+#profile .mdp-avatar-wrap{margin:4px auto 7px!important}
+#profile .mdp-hero h2{font-size:20px!important;margin:7px 0 2px!important}
+#profile .mdp-tag{margin:3px 0 8px!important;font-size:11px!important}
+#profile .mdp-id{min-height:43px!important;margin:8px auto!important;padding:6px 10px!important}
+#profile .mdp-levels{margin:7px 0!important}
+#profile .mdp-stats{margin-top:8px!important;padding-top:8px!important}
+#profile .mdp-stats>div{padding:3px!important}
+#profile .mdp-stats b{font-size:21px!important}
+#profile .mdp-wallet{gap:8px!important;margin:9px 0 10px!important}
+#profile .mdp-wallet button{min-height:70px!important;padding:10px!important;border-radius:15px!important}
+#profile .mdp-wallet b{font-size:20px!important}
+#profile .mdp-section-title{margin:10px 3px 7px!important}
+#profile .mdp-quick{padding:8px 5px!important;gap:6px!important}
+#profile .mdp-quick i{width:39px!important;height:39px!important;font-size:20px!important}
+#profile .mdp-main-services{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;margin:8px 0 12px!important;padding:8px 5px!important}
+#profile .mdp-main-services button{min-height:62px!important;padding:4px 1px!important;gap:3px!important}
+#profile .mdp-main-services button span{font-size:20px!important}
+#profile .mdp-main-services button b{font-size:9px!important;line-height:1.1!important}
+#profile .mdp-details-entry,#profile .mdp-settings-entry{min-height:54px!important;margin:7px 0!important;padding:8px 10px!important}
+#profile .mdp-details-entry .mdp-entry-icon,#profile .mdp-settings-entry>span:first-child{width:34px!important;height:34px!important}
+/* Seat dimensions are also set in renderSeats JS; this is a fallback */
+#party #seats.room-seat-grid{grid-auto-rows:minmax(42px,auto)!important;gap:5px 2px!important}
+#party #seats.room-seat-grid>.seat{width:36px!important;max-width:36px!important;height:38px!important;min-height:38px!important;padding:1px!important;border-radius:50%!important}
+#party #seats.room-seat-grid>.room-owner-grid-seat{width:48px!important;max-width:48px!important;height:50px!important;min-height:50px!important}
+#party #seats.room-seat-grid>.seat .avatar{width:18px!important;height:18px!important;flex-basis:18px!important}
+#party #seats.room-seat-grid>.seat span{font-size:7px!important;line-height:1!important}
+#party #seats.room-seat-grid>.seat small{font-size:5px!important}
+body.room-fullscreen .bottom-nav,body.room-fullscreen>nav.bottom-nav{display:none!important}
+body.room-fullscreen #party .mrd-room-tabs{display:none!important}
+@media(max-width:390px){#profile.mrd-profile-v2{padding-left:7px!important;padding-right:7px!important}#profile .mdp-main-services button{min-height:58px!important}}
+</style>
 </head>
 <body>
 
@@ -1436,22 +1474,22 @@ function renderSeats(){
  if(!Array.isArray(seatState)||seatState.length!==roomSize){const previous=Array.isArray(seatState)?seatState:[];seatState=Array.from({length:roomSize},(_,i)=>previous[i]||null)}
  root.replaceChildren();root.className='seats room-seat-grid';
  const set=(el,k,v)=>el.style.setProperty(k,v,'important');
- set(root,'display','grid');set(root,'grid-template-columns','repeat(12,minmax(0,1fr))');set(root,'grid-auto-flow','row');set(root,'grid-auto-rows','minmax(54px,auto)');set(root,'gap',roomSize===25?'7px 3px':'9px 5px');set(root,'width','100%');set(root,'min-width','0');set(root,'overflow','visible');set(root,'align-items','center');set(root,'justify-items','center');set(root,'box-sizing','border-box');
+ set(root,'display','grid');set(root,'grid-template-columns','repeat(12,minmax(0,1fr))');set(root,'grid-auto-flow','row');set(root,'grid-auto-rows','minmax(42px,auto)');set(root,'gap',roomSize===25?'7px 3px':'9px 5px');set(root,'width','100%');set(root,'min-width','0');set(root,'overflow','visible');set(root,'align-items','center');set(root,'justify-items','center');set(root,'box-sizing','border-box');
  for(let index=0;index<roomSize;index++){
   const seat=makeSeat(index);seat.dataset.seatIndex=String(index+1);seat.setAttribute('aria-label',index===0?'Room owner seat':'Seat '+(index+1)+(seatState[index]?' occupied':' available'));seat.title=index===0?'Room owner':'Seat '+(index+1);
   set(seat,'display','flex');set(seat,'visibility','visible');set(seat,'opacity','1');set(seat,'position','relative');set(seat,'box-sizing','border-box');set(seat,'min-width','0');set(seat,'flex','none');set(seat,'justify-self','center');set(seat,'align-self','center');set(seat,'padding','4px 2px');
-  if(index===0){seat.classList.add('room-owner-grid-seat');set(seat,'grid-column','1 / -1');set(seat,'grid-row','1');set(seat,'width','56px');set(seat,'max-width','56px');set(seat,'height','58px');set(seat,'min-height','58px');set(seat,'border-radius','50%')}
+  if(index===0){seat.classList.add('room-owner-grid-seat');set(seat,'grid-column','1 / -1');set(seat,'grid-row','1');set(seat,'width','48px');set(seat,'max-width','48px');set(seat,'height','50px');set(seat,'min-height','50px');set(seat,'border-radius','50%')}
   else{
    const member=index-1;let offset=0,row=-1,within=0;
    for(let r=0;r<rowSizes.length;r++){if(member<offset+rowSizes[r]){row=r;within=member-offset;break}offset+=rowSizes[r]}
    if(row<0)continue;
    const inRow=rowSizes[row],span=12/inRow,startColumn=Math.floor((12-inRow*span)/2)+1+within*span;
    set(seat,'grid-column',startColumn+' / span '+span);set(seat,'grid-row',String(row+2));
-   const side=roomSize===25?'38px':'46px',avatar=roomSize===25?'20px':'22px';
-   set(seat,'width','100%');set(seat,'max-width',side);set(seat,'height',roomSize===25?'40px':'48px');set(seat,'min-height',roomSize===25?'40px':'48px');set(seat,'border-radius','50%');
+   const side=roomSize===25?'32px':'36px',avatar=roomSize===25?'16px':'18px';
+   set(seat,'width','100%');set(seat,'max-width',side);set(seat,'height',roomSize===25?'34px':'38px');set(seat,'min-height',roomSize===25?'34px':'38px');set(seat,'border-radius','50%');
    const pic=seat.querySelector('.avatar');if(pic){set(pic,'width',avatar);set(pic,'height',avatar);set(pic,'flex','0 0 '+avatar);set(pic,'font-size',roomSize===25?'14px':'17px')}
-   const name=seat.querySelector('span');if(name){set(name,'font-size',roomSize===25?'7px':'8px');set(name,'line-height','1');set(name,'max-width','100%');set(name,'white-space','nowrap');set(name,'overflow','hidden');set(name,'text-overflow','ellipsis')}
-   const small=seat.querySelector('small');if(small){small.textContent=(seatState[index]?'MEMBER':'SEAT '+String(index+1).padStart(2,'0'));set(small,'font-size','6px')}
+   const name=seat.querySelector('span');if(name){set(name,'font-size',roomSize===25?'6px':'7px');set(name,'line-height','1');set(name,'max-width','100%');set(name,'white-space','nowrap');set(name,'overflow','hidden');set(name,'text-overflow','ellipsis')}
+   const small=seat.querySelector('small');if(small){small.textContent=(seatState[index]?'MEMBER':'SEAT '+String(index+1).padStart(2,'0'));set(small,'font-size','5px')}
   }
   root.appendChild(seat);
  }
