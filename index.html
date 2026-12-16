@@ -938,6 +938,33 @@ header .brand>div{font-weight:900;letter-spacing:.35px}
 @media(max-width:360px){header .brand-logo{width:40px!important;height:40px!important;flex-basis:40px!important}.mrd-profile-v2 .mdp-quick button i{width:43px!important;height:43px!important}}
 </style>
 
+
+<style id="mrd-royal-room">
+/* MR DUBAI LIVE royal room visual system */
+body.room-fullscreen main{background:#080817!important;background-image:radial-gradient(ellipse at 50% 35%,#32204b 0%,#11152c 48%,#080817 100%)!important}
+body.room-fullscreen #party{position:relative!important;isolation:isolate!important;padding:4px 7px 8px!important;background:linear-gradient(180deg,#0c1022eF,#140d25eF)!important;border:1px solid #b9914c66!important;border-radius:18px!important}
+body.room-fullscreen #party:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:18px;background:radial-gradient(circle at 12% 22%,#e8b64c25 0 2px,transparent 3px),radial-gradient(circle at 86% 35%,#d98cff20 0 2px,transparent 3px),radial-gradient(ellipse at 50% 80%,#7c3c8a30,transparent 55%)}
+body.room-fullscreen #party .room-top{border-bottom:1px solid #d7b66c55!important}
+body.room-fullscreen #party .room-back-button{display:grid!important;place-items:center!important;width:40px!important;height:40px!important;border:1px solid #f2d18a!important;border-radius:50%!important;background:linear-gradient(145deg,#39234d,#11172b)!important;color:#ffe6a0!important;font-size:25px!important}
+body.room-fullscreen #party .room-info h2{color:#ffe4a0!important;text-shadow:0 2px 10px #e6aa4b66!important}
+body.room-fullscreen #party .room-announcement{color:#ffe59b!important;background:#160f20bb!important;border:1px solid #b98c4c55!important;border-radius:12px!important}
+body.room-fullscreen #party .stage{background:linear-gradient(145deg,#17213bde,#101326e8)!important;border:1px solid #d9b66b88!important;border-radius:20px!important;box-shadow:inset 0 0 35px #9e69bd18,0 8px 24px #0007!important}
+body.room-fullscreen #party .stage-head b{color:#f7d88c!important}
+body.room-fullscreen #party #seats.room-seat-grid{gap:4px 2px!important;align-content:space-evenly!important}
+body.room-fullscreen #party #seats.room-seat-grid>.seat{width:clamp(48px,15vw,68px)!important;max-width:68px!important;min-height:52px!important;max-height:66px!important;border-radius:50%!important;border:2px solid #e9c36f!important;background:radial-gradient(circle at 35% 25%,#fff5cf,#a77c39 35%,#28203e 78%)!important;color:#fff!important;box-shadow:0 0 0 3px #e9c36f22,0 4px 12px #0008!important;font-size:10px!important}
+body.room-fullscreen #party #seats.room-seat-grid>.room-owner-grid-seat{width:64px!important;height:64px!important;min-height:64px!important;background:radial-gradient(circle at 35% 25%,#fff0b4,#b17b2d 48%,#30203c 85%)!important}
+body.room-fullscreen #party .room-control-dock{background:linear-gradient(180deg,#171329f5,#090b18f8)!important;border:1px solid #d5b66b88!important;border-radius:17px!important;padding:8px 5px!important;box-shadow:0 -5px 24px #0007!important}
+body.room-fullscreen #party .mrd-action-row.mrd-royal-actions{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:3px!important}
+body.room-fullscreen #party .mrd-royal-actions button{min-width:0!important;min-height:64px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;border:1px solid #a77be477!important;border-radius:14px!important;background:linear-gradient(145deg,#2d2045,#101427)!important;color:#fff0c7!important;padding:5px 1px!important}
+body.room-fullscreen #party .mrd-royal-actions button span{font-size:23px!important;line-height:1.1!important}
+body.room-fullscreen #party .mrd-royal-actions button small{font-size:9px!important;color:#f8d990!important}
+body.room-fullscreen #party .mrd-quick-row{display:none!important}
+.mrd-profile-details .mrd-services{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;padding:14px!important;margin:12px 0 30px!important;border:1px solid #d1ad6755!important;border-radius:18px!important;background:linear-gradient(145deg,#19243c,#101629)!important}
+.mrd-profile-details .mrd-services button{min-height:84px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:7px!important;padding:8px 3px!important;border:1px solid #ffffff18!important;border-radius:14px!important;background:linear-gradient(145deg,#2a2542,#151a2d)!important;color:#fff0d0!important}
+.mrd-profile-details .mrd-services button span{font-size:25px!important;color:#f5d487!important}
+.mrd-profile-details .mrd-services button b{font-size:10px!important;text-align:center!important}
+@media(max-width:380px){body.room-fullscreen #party .mrd-royal-actions button{min-height:58px!important}.mrd-profile-details .mrd-services{gap:7px!important}.mrd-profile-details .mrd-services button{min-height:78px!important}}
+</style>
 </head>
 <body>
 
@@ -1053,14 +1080,15 @@ header .brand>div{font-weight:900;letter-spacing:.35px}
 <div class="stage"><div class="stage-head"><div><b>🎤 Voice Seats</b><small>Tap an empty seat to request a seat</small></div><span class="tag" id="seatCountLabel">0 / 4 SEATS</span></div><div class="seats" id="seats"></div><div class="stage-foot"><span>🔒 Safe community space</span><span>MR DUBAI LIVE</span></div></div>
 <div class="room-control-dock mrd-poppo-dock">
  <div class="mrd-room-tabs"><button class="active" onclick="setRoomFeedTab('all',this)">All</button><button onclick="setRoomFeedTab('room',this)">Room</button><button onclick="setRoomFeedTab('chat',this)">Chat</button><span id="roomFeedHint">All room notifications</span></div>
- <div class="mrd-action-row">
+ <div class="mrd-action-row mrd-royal-actions">
   <button onclick="togglePanel('gifts')"><span>🎁</span><small>Gift</small></button>
   <button onclick="togglePanel('roomgames')"><span>🎮</span><small>Games</small></button>
-  <button class="mrd-center-action" onclick="togglePanel('roomsettings')"><span>⚙</span><small>Room</small></button>
-  <button onclick="roomTool('pk')"><span>⚔️</span><small>PK</small></button>
-  <button onclick="togglePanel('hostpanel')"><span>🪑</span><small>Seats</small></button>
+  <button onclick="togglePanel('chat');if(!document.getElementById('chat').classList.contains('hidden'))document.getElementById('message').focus()"><span>💬</span><small>Chat</small></button>
+  <button id="mic" onclick="micToggle()"><span>🎙️</span><small>Mute</small></button>
+  <button id="roomSoundBtn" onclick="roomSoundToggle()"><span>🔊</span><small>Sound</small></button>
+  <button onclick="roomTool('share')"><span>↗️</span><small>Share</small></button>
+  <button class="mrd-center-action" onclick="togglePanel('roomsettings')"><span>⚙️</span><small>Settings</small></button>
  </div>
- <div class="mrd-quick-row"><button onclick="roomTool('emoji')">😊</button><button id="mic" onclick="micToggle()">🎙 Mic Off</button><button onclick="togglePanel('chat');if(!document.getElementById('chat').classList.contains('hidden'))document.getElementById('message').focus()">💬 Chat</button></div>
 </div>
 
 <div id="roomsettings" class="panel room-settings poppo-room-settings hidden">
@@ -1417,6 +1445,7 @@ async function leaveRoom(){const user=window.mrDubaiCurrentUser&&window.mrDubaiC
 function renderAdmin(){let a=document.getElementById('adminlist');if(!a)return;a.innerHTML='';const me=window.mrDubaiCurrentUser&&window.mrDubaiCurrentUser();seatState.forEach((v,i)=>{if(!v)return;let row=document.createElement('div');row.className='adminrow';let label=document.createElement('span');label.textContent='Seat '+(i+1)+' • '+(v.name||'Member')+(v.memberId?' • ID '+v.memberId:'');row.appendChild(label);if(v.uid!==me?.uid){let b=document.createElement('button');b.className='btn2';b.textContent='Remove';b.onclick=async()=>{try{await firebase.firestore().collection('rooms').doc(activeRoomId).collection('seats').doc('seat-'+i).delete();document.getElementById('status').textContent='Seat '+(i+1)+' has been released.'}catch(e){document.getElementById('status').textContent='Could not remove member: '+friendlyAuthError(e)}};row.appendChild(b)}else{let tag=document.createElement('span');tag.className='gold';tag.textContent='You';row.appendChild(tag)}a.appendChild(row)})}
 async function copyRoomId(){const id=String(activeRoomId||'').trim();if(!id)return;const status=document.getElementById('status');try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(id)}else{const field=document.createElement('textarea');field.value=id;field.setAttribute('readonly','');field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);field.select();const ok=document.execCommand('copy');field.remove();if(!ok)throw new Error('Copy is not supported on this browser.')}if(status)status.textContent='Room ID copied. Share it with your friends.'}catch(e){if(status)status.textContent='Could not copy automatically. Please select the Room ID and copy it.'}}
 function micToggle(){if(!roomSettings.allowMic){document.getElementById('status').textContent='The room owner has disabled member microphones.';return}muted=!muted;let b=document.getElementById('mic');b.innerHTML=muted?'<span>🎙</span>Mic Off':'<span>🎙</span>Mic On';b.classList.toggle('active',!muted);document.getElementById('status').textContent=muted?'Demo microphone control is off.':'Demo mic button is on; live audio is not connected.'}
+function roomSoundToggle(){const b=document.getElementById('roomSoundBtn');if(!b)return;const on=b.dataset.sound!=='on';b.dataset.sound=on?'on':'off';b.innerHTML=on?'<span>🔊</span><small>Sound On</small>':'<span>🔇</span><small>Sound Off</small>';const status=document.getElementById('status');if(status)status.textContent=on?'Room sound setting selected. Live room audio is not connected yet.':'Room sound muted in this preview; live audio is not connected yet.';}
 function togglePanel(id){const panel=document.getElementById(id);if(!panel)return;const opening=panel.classList.contains('hidden');['roomsettings','gifts','roomgames','chat','hostpanel'].forEach(key=>{const item=document.getElementById(key);if(item&&key!==id)item.classList.add('hidden')});panel.classList.toggle('hidden',!opening);if(id==='hostpanel'&&opening)renderAdmin()}async function roomTool(action){
  const msg=document.getElementById('roomToolMessage'),status=document.getElementById('status');
  const say=t=>{if(msg)msg.textContent=t;if(status)status.textContent=t};
