@@ -965,6 +965,36 @@ body.room-fullscreen #party .mrd-quick-row{display:none!important}
 .mrd-profile-details .mrd-services button b{font-size:10px!important;text-align:center!important}
 @media(max-width:380px){body.room-fullscreen #party .mrd-royal-actions button{min-height:58px!important}.mrd-profile-details .mrd-services{gap:7px!important}.mrd-profile-details .mrd-services button{min-height:78px!important}}
 </style>
+
+<style id="mrd-screenshot-corrections">
+/* MR DUBAI LIVE screenshot corrections v3 */
+body.room-fullscreen header,
+body.room-fullscreen .bottom-nav{display:none!important}
+body.room-fullscreen{padding-bottom:0!important;overflow:hidden!important}
+body.room-fullscreen main{padding-top:env(safe-area-inset-top)!important;padding-bottom:0!important;height:100dvh!important;overflow-y:auto!important}
+body.room-fullscreen #party{min-height:100dvh!important;height:100dvh!important;box-sizing:border-box!important;padding:calc(env(safe-area-inset-top) + 6px) 8px calc(env(safe-area-inset-bottom) + 94px)!important;overflow-y:auto!important}
+body.room-fullscreen #party .room-top{display:flex!important;position:sticky!important;top:0!important;z-index:30!important;background:#0b1022f5!important;padding:7px 4px!important;align-items:center!important}
+body.room-fullscreen #party .room-back-button{display:grid!important;flex:0 0 40px!important;visibility:visible!important}
+body.room-fullscreen #party .room-announcement,
+body.room-fullscreen #party .room-live-tag{display:none!important}
+body.room-fullscreen #party .stage{margin-top:8px!important;padding:10px 7px!important;min-height:0!important}
+body.room-fullscreen #party .stage-head{padding:3px 4px 8px!important}
+body.room-fullscreen #party #seats.room-seat-grid{grid-auto-rows:minmax(43px,auto)!important;gap:5px 2px!important}
+body.room-fullscreen #party #seats.room-seat-grid>.seat{max-width:46px!important;width:46px!important;height:48px!important;min-height:48px!important;padding:2px!important;font-size:8px!important}
+body.room-fullscreen #party #seats.room-seat-grid>.room-owner-grid-seat{width:56px!important;max-width:56px!important;height:58px!important;min-height:58px!important}
+body.room-fullscreen #party #seats .avatar{width:22px!important;height:22px!important}
+body.room-fullscreen #party .mrd-room-tabs{display:none!important}
+body.room-fullscreen #party .room-control-dock{position:fixed!important;left:7px!important;right:7px!important;bottom:calc(env(safe-area-inset-bottom) + 5px)!important;z-index:1000!important;padding:6px 4px!important;min-height:0!important}
+body.room-fullscreen #party .mrd-action-row.mrd-royal-actions{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:2px!important}
+body.room-fullscreen #party .mrd-royal-actions button{min-height:53px!important;border-radius:11px!important}
+body.room-fullscreen #party .mrd-royal-actions button span{font-size:20px!important}
+body.room-fullscreen #party .mrd-royal-actions button small{font-size:8px!important}
+#profile .mdp-main-services{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;margin:14px 0 18px!important;padding:12px 7px!important;border:1px solid #d1ad6755!important;border-radius:18px!important;background:linear-gradient(145deg,#19243c,#101629)!important}
+#profile .mdp-main-services button{min-width:0!important;min-height:76px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:6px!important;border:1px solid #ffffff18!important;border-radius:13px!important;background:linear-gradient(145deg,#2a2542,#151a2d)!important;color:#fff0d0!important;padding:6px 2px!important}
+#profile .mdp-main-services button span{font-size:23px!important;color:#f5d487!important}
+#profile .mdp-main-services button b{font-size:9px!important;text-align:center!important;line-height:1.2!important}
+@media(max-width:380px){#profile .mdp-main-services{gap:6px!important;padding:9px 5px!important}#profile .mdp-main-services button{min-height:70px!important}}
+</style>
 </head>
 <body>
 
@@ -1186,6 +1216,21 @@ body.room-fullscreen #party .mrd-quick-row{display:none!important}
   <button onclick="show('tasks')"><i>🗓️</i><b>Tasks</b></button>
   <button onclick="show('bag')"><i>🎁</i><b>Bag</b></button>
  </div>
+ <div class="mdp-section-title"><b>All Services</b><small>MR Dubai Live</small></div>
+ <div class="mdp-main-services">
+  <button onclick="show('games')"><span>🎮</span><b>Games</b></button>
+  <button onclick="show('reward')"><span>🎁</span><b>Reward</b></button>
+  <button onclick="show('agency')"><span>🏢</span><b>Agency</b></button>
+  <button onclick="show('rank')"><span>🏆</span><b>Rank</b></button>
+  <button onclick="show('invite')"><span>🤝</span><b>Invite</b></button>
+  <button onclick="show('medal')"><span>🏅</span><b>Medals</b></button>
+  <button onclick="show('trending')"><span>📈</span><b>Trending</b></button>
+  <button onclick="show('help')"><span>❔</span><b>Help</b></button>
+  <button onclick="show('store')"><span>🛍️</span><b>Gift Store</b></button>
+  <button onclick="show('wallet')"><span>💎</span><b>Wallet</b></button>
+  <button onclick="show('partySetup')"><span>🎙️</span><b>My Room</b></button>
+  <button onclick="show('tasks')"><span>📋</span><b>Room Tasks</b></button>
+ </div>
  <button class="mdp-details-entry" type="button" onclick="show('profileDetails')"><span class="mdp-entry-icon">👤</span><span><b>My Profile & Services</b><small>Game, room, rewards, agency and more</small></span><strong>›</strong></button>
  <button class="mdp-settings-entry" type="button" onclick="show('settings')"><span>⚙️</span><span><b>Account & Settings</b><small>Security, language, privacy and app settings</small></span><strong>›</strong></button>
  <input id="profilePhotoInput" type="file" accept="image/*" onchange="previewProfilePhoto(this)" hidden>
@@ -1395,15 +1440,15 @@ function renderSeats(){
  for(let index=0;index<roomSize;index++){
   const seat=makeSeat(index);seat.dataset.seatIndex=String(index+1);seat.setAttribute('aria-label',index===0?'Room owner seat':'Seat '+(index+1)+(seatState[index]?' occupied':' available'));seat.title=index===0?'Room owner':'Seat '+(index+1);
   set(seat,'display','flex');set(seat,'visibility','visible');set(seat,'opacity','1');set(seat,'position','relative');set(seat,'box-sizing','border-box');set(seat,'min-width','0');set(seat,'flex','none');set(seat,'justify-self','center');set(seat,'align-self','center');set(seat,'padding','4px 2px');
-  if(index===0){seat.classList.add('room-owner-grid-seat');set(seat,'grid-column','1 / -1');set(seat,'grid-row','1');set(seat,'width','68px');set(seat,'max-width','68px');set(seat,'height','70px');set(seat,'min-height','70px');set(seat,'border-radius','50%')}
+  if(index===0){seat.classList.add('room-owner-grid-seat');set(seat,'grid-column','1 / -1');set(seat,'grid-row','1');set(seat,'width','56px');set(seat,'max-width','56px');set(seat,'height','58px');set(seat,'min-height','58px');set(seat,'border-radius','50%')}
   else{
    const member=index-1;let offset=0,row=-1,within=0;
    for(let r=0;r<rowSizes.length;r++){if(member<offset+rowSizes[r]){row=r;within=member-offset;break}offset+=rowSizes[r]}
    if(row<0)continue;
    const inRow=rowSizes[row],span=12/inRow,startColumn=Math.floor((12-inRow*span)/2)+1+within*span;
    set(seat,'grid-column',startColumn+' / span '+span);set(seat,'grid-row',String(row+2));
-   const side=roomSize===25?'48px':'56px',avatar=roomSize===25?'25px':'30px';
-   set(seat,'width','100%');set(seat,'max-width',side);set(seat,'height',roomSize===25?'56px':'64px');set(seat,'min-height',roomSize===25?'56px':'64px');set(seat,'border-radius','50%');
+   const side=roomSize===25?'38px':'46px',avatar=roomSize===25?'20px':'22px';
+   set(seat,'width','100%');set(seat,'max-width',side);set(seat,'height',roomSize===25?'40px':'48px');set(seat,'min-height',roomSize===25?'40px':'48px');set(seat,'border-radius','50%');
    const pic=seat.querySelector('.avatar');if(pic){set(pic,'width',avatar);set(pic,'height',avatar);set(pic,'flex','0 0 '+avatar);set(pic,'font-size',roomSize===25?'14px':'17px')}
    const name=seat.querySelector('span');if(name){set(name,'font-size',roomSize===25?'7px':'8px');set(name,'line-height','1');set(name,'max-width','100%');set(name,'white-space','nowrap');set(name,'overflow','hidden');set(name,'text-overflow','ellipsis')}
    const small=seat.querySelector('small');if(small){small.textContent=(seatState[index]?'MEMBER':'SEAT '+String(index+1).padStart(2,'0'));set(small,'font-size','6px')}
