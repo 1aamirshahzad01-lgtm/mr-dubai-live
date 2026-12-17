@@ -1318,7 +1318,7 @@ body.room-fullscreen #party .mrd-room-tabs{display:none!important}
   <button onclick="show('partySetup')"><span>🎙️</span><b>My Room</b></button>
   <button onclick="show('tasks')"><span>📋</span><b>Room Tasks</b></button>
  </div>
- <button class="mdp-details-entry" type="button" onclick="show('profileDetails')"><span class="mdp-entry-icon">👤</span><span><b>My Profile & Services</b><small>Game, room, rewards, agency and more</small></span><strong>›</strong></button>
+ <button <div class="mdp-section-title mrd-agency-title"><b>Agency Center</b><small>MR DUBAI LIVE • Host tools</small></div><div class="mrd-agency-shortcuts"><button type="button" onclick="show('agency')"><span>🏢</span><b>My Agency</b><small>Agency home</small></button><button type="button" onclick="show('agency')"><span>🎙️</span><b>Host Center</b><small>Host tools</small></button><button type="button" onclick="show('agency')"><span>👥</span><b>My Hosts</b><small>Host team</small></button><button type="button" onclick="show('agency')"><span>📊</span><b>Dashboard</b><small>Agency overview</small></button></div>class="mdp-details-entry" type="button" onclick="show('profileDetails')"><span class="mdp-entry-icon">👤</span><span><b>My Profile & Services</b><small>Game, room, rewards, agency and more</small></span><strong>›</strong></button>
  <button class="mdp-settings-entry" type="button" onclick="show('settings')"><span>⚙️</span><span><b>Account & Settings</b><small>Security, language, privacy and app settings</small></span><strong>›</strong></button>
  <input id="profilePhotoInput" type="file" accept="image/*" onchange="previewProfilePhoto(this)" hidden>
  <input id="editName" type="hidden"><input id="editUsername" type="hidden"><input id="editBio" type="hidden"><input id="editCountry" type="hidden"><select id="editAvatar" hidden><option>👤</option></select>
@@ -1516,37 +1516,22 @@ async function enterRoom(n,options={}){
 function makeSeat(i){const owner=i===0;const v=seatState[i];const user=window.mrDubaiCurrentUser&&window.mrDubaiCurrentUser();const profile=owner?{name:'MR DUBAI LIVE',memberId:'',photo:profilePhotoData,avatar:document.getElementById('editAvatar')?.value||'👤'}:(v||{});const d=document.createElement('button');d.type='button';d.className='seat'+(owner?' owner-seat':'')+(v?' taken':'')+(v&&v.uid===user?.uid?' mine':'');const label=owner?profile.name:(v?(v.name||'Member'):'Open Seat');const avatar=d.querySelector?.('.avatar');d.innerHTML='<div class="avatar"></div><span></span>'+(owner?'<small>ROOM OWNER</small>':(v?'<small>MEMBER</small>':'<small>TAP TO JOIN</small>'));const pic=d.querySelector('.avatar');if(profile.photo){const im=document.createElement('img');im.src=profile.photo;im.alt='';im.style.cssText='width:100%;height:100%;object-fit:cover;border-radius:50%';pic.appendChild(im)}else pic.textContent=owner? '👑':(v?(v.avatar||'👤'):'＋');const text=d.querySelector('span');text.textContent=label+(profile.memberId?' • ID '+profile.memberId:(v&&v.memberId?' • ID '+v.memberId:''));d.disabled=owner||!!v;d.onclick=()=>{if(!owner&&!v)join(i);else document.getElementById('status').textContent='This seat is already occupied.'};return d}
 function renderSeats(){
  const root=document.getElementById('seats');if(!root)return;
- const roomSize=Number(count);
- const layouts={6:[2,3],10:[2,3,4],12:[2,3,3,3],16:[2,3,4,4,2],25:[2,3,4,4,4,4,3]};
- const rowSizes=layouts[roomSize];
- if(!Number.isInteger(roomSize)||!rowSizes||rowSizes.reduce((a,b)=>a+b,0)!==roomSize-1){root.replaceChildren();const status=document.getElementById('status');if(status)status.textContent='Room layout error. Please reopen this room.';return}
- if(!Array.isArray(seatState)||seatState.length!==roomSize){const previous=Array.isArray(seatState)?seatState:[];seatState=Array.from({length:roomSize},(_,i)=>previous[i]||null)}
- root.replaceChildren();root.className='seats room-seat-grid';
- const set=(el,k,v)=>el.style.setProperty(k,v,'important');
- set(root,'display','grid');set(root,'grid-template-columns','repeat(12,minmax(0,1fr))');set(root,'grid-auto-flow','row');set(root,'grid-auto-rows','minmax(42px,auto)');set(root,'gap',roomSize===25?'7px 3px':'9px 5px');set(root,'width','100%');set(root,'min-width','0');set(root,'overflow','visible');set(root,'align-items','center');set(root,'justify-items','center');set(root,'box-sizing','border-box');
- for(let index=0;index<roomSize;index++){
-  const seat=makeSeat(index);seat.dataset.seatIndex=String(index+1);seat.setAttribute('aria-label',index===0?'Room owner seat':'Seat '+(index+1)+(seatState[index]?' occupied':' available'));seat.title=index===0?'Room owner':'Seat '+(index+1);
-  set(seat,'display','flex');set(seat,'visibility','visible');set(seat,'opacity','1');set(seat,'position','relative');set(seat,'box-sizing','border-box');set(seat,'min-width','0');set(seat,'flex','none');set(seat,'justify-self','center');set(seat,'align-self','center');set(seat,'padding','4px 2px');
-  if(index===0){seat.classList.add('room-owner-grid-seat');set(seat,'grid-column','1 / -1');set(seat,'grid-row','1');set(seat,'width','48px');set(seat,'max-width','48px');set(seat,'height','50px');set(seat,'min-height','50px');set(seat,'border-radius','50%')}
-  else{
-   const member=index-1;let offset=0,row=-1,within=0;
-   for(let r=0;r<rowSizes.length;r++){if(member<offset+rowSizes[r]){row=r;within=member-offset;break}offset+=rowSizes[r]}
-   if(row<0)continue;
-   const inRow=rowSizes[row],span=12/inRow,startColumn=Math.floor((12-inRow*span)/2)+1+within*span;
-   set(seat,'grid-column',startColumn+' / span '+span);set(seat,'grid-row',String(row+2));
-   const side=roomSize===25?'32px':'36px',avatar=roomSize===25?'16px':'18px';
-   set(seat,'width','100%');set(seat,'max-width',side);set(seat,'height',roomSize===25?'34px':'38px');set(seat,'min-height',roomSize===25?'34px':'38px');set(seat,'border-radius','50%');
-   const pic=seat.querySelector('.avatar');if(pic){set(pic,'width',avatar);set(pic,'height',avatar);set(pic,'flex','0 0 '+avatar);set(pic,'font-size',roomSize===25?'14px':'17px')}
-   const name=seat.querySelector('span');if(name){set(name,'font-size',roomSize===25?'6px':'7px');set(name,'line-height','1');set(name,'max-width','100%');set(name,'white-space','nowrap');set(name,'overflow','hidden');set(name,'text-overflow','ellipsis')}
-   const small=seat.querySelector('small');if(small){small.textContent=(seatState[index]?'MEMBER':'SEAT '+String(index+1).padStart(2,'0'));set(small,'font-size','5px')}
-  }
-  root.appendChild(seat);
- }
- const rendered=root.querySelectorAll(':scope > .seat').length,occupied=1+seatState.slice(1).filter(Boolean).length;
- const label=document.getElementById('seatCountLabel');if(label)label.textContent=occupied+' / '+roomSize+' SEATS';
- const status=document.getElementById('status');if(status)status.textContent='Room ready • '+rendered+' of '+roomSize+' seats displayed.';
- const announcement=document.getElementById('roomAnnouncement');if(announcement)announcement.textContent=roomSettings.topic||'Good vibes • Respect everyone • Enjoy together';
- renderAdmin();
+ const n=Number(count);if(![6,10,12,16,25].includes(n)){root.replaceChildren();return}
+ if(!Array.isArray(seatState)||seatState.length!==n){const old=Array.isArray(seatState)?seatState:[];seatState=Array.from({length:n},(_,i)=>old[i]||null)}
+ root.replaceChildren();root.className='seats room-seat-grid mrd-compact-3d-seats';
+ const set=(e,k,v)=>e.style.setProperty(k,v,'important');
+ set(root,'display','grid');set(root,'grid-template-columns','repeat(8,minmax(0,1fr))');set(root,'grid-auto-rows','52px');set(root,'gap',n===25?'3px 1px':'4px 2px');set(root,'width','100%');set(root,'min-width','0');set(root,'overflow','visible');set(root,'align-items','center');set(root,'justify-items','center');set(root,'box-sizing','border-box');set(root,'padding','3px 1px');
+ for(let i=0;i<n;i++){const d=makeSeat(i),owner=i===0;d.dataset.seatIndex=String(i+1);d.setAttribute('aria-label',owner?'Room owner seat':'Seat '+(i+1)+(seatState[i]?' occupied':' available'));
+ set(d,'display','flex');set(d,'visibility','visible');set(d,'opacity','1');set(d,'position','relative');set(d,'box-sizing','border-box');set(d,'min-width','0');set(d,'flex','none');set(d,'justify-self','center');set(d,'align-self','center');set(d,'padding','1px');set(d,'grid-column',owner?'1 / -1':String(((i-1)%8)+1));set(d,'grid-row',owner?'1':String(Math.floor((i-1)/8)+2));
+ const size=n===25?32:36,avatar=n===25?16:18;set(d,'width',owner?'46px':size+'px');set(d,'max-width',owner?'46px':size+'px');set(d,'height',owner?'46px':size+'px');set(d,'min-height',owner?'46px':size+'px');set(d,'border-radius','50%');
+ const pic=d.querySelector('.avatar');if(pic){set(pic,'width',avatar+'px');set(pic,'height',avatar+'px');set(pic,'flex','0 0 '+avatar+'px')}
+ const name=d.querySelector('span');if(name){set(name,'font-size','5px');set(name,'line-height','1');set(name,'max-width','100%');set(name,'white-space','nowrap');set(name,'overflow','hidden');set(name,'text-overflow','ellipsis')}
+ const small=d.querySelector('small');if(small){small.textContent=owner?'HOST':(seatState[i]?'MEMBER':'#'+String(i+1).padStart(2,'0'));set(small,'font-size','5px')}
+ if(owner)d.classList.add('room-owner-grid-seat');root.appendChild(d)}
+ const total=root.querySelectorAll(':scope > .seat').length,occupied=1+seatState.slice(1).filter(Boolean).length;
+ const label=document.getElementById('seatCountLabel');if(label)label.textContent=occupied+' / '+n+' SEATS';
+ const status=document.getElementById('status');if(status)status.textContent='Room ready • '+total+' of '+n+' seats displayed.';
+ const ann=document.getElementById('roomAnnouncement');if(ann)ann.textContent=roomSettings.topic||'Good vibes • Respect everyone • Enjoy together';renderAdmin();
 }
 
 async function join(i){
