@@ -1545,13 +1545,13 @@ function renderSeats(){
  if(!Array.isArray(seatState)||seatState.length!==n){const old=Array.isArray(seatState)?seatState:[];seatState=Array.from({length:n},(_,i)=>old[i]||null)}
  root.replaceChildren();root.className='seats room-seat-grid mrd-compact-3d-seats';
  const set=(e,k,v)=>e.style.setProperty(k,v,'important');
- set(root,'display','grid');set(root,'grid-template-columns','repeat(8,minmax(0,1fr))');set(root,'grid-auto-rows','52px');set(root,'gap',n===25?'3px 1px':'4px 2px');set(root,'width','100%');set(root,'min-width','0');set(root,'overflow','visible');set(root,'align-items','center');set(root,'justify-items','center');set(root,'box-sizing','border-box');set(root,'padding','3px 1px');
+ set(root,'display','grid');set(root,'grid-template-columns','repeat(5,minmax(0,1fr))');set(root,'grid-auto-rows','44px');set(root,'grid-auto-flow','row');set(root,'align-content','start');set(root,'justify-content','stretch');set(root,'gap','5px 3px');set(root,'width','100%');set(root,'min-width','0');set(root,'overflow','visible');set(root,'align-items','center');set(root,'justify-items','center');set(root,'box-sizing','border-box');set(root,'padding','5px 2px');
  for(let i=0;i<n;i++){const d=makeSeat(i),owner=i===0;d.dataset.seatIndex=String(i+1);d.setAttribute('aria-label',owner?'Room owner seat':'Seat '+(i+1)+(seatState[i]?' occupied':' available'));
- set(d,'display','flex');set(d,'visibility','visible');set(d,'opacity','1');set(d,'position','relative');set(d,'box-sizing','border-box');set(d,'min-width','0');set(d,'flex','none');set(d,'justify-self','center');set(d,'align-self','center');set(d,'padding','1px');set(d,'grid-column',owner?'1 / -1':String(((i-1)%8)+1));set(d,'grid-row',owner?'1':String(Math.floor((i-1)/8)+2));
- const size=n===25?32:36,avatar=n===25?16:18;set(d,'width',owner?'46px':size+'px');set(d,'max-width',owner?'46px':size+'px');set(d,'height',owner?'46px':size+'px');set(d,'min-height',owner?'46px':size+'px');set(d,'border-radius','50%');
+ set(d,'display','flex');set(d,'visibility','visible');set(d,'opacity','1');set(d,'position','relative');set(d,'box-sizing','border-box');set(d,'min-width','0');set(d,'flex','none');set(d,'justify-self','center');set(d,'align-self','center');set(d,'padding','1px');set(d,'grid-column',owner?'1 / -1':String(((i-1)%5)+1));set(d,'grid-row',owner?'1':String(Math.floor((i-1)/5)+2));
+ const size=n===25?35:37,avatar=n===25?18:19;set(d,'width',owner?'49px':size+'px');set(d,'max-width',owner?'49px':size+'px');set(d,'height',owner?'49px':size+'px');set(d,'min-height',owner?'49px':size+'px');set(d,'max-height',owner?'49px':size+'px');set(d,'border-radius','50%');
  const pic=d.querySelector('.avatar');if(pic){set(pic,'width',avatar+'px');set(pic,'height',avatar+'px');set(pic,'flex','0 0 '+avatar+'px')}
- const name=d.querySelector('span');if(name){set(name,'font-size','5px');set(name,'line-height','1');set(name,'max-width','100%');set(name,'white-space','nowrap');set(name,'overflow','hidden');set(name,'text-overflow','ellipsis')}
- const small=d.querySelector('small');if(small){small.textContent=owner?'HOST':(seatState[i]?'MEMBER':'#'+String(i+1).padStart(2,'0'));set(small,'font-size','5px')}
+ const name=d.querySelector('span');if(name){set(name,'font-size','6px');set(name,'line-height','1');set(name,'max-width','100%');set(name,'white-space','nowrap');set(name,'overflow','hidden');set(name,'text-overflow','ellipsis')}
+ const small=d.querySelector('small');if(small){small.textContent=owner?'HOST':(seatState[i]?'MEMBER':'#'+String(i+1).padStart(2,'0'));set(small,'font-size','6px')}
  if(owner)d.classList.add('room-owner-grid-seat');root.appendChild(d)}
  const total=root.querySelectorAll(':scope > .seat').length,occupied=1+seatState.slice(1).filter(Boolean).length;
  const label=document.getElementById('seatCountLabel');if(label)label.textContent=occupied+' / '+n+' SEATS';
@@ -1908,3 +1908,45 @@ function sendCustomGift(){const name=(document.getElementById('customGiftName')?
 function agencyAction(action){const labels={hosts:'My Hosts: no live host list is connected yet.',applications:'Host Applications: application review requires agency backend permissions.',attendance:'Host Attendance & Tasks: demo page selected; shared records are not connected.',performance:'Host Performance: live statistics are not connected.',register:'Agency application preview selected. Official registration requires owner verification.',salary:'Salary & Commission: no real salary or payment calculations are active.',rules:'Agency Rules: add the approved MR DUBAI LIVE agency policy before activation.',support:'Agency Support: support ticket submission is not connected.'};const el=document.getElementById('agencyMsg');if(el)el.textContent=labels[action]||'Agency preview selected.';}
 </script>
 </body></html>
+
+
+<style id="mrd-royal-3d-room-correction">
+@media(max-width:900px){
+ body.room-fullscreen #party .stage{
+  background:
+   radial-gradient(ellipse at 50% 13%,rgba(222,190,111,.22),transparent 34%),
+   radial-gradient(ellipse at 50% 88%,rgba(47,93,145,.28),transparent 45%),
+   linear-gradient(145deg,#354c70 0%,#1c2d4b 35%,#101a31 72%,#263b5d 100%)!important;
+  border:1px solid #d9bd79!important;
+  border-radius:22px!important;
+  box-shadow:inset 0 2px 12px #fff2,inset 0 -18px 30px #050a18aa,0 8px 22px #0008!important;
+  position:relative!important;
+  isolation:isolate!important;
+ }
+ body.room-fullscreen #party .stage:before{
+  content:""!important;position:absolute!important;inset:0!important;z-index:-1!important;pointer-events:none!important;border-radius:inherit!important;
+  background:repeating-linear-gradient(135deg,transparent 0 28px,rgba(255,255,255,.018) 29px 30px),radial-gradient(circle at 50% 50%,transparent 40%,rgba(0,0,0,.16) 100%)!important;
+ }
+ body.room-fullscreen #party #seats.room-seat-grid{
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  grid-auto-rows:44px!important;
+  grid-auto-flow:row!important;
+  align-content:start!important;
+  justify-content:stretch!important;
+  gap:5px 3px!important;
+  padding:5px 2px!important;
+  min-height:0!important;
+ }
+ body.room-fullscreen #party #seats.room-seat-grid>.seat{
+  width:35px!important;height:35px!important;min-height:35px!important;max-height:35px!important;
+  background:radial-gradient(circle at 32% 24%,#fff2cf 0%,#e8c875 28%,#9b7134 58%,#293653 100%)!important;
+  border:2px solid #f6d98e!important;
+  box-shadow:inset 0 2px 4px #fff9,0 3px 7px #0009,0 0 0 2px #604821!important;
+ }
+ body.room-fullscreen #party #seats.room-seat-grid>.room-owner-grid-seat{
+  width:49px!important;height:49px!important;min-height:49px!important;max-height:49px!important;
+  background:radial-gradient(circle at 30% 20%,#fff4ce,#e8c56f 38%,#765222 78%,#17233c)!important;
+  box-shadow:inset 0 3px 7px #fff9,0 5px 13px #000b,0 0 0 3px #9e793a!important;
+ }
+}
+</style>
