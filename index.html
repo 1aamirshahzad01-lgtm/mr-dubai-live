@@ -1257,7 +1257,7 @@ body.room-fullscreen #party .stage-foot{margin-top:4px!important;font-size:8px!i
 <div class="room-top"><button id="roomBackBtn" class="roundbtn room-back-button" type="button" onclick="show('home',document.querySelector('[data-nav=party]'))" aria-label="Back to Party Rooms">←</button><div class="room-info"><h2 id="roomtitle">4 Seat Party</h2><small>ROOM ID: <b id="roomIdDisplay">—</b> <button type="button" class="btn2" style="padding:4px 8px;margin-left:5px;font-size:11px" onclick="copyRoomId()">Copy</button> • OWNER: MR DUBAI LIVE</small></div><div class="room-stats"><span class="stat-pill">🟢 <b id="viewerCount">1</b></span><button class="roundbtn" onclick="togglePanel('roomsettings')">⚙</button></div></div>
 <p id="roomAnnouncement" class="muted room-announcement">Good vibes • Respect everyone • Enjoy together</p>
 <span class="tag room-live-tag">● LIVE ROOM</span>
-<div class="stage"><div class="stage-head"><div><b>🎤 Voice Seats</b><small>Tap an empty seat to request a seat</small></div><span class="tag" id="seatCountLabel">0 / 4 SEATS</span></div><div class="seats" id="seats"></div><div class="stage-foot"><span>🔒 Safe community space</span><span>MR DUBAI LIVE</span></div></div>
+<div class="stage"><canvas id="room3dCanvas" aria-hidden="true"></canvas><div class="stage-head"><div><b>🎤 Voice Seats</b><small>Tap an empty seat to request a seat</small></div><span class="tag" id="seatCountLabel">0 / 4 SEATS</span></div><div class="seats" id="seats"></div><div class="stage-foot"><span>🔒 Safe community space</span><span>MR DUBAI LIVE</span></div></div>
 <div class="room-control-dock mrd-poppo-dock">
  <div class="mrd-room-tabs"><button class="active" onclick="setRoomFeedTab('all',this)">All</button><button onclick="setRoomFeedTab('room',this)">Room</button><button onclick="setRoomFeedTab('chat',this)">Chat</button><span id="roomFeedHint">All room notifications</span></div>
  <div class="mrd-action-row mrd-royal-actions">
@@ -1454,6 +1454,7 @@ body.room-fullscreen #party .stage-foot{margin-top:4px!important;font-size:8px!i
 <button data-nav="video" onclick="show('video',this)"><span>▶</span>Video</button>
 </nav>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
@@ -1475,7 +1476,41 @@ function selectRoomLayout(n,button){
  return true;
 }
 
-function show(id,el){document.body.classList.toggle('room-fullscreen',id==='party');['home','inbox','center','settings','profileDetails','partySetup','trending','party','bag','wallet','profile','vip','reward','rank','games','store','medal','invite','agency','help','tasks','video','liveSetup'].forEach(x=>{const section=document.getElementById(x);if(section)section.classList.toggle('hidden',x!==id)});['profilePreferences','chatPreferences','roomsettings','gifts','hostpanel'].forEach(x=>{const panel=document.getElementById(x);if(panel)panel.classList.add('hidden')});document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));const navButton=el||document.querySelector('[data-nav="'+(id==='home'?'party':id)+'"]');if(navButton)navButton.classList.add('active');window.scrollTo({top:0,behavior:'instant'});if(id==='inbox'){loadAgencyGroups()}if(id==='profile'){refreshProfileStats();renderVipLevels()}if(id==='profileDetails'){const n=document.getElementById('profileName'),d=document.getElementById('profileDetailsName');if(n&&d)d.textContent=n.textContent;}if(id==='settings'){refreshSettingsInfo()}if(id==='vip'){renderVipMirror()}if(id==='wallet'){document.getElementById('walletbal').textContent=coins.toLocaleString();walletTab('coins')}}
+
+let room3DRenderer=null,room3DScene=null,room3DCamera=null,room3DStarted=false;
+function initRoom3D(){
+ const stage=document.querySelector('#party .stage'),canvas=document.getElementById('room3dCanvas');
+ if(!stage||!canvas||!window.THREE)return;
+ try{
+  if(!room3DRenderer){
+   room3DScene=new THREE.Scene();room3DScene.background=new THREE.Color(0x11152b);room3DScene.fog=new THREE.Fog(0x11152b,18,42);
+   room3DCamera=new THREE.PerspectiveCamera(42,1,.1,100);room3DCamera.position.set(0,6.2,17);room3DCamera.lookAt(0,3.2,-2);
+   room3DRenderer=new THREE.WebGLRenderer({canvas,alpha:false,antialias:true});room3DRenderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.6));room3DRenderer.shadowMap.enabled=true;room3DRenderer.shadowMap.type=THREE.PCFSoftShadowMap;
+   room3DScene.add(new THREE.HemisphereLight(0xcbdcff,0x20132f,1.55));
+   const goldLight=new THREE.PointLight(0xffc968,2.4,35);goldLight.position.set(0,8,4);room3DScene.add(goldLight);
+   const blueLight=new THREE.PointLight(0x477bdb,1.8,28);blueLight.position.set(-7,4,-3);room3DScene.add(blueLight);
+   const floorMat=new THREE.MeshStandardMaterial({color:0x18243b,metalness:.72,roughness:.3});
+   const floor=new THREE.Mesh(new THREE.PlaneGeometry(34,30),floorMat);floor.rotation.x=-Math.PI/2;floor.position.set(0,-.08,-2);floor.receiveShadow=true;room3DScene.add(floor);
+   const back=new THREE.Mesh(new THREE.BoxGeometry(25,10,.45),new THREE.MeshStandardMaterial({color:0x20213d,metalness:.35,roughness:.62}));back.position.set(0,4.7,-8);back.receiveShadow=true;room3DScene.add(back);
+   const trimMat=new THREE.MeshStandardMaterial({color:0xd6a64c,metalness:.82,roughness:.22});
+   const darkMat=new THREE.MeshStandardMaterial({color:0x302347,metalness:.42,roughness:.42});
+   const columnGeo=new THREE.CylinderGeometry(.18,.27,8.4,20);
+   [-7.5,7.5].forEach(x=>{const col=new THREE.Mesh(columnGeo,trimMat);col.position.set(x,4,-5.5);col.castShadow=true;room3DScene.add(col);const cap=new THREE.Mesh(new THREE.CylinderGeometry(.42,.34,.22,24),darkMat);cap.position.set(x,7.95,-5.5);room3DScene.add(cap);});
+   const arch=new THREE.Mesh(new THREE.TorusGeometry(5.5,.16,14,72,Math.PI),trimMat);arch.position.set(0,4.9,-5.55);room3DScene.add(arch);
+   const innerArch=new THREE.Mesh(new THREE.TorusGeometry(4.9,.055,8,72,Math.PI),new THREE.MeshStandardMaterial({color:0xffe0a0,emissive:0x7a4310,metalness:.6,roughness:.3}));innerArch.position.set(0,4.85,-5.48);room3DScene.add(innerArch);
+   const skylineMat=new THREE.MeshStandardMaterial({color:0x283b61,metalness:.55,roughness:.4});
+   const towers=[[-5.7,2.7,.8,5.4],[-4.5,1.7,.7,3.4],[-3.1,2.1,.8,4.2],[3.2,2.2,.8,4.4],[4.7,1.6,.65,3.2],[5.8,3,.8,6]];
+   towers.forEach(([x,w,d,h],i)=>{const tower=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),skylineMat);tower.position.set(x,h/2+.2,-7.35);tower.castShadow=true;room3DScene.add(tower);const tip=new THREE.Mesh(new THREE.ConeGeometry(.22,.9,8),trimMat);tip.position.set(x,h+.65,-7.35);room3DScene.add(tip);});
+   const floorRing=new THREE.Mesh(new THREE.TorusGeometry(6.6,.045,8,96),trimMat);floorRing.rotation.x=Math.PI/2;floorRing.position.set(0,.02,-1.8);room3DScene.add(floorRing);
+   for(let i=0;i<7;i++){const line=new THREE.Mesh(new THREE.BoxGeometry(18,.018,.025),new THREE.MeshStandardMaterial({color:0x9e783d,metalness:.8,roughness:.3}));line.position.set(0,.015,-7+i*1.7);room3DScene.add(line);}
+   const resize=()=>{const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight);room3DCamera.aspect=w/h;room3DCamera.updateProjectionMatrix();room3DRenderer.setSize(w,h,false);};
+   window.addEventListener('resize',resize);if(window.ResizeObserver){new ResizeObserver(resize).observe(stage);}resize();
+  }
+  if(!room3DStarted){room3DStarted=true;const animate=()=>{requestAnimationFrame(animate);if(room3DRenderer&&room3DScene&&room3DCamera)room3DRenderer.render(room3DScene,room3DCamera);};animate();}
+ }catch(e){console.warn('3D room scene could not start',e);}
+}
+
+function show(id,el){document.body.classList.toggle('room-fullscreen',id==='party');['home','inbox','center','settings','profileDetails','partySetup','trending','party','bag','wallet','profile','vip','reward','rank','games','store','medal','invite','agency','help','tasks','video','liveSetup'].forEach(x=>{const section=document.getElementById(x);if(section)section.classList.toggle('hidden',x!==id)});['profilePreferences','chatPreferences','roomsettings','gifts','hostpanel'].forEach(x=>{const panel=document.getElementById(x);if(panel)panel.classList.add('hidden')});document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));const navButton=el||document.querySelector('[data-nav="'+(id==='home'?'party':id)+'"]');if(navButton)navButton.classList.add('active');window.scrollTo({top:0,behavior:'instant'});if(id==='inbox'){loadAgencyGroups()}if(id==='party'){initRoom3D()}if(id==='profile'){refreshProfileStats();renderVipLevels()}if(id==='profileDetails'){const n=document.getElementById('profileName'),d=document.getElementById('profileDetailsName');if(n&&d)d.textContent=n.textContent;}if(id==='settings'){refreshSettingsInfo()}if(id==='vip'){renderVipMirror()}if(id==='wallet'){document.getElementById('walletbal').textContent=coins.toLocaleString();walletTab('coins')}}
 const defaultRoomSettings={theme:'royal',topic:'',privateRoom:false,approveSeats:true,allowMic:true,allowChat:true,allowGifts:true,roomNotifications:true,showMemberList:true,roomTextChat:true,roomGifts:true,muteNewMembers:false,roomSlowMode:false};
 let roomSettings={...defaultRoomSettings};
 function loadRoomSettings(saved){roomSettings={...defaultRoomSettings,...(saved||{})}}
@@ -1951,7 +1986,7 @@ function setAgencyGroupStatus(message){const el=document.getElementById('agencyG
 async function createAgencyGroup(){
  const name=(document.getElementById('agencyGroupName').value||'').trim();
  const raw=(document.getElementById('agencyGroupMembers').value||'').trim();
- const memberUids=[...new Set(raw.split(/[,;\\s]+/).map(x=>x.trim()).filter(Boolean))];
+ const memberUids=[...new Set(raw.split(/[,;\s]+/).map(x=>x.trim()).filter(Boolean))];
  if(!name){setAgencyGroupStatus('Please enter a group name.');return;}
  try{
   setAgencyGroupStatus('Verifying agency owner and creating group…');
@@ -2083,4 +2118,10 @@ function agencyAction(action){const labels={hosts:'My Hosts: no live host list i
 #party .mrd-action-row button{border-color:#d2a44e88!important;background:linear-gradient(145deg,#392047,#171226)!important;color:#ffe6ae!important}
 @media(max-width:390px){#party #seats.room-seat-grid{grid-auto-rows:46px!important;gap:6px 3px!important}#party #seats.room-seat-grid>.seat{width:38px!important;height:38px!important;min-height:38px!important;max-height:38px!important}}
 
+
+#party .stage{position:relative!important;isolation:isolate;overflow:hidden}
+#party #room3dCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block;opacity:.98}
+#party .stage>*:not(#room3dCanvas){position:relative;z-index:1}
+#party .stage-head,#party .stage-foot{background:linear-gradient(90deg,rgba(13,17,36,.82),rgba(42,28,57,.62));border-radius:12px;padding:8px 10px}
+#party #seats{background:radial-gradient(ellipse at center,rgba(8,13,29,.12),rgba(8,13,29,.34));border-radius:16px;padding:8px 4px}
 </style>
