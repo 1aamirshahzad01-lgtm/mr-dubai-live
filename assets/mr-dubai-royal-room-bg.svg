@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+<defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#10091d"/><stop offset=".52" stop-color="#321348"/><stop offset="1" stop-color="#090b19"/></linearGradient>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff0b4"/><stop offset=".45" stop-color="#d7a84d"/><stop offset="1" stop-color="#765022"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#d99aff" stop-opacity=".65"/><stop offset="1" stop-color="#8c42b9" stop-opacity="0"/></radialGradient>
+ <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#41204f"/><stop offset="1" stop-color="#090b18"/></linearGradient>
+</defs>
+<rect width="1200" height="800" fill="url(#bg)"/>
+<ellipse cx="600" cy="280" rx="540" ry="340" fill="url(#glow)"/>
+<path d="M70 800V270Q70 75 260 75Q450 75 450 270V800M750 800V270Q750 75 940 75Q1130 75 1130 270V800" fill="#170d29" stroke="url(#gold)" stroke-width="12"/>
+<path d="M110 800V285Q110 125 260 125Q410 125 410 285V800M790 800V285Q790 125 940 125Q1090 125 1090 285V800" fill="#241032" stroke="#d6ad5d" stroke-opacity=".65" stroke-width="4"/>
+<g fill="#e9c979" opacity=".8"><circle cx="260" cy="92" r="8"/><circle cx="940" cy="92" r="8"/><path d="M260 105v45m-12-20h24M940 105v45m-12-20h24"/></g>
+<g fill="#d8ad62" opacity=".35"><path d="M0 470h1200v5H0zM0 560h1200v3H0z"/></g>
+<g fill="#080b18" stroke="#c89d55" stroke-width="3" opacity=".95">
+ <path d="M0 510h75v-100h42v100h35v-145h50v145h42v-205h56v205h40v-130h42v130h35v-180h60v180h40v-115h50v115h55v-170h55v170h40v-120h48v120h40v-210h58v210h38v-150h50v150h38v-100h48v100h50v-165h52v165h42v-110h50v110h45v290H0z"/>
+</g>
+<g fill="#f5d58a" opacity=".75"><path d="M105 430h8v18h-8zM215 365h8v18h-8zM285 320h8v18h-8zM390 395h8v18h-8zM535 385h8v18h-8zM650 365h8v18h-8zM810 310h8v18h-8zM965 375h8v18h-8zM1080 420h8v18h-8z"/></g>
+<path d="M0 680Q300 620 600 680T1200 680V800H0Z" fill="url(#floor)" opacity=".95"/>
+<path d="M0 704Q300 644 600 704T1200 704" fill="none" stroke="#d7ad5e" stroke-opacity=".5" stroke-width="3"/>
+<g stroke="url(#gold)" fill="none" stroke-width="5" opacity=".8"><path d="M600 0v95m-60 0h120m-95 18h70l-35 42z"/><path d="M160 0v70m-30 0h60m-48 12h36l-18 28zM1040 0v70m-30 0h60m-48 12h36l-18 28z"/></g>
+<g fill="#ffe9a7"><circle cx="600" cy="170" r="4"/><circle cx="170" cy="210" r="3"/><circle cx="1020" cy="230" r="3"/><circle cx="480" cy="110" r="2"/><circle cx="720" cy="115" r="2"/></g>
+</svg>
