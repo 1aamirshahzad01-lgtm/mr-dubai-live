@@ -134,6 +134,15 @@ service cloud.firestore {
         request.resource.data.createdAt == request.time;
       allow update, delete: if false;
     }
+    match /agencyGroups/{groupId} {
+      allow read: if signedIn() && request.auth.uid in resource.data.memberUids;
+      allow create, update, delete: if false;
+      match /messages/{messageId} {
+        allow read: if signedIn() &&
+          request.auth.uid in get(/databases/$(database)/documents/agencyGroups/$(groupId)).data.memberUids;
+        allow create, update, delete: if false;
+      }
+    }
     match /giftEvents/{eventId} {
       allow read: if signedIn();
       allow write: if false;
