@@ -1197,27 +1197,38 @@ body.room-fullscreen #party .stage-foot{margin-top:4px!important;font-size:8px!i
 <button class="social-person" onclick="openDirectChat('کائنات ایم ڈی')"><span class="social-avatar">🌸</span><span class="person-info"><b>کائنات ایم ڈی</b><small>Open host conversation</small></span><span class="social-badge">HOST</span></button>
 <button class="social-person" onclick="openDirectChat('Dubai Family Host')"><span class="social-avatar">👑</span><span class="person-info"><b>Dubai Family Host</b><small>Community inbox</small></span><span class="social-badge">HOST</span></button>
 </div>
+<div class="card agency-group-card">
+ <div class="section-title"><b>👥 Agency Host Group</b><span class="tag">PRIVATE</span></div>
+ <p class="muted">Agency owner can create a group and add verified hosts by member UID.</p>
+ <label class="muted" for="agencyGroupName">Group name</label>
+ <input id="agencyGroupName" class="login-field" maxlength="40" placeholder="MR Dubai Hosts">
+ <label class="muted" for="agencyGroupMembers">Host Member IDs (UIDs, comma separated)</label>
+ <textarea id="agencyGroupMembers" class="login-field" rows="2" maxlength="1200" placeholder="Paste host account UIDs"></textarea>
+ <button class="btn" style="width:100%" onclick="createAgencyGroup()">Create Group & Add Hosts</button>
+ <p id="agencyGroupStatus" class="muted" aria-live="polite">Agency owner access is verified by the secure server.</p>
+ <div id="agencyGroupList" class="social-list"><div class="empty-note">Your agency groups will appear here after secure setup.</div></div>
+ <div id="agencyGroupChat" class="hidden">
+  <div class="adminrow"><b id="agencyGroupChatTitle">Agency Group</b><button class="btn2" onclick="closeAgencyGroup()">Back</button></div>
+  <div id="agencyGroupLog" class="inbox-chat" aria-live="polite"></div>
+  <div class="sendrow"><input id="agencyGroupMessage" maxlength="500" placeholder="Message your hosts..." onkeydown="if(event.key==='Enter')sendAgencyGroupMessage()"><button class="btn" onclick="sendAgencyGroupMessage()">Send</button></div>
+ </div>
+</div>
 <div id="directChatPanel" class="card hidden"><div style="display:flex;justify-content:space-between;align-items:center"><b class="gold" id="directChatTitle">Chat</b><button class="btn2" onclick="closeDirectChat()">Back</button></div><div id="directChatLog" class="inbox-chat" aria-live="polite"></div><div class="sendrow"><input id="directMessage" maxlength="500" placeholder="Write a message..." onkeydown="if(event.key==='Enter')sendDirectMessage()"><button class="btn" onclick="sendDirectMessage()">Send</button></div><p class="muted">This version displays a local chat preview; online delivery needs secure messaging services.</p></div>
 </section>
 <section id="center" class="hidden">
 <h1>＋ Community Center</h1><p class="muted">Select a community video and preview it before posting.</p>
-<div class="center-upload"><b class="gold">Upload a video</b><input class="login-field" id="centerVideoFile" type="file" accept="video/*" onchange="previewCenterVideo(this)"><video id="centerVideoPreview" class="upload-preview hidden" controls playsinline></video><textarea class="login-field" id="centerVideoCaption" maxlength="180" rows="3" placeholder="Write a caption..."></textarea><button class="btn" style="width:100%" onclick="publishCenterPreview()">Preview Post</button><p id="centerUploadStatus" class="muted" aria-live="polite"></p></div>
-<div class="section-title"><b>Community Feed</b><span class="tag">LATEST</span></div><div id="centerFeed"><div class="empty-note">Your community posts will appear here.</div></div>
-<p class="muted">Online video publishing requires Firebase Storage and secure upload rules; selecting a file here does not upload it.</p>
+<div class="center-upload"><b class="gold">Upload a video</b><input class="login-field" id="centerVideoFile" type="file" accept="video/*" onchange="previewCenterVideo(this)"><video id="centerVideoPreview" class="upload-preview hidden" controls playsinline></video><textarea class="login-field" id="centerVideoCaption" maxlength="180" rows="3" placeholder="Write a caption..."></textarea><button class="btn" style="width:100%" onclick="publishCenterPreview()">Save Preview</button><p id="centerUploadStatus" class="muted" aria-live="polite"></p></div>
+<p class="muted">Choose a video, preview it, and add a caption. Online publishing will activate after secure Firebase Storage upload is deployed.</p>
 </section>
 <section id="video" class="hidden">
- <div class="section-title"><b>Video Live</b><span class="tag">MR DUBAI LIVE</span></div>
+ <div class="section-title"><b>🔴 Live</b><span class="tag">MR DUBAI LIVE</span></div>
  <div class="card" style="background:linear-gradient(145deg,#263e62,#101a30);border:1px solid #d9bd7988;padding:18px">
-  <div style="display:flex;align-items:center;gap:12px"><div style="font-size:34px">🔴</div><div><b style="font-size:18px;color:#ffe1a0">Go Live</b><div class="muted">Start a video or audio broadcast</div></div></div>
+  <div style="display:flex;align-items:center;gap:12px"><div style="font-size:34px">🔴</div><div><b style="font-size:18px;color:#ffe1a0">Go Live</b><div class="muted">Live broadcasts only</div></div></div>
   <button class="btn" style="width:100%;margin-top:15px" onclick="show('liveSetup',this)">＋ Create Live Room</button>
-  <div class="muted" style="font-size:11px;margin-top:9px">Live streaming activation requires a secure streaming service and server setup.</div>
+  <div class="muted" style="font-size:11px;margin-top:9px">Live will activate only after secure streaming, age checks, and moderation are configured.</div>
  </div>
  <div class="section-title" style="margin-top:18px"><b>Live Hosts</b><span class="tag">LIVE</span></div>
- <div class="card"><div class="empty-note">Live hosts will appear here when broadcasting is connected.</div></div>
- <div class="section-title" style="margin-top:18px"><b>Video Feed</b><span class="tag">VIDEOS</span></div>
- <div class="card"><div class="empty-note">Community videos will appear here.</div><button class="btn" style="width:100%;margin-top:12px" onclick="show('center',document.querySelector('[data-nav=center]'))">＋ Upload a video in Center</button></div>
- <div class="section-title" style="margin-top:18px"><b>My Videos</b></div>
- <div class="card"><div class="empty-note">Your published videos will appear here.</div></div>
+ <div class="card"><div class="empty-note">No live broadcasts are connected yet.</div></div>
 </section>
 <section id="liveSetup" class="hidden">
  <div class="room-top"><button class="roundbtn" onclick="show('video',document.querySelector('[data-nav=video]'))">‹</button><div class="room-info"><h2>Create Live Room</h2><small>MR DUBAI LIVE • Video & Audio</small></div></div>
@@ -1370,7 +1381,7 @@ body.room-fullscreen #party .stage-foot{margin-top:4px!important;font-size:8px!i
   <button onclick="show('partySetup')"><span>🎙️</span><b>My Room</b></button>
   <button onclick="show('tasks')"><span>📋</span><b>Room Tasks</b></button>
  </div>
- <button <div class="mdp-section-title mrd-agency-title"><b>Agency Center</b><small>MR DUBAI LIVE • Host tools</small></div><div class="mrd-agency-shortcuts"><button type="button" onclick="show('agency')"><span>🏢</span><b>My Agency</b><small>Agency home</small></button><button type="button" onclick="show('agency')"><span>🎙️</span><b>Host Center</b><small>Host tools</small></button><button type="button" onclick="show('agency')"><span>👥</span><b>My Hosts</b><small>Host team</small></button><button type="button" onclick="show('agency')"><span>📊</span><b>Dashboard</b><small>Agency overview</small></button></div>class="mdp-details-entry" type="button" onclick="show('profileDetails')"><span class="mdp-entry-icon">👤</span><span><b>My Profile & Services</b><small>Game, room, rewards, agency and more</small></span><strong>›</strong></button>
+ <div class="mdp-section-title mrd-agency-title"><b>Agency Center</b><small>MR DUBAI LIVE • Host tools</small></div><div class="mrd-agency-shortcuts"><button type="button" onclick="show('agency')"><span>🏢</span><b>My Agency</b><small>Agency home</small></button><button type="button" onclick="show('agency')"><span>🎙️</span><b>Host Center</b><small>Host tools</small></button><button type="button" onclick="show('agency')"><span>👥</span><b>My Hosts</b><small>Host team</small></button><button type="button" onclick="show('agency')"><span>📊</span><b>Dashboard</b><small>Agency overview</small></button></div><button class="mdp-details-entry" type="button" onclick="show('profileDetails')"><span class="mdp-entry-icon">👤</span><span><b>My Profile & Services</b><small>Game, room, rewards, agency and more</small></span><strong>›</strong></button>
  <button class="mdp-settings-entry" type="button" onclick="show('settings')"><span>⚙️</span><span><b>Account & Settings</b><small>Security, language, privacy and app settings</small></span><strong>›</strong></button>
  <input id="profilePhotoInput" type="file" accept="image/*" onchange="previewProfilePhoto(this)" hidden>
  <input id="editName" type="hidden"><input id="editUsername" type="hidden"><input id="editBio" type="hidden"><input id="editCountry" type="hidden"><select id="editAvatar" hidden><option>👤</option></select>
@@ -1446,6 +1457,7 @@ body.room-fullscreen #party .stage-foot{margin-top:4px!important;font-size:8px!i
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-functions-compat.js"></script>
 <script>
 let count=4,joined=false,muted=true,coins=1000,seatState=[],roomsVisited=0,giftsSent=0,activeRoomId='mr-dubai-family',roomChatUnsubscribe=null,roomSeatsUnsubscribe=null,profilePhotoData='',profilePhotoPending='';
 let selectedRoomLayout=6;
@@ -1463,7 +1475,7 @@ function selectRoomLayout(n,button){
  return true;
 }
 
-function show(id,el){document.body.classList.toggle('room-fullscreen',id==='party');['home','inbox','center','settings','profileDetails','partySetup','trending','party','bag','wallet','profile','vip','reward','rank','games','store','medal','invite','agency','help','tasks','video','liveSetup'].forEach(x=>{const section=document.getElementById(x);if(section)section.classList.toggle('hidden',x!==id)});['profilePreferences','chatPreferences','roomsettings','gifts','hostpanel'].forEach(x=>{const panel=document.getElementById(x);if(panel)panel.classList.add('hidden')});document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));const navButton=el||document.querySelector('[data-nav="'+(id==='home'?'party':id)+'"]');if(navButton)navButton.classList.add('active');window.scrollTo({top:0,behavior:'instant'});if(id==='profile'){refreshProfileStats();renderVipLevels()}if(id==='profileDetails'){const n=document.getElementById('profileName'),d=document.getElementById('profileDetailsName');if(n&&d)d.textContent=n.textContent;}if(id==='settings'){refreshSettingsInfo()}if(id==='vip'){renderVipMirror()}if(id==='wallet'){document.getElementById('walletbal').textContent=coins.toLocaleString();walletTab('coins')}}
+function show(id,el){document.body.classList.toggle('room-fullscreen',id==='party');['home','inbox','center','settings','profileDetails','partySetup','trending','party','bag','wallet','profile','vip','reward','rank','games','store','medal','invite','agency','help','tasks','video','liveSetup'].forEach(x=>{const section=document.getElementById(x);if(section)section.classList.toggle('hidden',x!==id)});['profilePreferences','chatPreferences','roomsettings','gifts','hostpanel'].forEach(x=>{const panel=document.getElementById(x);if(panel)panel.classList.add('hidden')});document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));const navButton=el||document.querySelector('[data-nav="'+(id==='home'?'party':id)+'"]');if(navButton)navButton.classList.add('active');window.scrollTo({top:0,behavior:'instant'});if(id==='inbox'){loadAgencyGroups()}if(id==='profile'){refreshProfileStats();renderVipLevels()}if(id==='profileDetails'){const n=document.getElementById('profileName'),d=document.getElementById('profileDetailsName');if(n&&d)d.textContent=n.textContent;}if(id==='settings'){refreshSettingsInfo()}if(id==='vip'){renderVipMirror()}if(id==='wallet'){document.getElementById('walletbal').textContent=coins.toLocaleString();walletTab('coins')}}
 const defaultRoomSettings={theme:'royal',topic:'',privateRoom:false,approveSeats:true,allowMic:true,allowChat:true,allowGifts:true,roomNotifications:true,showMemberList:true,roomTextChat:true,roomGifts:true,muteNewMembers:false,roomSlowMode:false};
 let roomSettings={...defaultRoomSettings};
 function loadRoomSettings(saved){roomSettings={...defaultRoomSettings,...(saved||{})}}
@@ -1932,6 +1944,55 @@ function setRoomFeedTab(tab,button){
 <script>
 function giftTab(which,button){['giftPopular','giftLucky','giftCustom'].forEach(id=>{const el=document.getElementById(id);if(el)el.classList.toggle('hidden',id!==({popular:'giftPopular',lucky:'giftLucky',custom:'giftCustom'}[which]));});document.querySelectorAll('.gift-tabs button').forEach(b=>b.classList.toggle('active',b===button));}
 function sendCustomGift(){const name=(document.getElementById('customGiftName')?.value||'').trim();const emoji=(document.getElementById('customGiftEmoji')?.value||'🎁').trim()||'🎁';const cost=Number(document.getElementById('customGiftCost')?.value||0);const msg=document.getElementById('giftCentreMessage');if(!name||!Number.isInteger(cost)||cost<1||cost>10000){if(msg)msg.textContent='Enter a gift name and a demo cost from 1 to 10,000.';return;}sendGift(name,cost,emoji);}
+
+let agencyGroupsUnsubscribe=null, agencyGroupMessagesUnsubscribe=null, activeAgencyGroupId='';
+function agencyFunctions(){if(!firebase.functions)throw new Error('Secure group service is not available.');return firebase.app().functions('asia-southeast1');}
+function setAgencyGroupStatus(message){const el=document.getElementById('agencyGroupStatus');if(el)el.textContent=message;}
+async function createAgencyGroup(){
+ const name=(document.getElementById('agencyGroupName').value||'').trim();
+ const raw=(document.getElementById('agencyGroupMembers').value||'').trim();
+ const memberUids=[...new Set(raw.split(/[,
+;]+/).map(x=>x.trim()).filter(Boolean))];
+ if(!name){setAgencyGroupStatus('Please enter a group name.');return;}
+ try{
+  setAgencyGroupStatus('Verifying agency owner and creating group…');
+  const create=agencyFunctions().httpsCallable('createAgencyGroup');
+  const result=await create({name});
+  const groupId=result.data.groupId;
+  for(const uid of memberUids){await agencyFunctions().httpsCallable('addAgencyGroupMember')({groupId,memberUid:uid});}
+  document.getElementById('agencyGroupName').value='';
+  document.getElementById('agencyGroupMembers').value='';
+  setAgencyGroupStatus('Group created. Hosts were added securely.');
+  await loadAgencyGroups();
+ }catch(e){setAgencyGroupStatus(e.message||'Could not create group. Confirm agency owner access and deployed backend.');}
+}
+async function loadAgencyGroups(){
+ const user=window.mrDubaiCurrentUser&&window.mrDubaiCurrentUser();const root=document.getElementById('agencyGroupList');if(!root)return;
+ if(!user){root.textContent='Sign in to view agency groups.';return;}
+ if(agencyGroupsUnsubscribe)agencyGroupsUnsubscribe();
+ try{
+  agencyGroupsUnsubscribe=firebase.firestore().collection('agencyGroups').where('memberUids','array-contains',user.uid).onSnapshot(snap=>{
+   root.replaceChildren();
+   if(snap.empty){root.innerHTML='<div class="empty-note">No agency groups yet.</div>';return;}
+   snap.forEach(doc=>{const d=doc.data()||{};const b=document.createElement('button');b.className='social-person';const icon=document.createElement('span');icon.className='social-avatar';icon.textContent='👥';const info=document.createElement('span');info.className='person-info';const title=document.createElement('b');title.textContent=d.name||'Agency Group';const small=document.createElement('small');small.textContent='Private host group';info.append(title,small);b.append(icon,info);b.onclick=()=>openAgencyGroup(doc.id,d.name||'Agency Group');root.appendChild(b);});
+  },e=>setAgencyGroupStatus(e.message||'Could not load groups.'));
+ }catch(e){setAgencyGroupStatus(e.message||'Agency group service is not ready.');}
+}
+function openAgencyGroup(groupId,name){
+ activeAgencyGroupId=groupId;document.getElementById('agencyGroupChatTitle').textContent=name;document.getElementById('agencyGroupChat').classList.remove('hidden');
+ if(agencyGroupMessagesUnsubscribe)agencyGroupMessagesUnsubscribe();
+ const log=document.getElementById('agencyGroupLog');log.replaceChildren();
+ agencyGroupMessagesUnsubscribe=firebase.firestore().collection('agencyGroups').doc(groupId).collection('messages').orderBy('createdAt','asc').limitToLast(100).onSnapshot(snap=>{
+  log.replaceChildren();snap.forEach(doc=>{const d=doc.data()||{};const bubble=document.createElement('div');bubble.className='bubble'+(d.uid===(window.mrDubaiCurrentUser()||{}).uid?' mine':'');bubble.textContent=(d.senderName||'Host')+': '+(d.text||'');log.appendChild(bubble);});log.scrollTop=log.scrollHeight;
+ },e=>setAgencyGroupStatus(e.message||'Unable to load group messages.'));
+}
+function closeAgencyGroup(){if(agencyGroupMessagesUnsubscribe)agencyGroupMessagesUnsubscribe();agencyGroupMessagesUnsubscribe=null;activeAgencyGroupId='';document.getElementById('agencyGroupChat').classList.add('hidden');}
+async function sendAgencyGroupMessage(){
+ const input=document.getElementById('agencyGroupMessage');const textValue=(input.value||'').trim();if(!activeAgencyGroupId||!textValue)return;
+ try{await agencyFunctions().httpsCallable('sendAgencyGroupMessage')({groupId:activeAgencyGroupId,text:textValue});input.value='';}
+ catch(e){setAgencyGroupStatus(e.message||'Message could not be sent.');}
+}
+
 function agencyAction(action){const labels={hosts:'My Hosts: no live host list is connected yet.',applications:'Host Applications: application review requires agency backend permissions.',attendance:'Host Attendance & Tasks: demo page selected; shared records are not connected.',performance:'Host Performance: live statistics are not connected.',register:'Agency application preview selected. Official registration requires owner verification.',salary:'Salary & Commission: no real salary or payment calculations are active.',rules:'Agency Rules: add the approved MR DUBAI LIVE agency policy before activation.',support:'Agency Support: support ticket submission is not connected.'};const el=document.getElementById('agencyMsg');if(el)el.textContent=labels[action]||'Agency preview selected.';}
 </script>
 </body></html>
