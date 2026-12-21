@@ -1951,8 +1951,7 @@ function setAgencyGroupStatus(message){const el=document.getElementById('agencyG
 async function createAgencyGroup(){
  const name=(document.getElementById('agencyGroupName').value||'').trim();
  const raw=(document.getElementById('agencyGroupMembers').value||'').trim();
- const memberUids=[...new Set(raw.split(/[,
-;]+/).map(x=>x.trim()).filter(Boolean))];
+ const memberUids=[...new Set(raw.split(/[,;\\s]+/).map(x=>x.trim()).filter(Boolean))];
  if(!name){setAgencyGroupStatus('Please enter a group name.');return;}
  try{
   setAgencyGroupStatus('Verifying agency owner and creating group…');
