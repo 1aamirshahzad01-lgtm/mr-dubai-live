@@ -1548,11 +1548,11 @@ function renderSeats(){
  set(root,'display','grid');set(root,'grid-template-columns','repeat(5,minmax(0,1fr))');set(root,'grid-auto-rows','49px');set(root,'grid-auto-flow','row');set(root,'align-content','start');set(root,'justify-content','stretch');set(root,'gap','7px 5px');set(root,'width','100%');set(root,'min-width','0');set(root,'overflow','visible');set(root,'align-items','center');set(root,'justify-items','center');set(root,'box-sizing','border-box');set(root,'padding','5px 2px');
  for(let i=0;i<n;i++){const d=makeSeat(i),owner=i===0;d.dataset.seatIndex=String(i+1);d.setAttribute('aria-label',owner?'Room owner seat':'Seat '+(i+1)+(seatState[i]?' occupied':' available'));
  set(d,'display','flex');set(d,'visibility','visible');set(d,'opacity','1');set(d,'position','relative');set(d,'box-sizing','border-box');set(d,'min-width','0');set(d,'flex','none');set(d,'justify-self','center');set(d,'align-self','center');set(d,'padding','1px');set(d,'grid-column',owner?'1 / -1':String(((i-1)%5)+1));set(d,'grid-row',owner?'1':String(Math.floor((i-1)/5)+2));
- const size=n===25?41:43,avatar=n===25?22:23;set(d,'width',owner?'58px':size+'px');set(d,'max-width',owner?'58px':size+'px');set(d,'height',owner?'58px':size+'px');set(d,'min-height',owner?'58px':size+'px');set(d,'max-height',owner?'58px':size+'px');set(d,'border-radius','50%');
+ const size=n===25?41:43,avatar=n===25?22:23;set(d,'width',owner?'58px':size+'px');set(d,'max-width',owner?'58px':size+'px');set(d,'height',owner?'58px':size+'px');set(d,'min-height',owner?'58px':size+'px');set(d,'max-height',owner?'58px':size+'px');set(d,'border-radius','50%');set(d,'border','1px solid #f7d98a');set(d,'background','radial-gradient(circle at 34% 18%,#fff7d9 0%,#f0c76d 15%,#8c4ba1 47%,#21102f 100%)');set(d,'color','#fff6d9');set(d,'box-shadow','inset 0 3px 6px #fff9d988,inset 0 -5px 8px #090513cc,0 0 0 3px #f5ce7133,0 5px 12px #000b,0 0 15px #c47bff88');
  const pic=d.querySelector('.avatar');if(pic){const av=owner?29:avatar;set(pic,'width',av+'px');set(pic,'height',av+'px');set(pic,'flex','0 0 '+av+'px')}
  const name=d.querySelector('span');if(name){set(name,'font-size','6px');set(name,'line-height','1');set(name,'max-width','100%');set(name,'white-space','nowrap');set(name,'overflow','hidden');set(name,'text-overflow','ellipsis')}
  const small=d.querySelector('small');if(small){small.textContent=owner?'HOST':(seatState[i]?'MEMBER':'#'+String(i+1).padStart(2,'0'));set(small,'font-size','6px')}
- if(owner)d.classList.add('room-owner-grid-seat');root.appendChild(d)}
+ if(owner){d.classList.add('room-owner-grid-seat');set(d,'border','2px solid #ffe7a4');set(d,'background','radial-gradient(circle at 34% 18%,#fff9dc 0%,#f1c86e 24%,#a45bb0 62%,#24102e 100%)');set(d,'box-shadow','inset 0 3px 7px #fff9dc,0 0 0 4px #f4cf7838,0 0 23px #f4c25dcc,0 8px 16px #000c')}root.appendChild(d)}
  const total=root.querySelectorAll(':scope > .seat').length,occupied=1+seatState.slice(1).filter(Boolean).length;
  const label=document.getElementById('seatCountLabel');if(label)label.textContent=occupied+' / '+n+' SEATS';
  const status=document.getElementById('status');if(status)status.textContent='Room ready • '+total+' of '+n+' seats displayed.';
@@ -1975,5 +1975,25 @@ function agencyAction(action){const labels={hosts:'My Hosts: no live host list i
 #party .mrd-action-row button{border-color:#d2a44e88!important;background:linear-gradient(145deg,#392047,#171226)!important;color:#ffe6ae!important}
 #party .mrd-action-row button span{filter:drop-shadow(0 2px 3px #0008)}
 @media(max-width:390px){#party #seats.room-seat-grid{grid-auto-rows:46px!important;gap:6px 3px!important}#party #seats.room-seat-grid>.seat{width:38px!important;max-width:38px!important;height:38px!important;min-height:38px!important;max-height:38px!important}}
+
+
+/* Actual Party Room royal stage skin — targets the live markup */
+#party .stage{position:relative!important;isolation:isolate;overflow:hidden!important;border:1px solid #e4bd68!important;border-radius:23px!important;padding:12px 9px 11px!important;background:radial-gradient(ellipse at 50% 0%,#9e55c966,transparent 48%),linear-gradient(180deg,#29123b 0%,#170f2a 48%,#090b18 100%)!important;box-shadow:inset 0 0 40px #b35bd333,0 12px 30px #000b!important}
+#party .stage:before{content:"";position:absolute;z-index:-1;inset:0;opacity:.58;pointer-events:none;background:linear-gradient(180deg,#12091b22 0%,#0b0919aa 80%),radial-gradient(ellipse at 50% 23%,#e4b9ff55,transparent 35%),repeating-linear-gradient(90deg,transparent 0 8%,#e8c56a12 8.2% 8.5%,transparent 8.8% 17%); }
+#party .stage:after{content:"DUBAI  •  ROYAL NIGHT";display:block;text-align:center;color:#f7d98b;font-size:9px;letter-spacing:3px;text-shadow:0 0 10px #dca9ff;margin:7px 0 2px;opacity:.85}
+#party .stage-head{position:relative;z-index:1;margin-bottom:12px!important}
+#party .stage-head b{color:#ffe4a0!important;text-shadow:0 1px 12px #f3c36d88}
+#party .stage-head small{color:#dfc9f0!important}
+#party .stage-foot{position:relative;z-index:1;color:#f1d99c!important;border-color:#e3bd6755!important}
+#party #seats.room-seat-grid{position:relative!important;z-index:1!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-auto-rows:49px!important;gap:7px 5px!important;padding:8px 2px!important}
+#party #seats.room-seat-grid>.seat{width:41px!important;height:41px!important;min-height:41px!important;max-height:41px!important;border-radius:50%!important}
+#party #seats.room-seat-grid>.room-owner-grid-seat{width:58px!important;height:58px!important;min-height:58px!important;max-height:58px!important}
+#party #seats .avatar{border:1px solid #fff0bd!important;box-shadow:0 2px 7px #0009!important}
+#party #seats .seat span{font-size:6px!important;line-height:1!important;color:#fff8e8!important;text-shadow:0 1px 2px #000!important}
+#party #seats .seat small{font-size:6px!important;color:#ffe2a0!important}
+#party .room-control-dock{border:1px solid #d7ad5e88!important;border-radius:18px!important;background:linear-gradient(145deg,#241131f5,#0b1020f7)!important;box-shadow:0 8px 25px #0009,inset 0 1px #fff2!important}
+#party .mrd-room-tabs button.active{background:linear-gradient(135deg,#ffe5a1,#c68a36)!important;color:#21132a!important}
+#party .mrd-action-row button{border-color:#d2a44e88!important;background:linear-gradient(145deg,#392047,#171226)!important;color:#ffe6ae!important}
+@media(max-width:390px){#party #seats.room-seat-grid{grid-auto-rows:46px!important;gap:6px 3px!important}#party #seats.room-seat-grid>.seat{width:38px!important;height:38px!important;min-height:38px!important;max-height:38px!important}}
 
 </style>
