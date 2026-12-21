@@ -757,6 +757,33 @@ body.room-fullscreen #party .room-bottom-menu button span{filter:drop-shadow(0 2
 #agency .profile-menu{width:100%;display:flex;justify-content:space-between;align-items:center;padding:13px 4px;border:0;border-bottom:1px solid #8296bd33;background:transparent;color:#f2f4fb;text-align:left;font-weight:700}
 #agency .profile-menu:last-of-type{border-bottom:0}
 @media(max-width:360px){.mrd-profile-page .mrd-services{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:13px 4px!important}}
+
+/* MR DUBAI LIVE — final cache-busted royal room override */
+#party .stage{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  border:2px solid #f1cf79!important;border-radius:24px!important;
+  background-color:#130b20!important;
+  background-image:linear-gradient(180deg,rgba(15,7,26,.10),rgba(7,8,20,.48)),url('/mr-dubai-live/assets/mr-dubai-royal-room-bg.svg?v=3')!important;
+  background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;
+  box-shadow:inset 0 0 35px #e3b95a44,0 12px 32px #000c!important;
+}
+#party .stage:before{content:"";position:absolute!important;inset:0!important;z-index:0!important;pointer-events:none!important;background:radial-gradient(ellipse at 50% 12%,#f3d38a33,transparent 48%),linear-gradient(180deg,transparent 38%,#08081788 100%)!important}
+#party .stage-head,#party #seats,#party .stage-foot{position:relative!important;z-index:1!important}
+#party .stage-head b{color:#ffe9ad!important;text-shadow:0 0 12px #e6bd68!important}
+#party .stage-head small,#party .stage-foot{color:#f3dfb3!important}
+#party #seats.room-seat-grid{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;justify-items:center!important;align-items:center!important;gap:12px 5px!important;padding:12px 4px!important}
+#party #seats.room-seat-grid>.seat{
+ width:46px!important;height:46px!important;min-height:46px!important;max-height:46px!important;
+ border:2px solid #f5d88c!important;border-radius:50%!important;
+ background:radial-gradient(circle at 32% 22%,#fff8d8 0%,#e9bf70 16%,#a56ac0 43%,#28113e 78%,#100b20 100%)!important;
+ color:#fff7df!important;box-shadow:inset 0 3px 7px #fff9d988,inset 0 -7px 10px #080511dd,0 0 0 3px #e8bd6433,0 8px 15px #000c,0 0 14px #c58aff77!important;
+}
+#party #seats.room-seat-grid>.room-owner-grid-seat{width:62px!important;height:62px!important;min-height:62px!important;max-height:62px!important;border:2px solid #fff0b7!important;background:radial-gradient(circle at 30% 18%,#fffde4,#f4cb70 24%,#a35aa9 63%,#21102f)!important;box-shadow:inset 0 4px 9px #fff9dc,0 0 0 4px #f4d17c55,0 0 25px #f1c36b!important}
+#party #seats.room-seat-grid>.seat .avatar{width:25px!important;height:25px!important;flex:0 0 25px!important;border:1px solid #fff1c6!important;box-shadow:0 3px 7px #0009!important}
+#party #seats.room-seat-grid>.seat span{font-size:7px!important;line-height:1!important;color:#fff9e9!important;text-shadow:0 1px 3px #000!important}
+#party .room-control-dock{border:1px solid #e8c16c!important;background:linear-gradient(145deg,#32183e,#111326)!important;box-shadow:0 9px 26px #000b,inset 0 1px #fff3!important}
+@media(max-width:390px){#party #seats.room-seat-grid{gap:9px 3px!important}#party #seats.room-seat-grid>.seat{width:40px!important;height:40px!important;min-height:40px!important;max-height:40px!important}}
+
 </style><style>main > p.note{display:none!important}</style>
 <style>
 /* Requested mobile navigation and profile visibility fixes */
