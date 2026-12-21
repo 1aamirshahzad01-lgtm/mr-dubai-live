@@ -171,3 +171,75 @@ exports.updateMyProfile = onCall(async (request) => {
 // Coin credits, purchases, VIP upgrades and withdrawals are intentionally
 // not exposed as client-callable operations. They require verified payment,
 // fraud controls, compliance review and server-side admin approval.
+
+
+function requireAgencyOwner(request) {
+  const uid = requireUser(request);
+  const agencyId = cleanText(request.auth.token.agencyId, 80);
+  if (request.auth.token.agencyOwner !== true || !agencyId) {
+    throw new HttpsError("permission-denied", "Only a verified agency owner can manage agency groups.");
+  }
+  return { uid, agencyId };
+}
+
+exports.createAgencyGroup = onCall(async (request) => {
+  const { uid, agencyId } = requireAgencyOwner(request);
+  const name = cleanText(request.data?.name, 40);
+  if (name.length < 2) throw new HttpsError("invalid-argument", "Group name must be 2–40 characters.");
+  const ref = db.collection("agencyGroups").doc();
+  await ref.create({
+    name,
+    agencyId,
+    ownerUid: uid,
+    memberUids: [uid],
+    createdAt: FieldValue.serverTimestamp(),
+    updatedAt: FieldValue.serverTimestamp()
+  });
+  return { groupId: ref.id };
+});
+
+exports.addAgencyGroupMember = onCall(async (request) => {
+  const { uid, agencyId } = requireAgencyOwner(request);
+  const groupId = cleanText(request.data?.groupId, 100);
+  const memberUid = cleanText(request.data?.memberUid, 128);
+  if (!groupId || !memberUid || memberUid === uid) {
+    throw new HttpsError("invalid-argument", "A valid host account UID is required.");
+  }
+  const groupRef = db.collection("agencyGroups").doc(groupId);
+  const userRef = db.collection("users").doc(memberUid);
+  await db.runTransaction(async (tx) => {
+    const [groupSnap, userSnap] = await Promise.all([tx.get(groupRef), tx.get(userRef)]);
+    if (!groupSnap.exists || groupSnap.data().ownerUid !== uid || groupSnap.data().agencyId !== agencyId) {
+      throw new HttpsError("permission-denied", "You cannot manage this agency group.");
+    }
+    if (!userSnap.exists || userSnap.data().agencyId !== agencyId || userSnap.data().agencyStatus !== "active") {
+      throw new HttpsError("failed-precondition", "This account is not an active host in your agency.");
+    }
+    const members = groupSnap.data().memberUids || [];
+    if (members.length >= 200) throw new HttpsError("resource-exhausted", "This group has reached its member limit.");
+    tx.update(groupRef, { memberUids: FieldValue.arrayUnion(memberUid), updatedAt: FieldValue.serverTimestamp() });
+  });
+  return { success: true };
+});
+
+exports.sendAgencyGroupMessage = onCall(async (request) => {
+  const uid = requireUser(request);
+  const groupId = cleanText(request.data?.groupId, 100);
+  const message = cleanText(request.data?.text, 500);
+  if (!groupId || !message) throw new HttpsError("invalid-argument", "Enter a message up to 500 characters.");
+  const groupRef = db.collection("agencyGroups").doc(groupId);
+  const userRef = db.collection("users").doc(uid);
+  const [groupSnap, userSnap] = await Promise.all([groupRef.get(), userRef.get()]);
+  if (!groupSnap.exists || !(groupSnap.data().memberUids || []).includes(uid)) {
+    throw new HttpsError("permission-denied", "You are not a member of this group.");
+  }
+  const senderName = cleanText(userSnap.exists ? userSnap.data().displayName : "", 30) || "Agency Host";
+  await groupRef.collection("messages").add({
+    uid,
+    senderName,
+    text: message,
+    createdAt: FieldValue.serverTimestamp()
+  });
+  await groupRef.set({ updatedAt: FieldValue.serverTimestamp() }, { merge: true });
+  return { success: true };
+});
