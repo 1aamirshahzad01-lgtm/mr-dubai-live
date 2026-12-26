@@ -1483,33 +1483,64 @@ function initRoom3D(){
  if(!stage||!canvas||!window.THREE)return;
  try{
   if(!room3DRenderer){
-   room3DScene=new THREE.Scene();room3DScene.background=new THREE.Color(0x11152b);room3DScene.fog=new THREE.Fog(0x11152b,18,42);
-   room3DCamera=new THREE.PerspectiveCamera(42,1,.1,100);room3DCamera.position.set(0,6.2,17);room3DCamera.lookAt(0,3.2,-2);
-   room3DRenderer=new THREE.WebGLRenderer({canvas,alpha:false,antialias:true});room3DRenderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.6));room3DRenderer.shadowMap.enabled=true;room3DRenderer.shadowMap.type=THREE.PCFSoftShadowMap;
-   room3DScene.add(new THREE.HemisphereLight(0xcbdcff,0x20132f,1.55));
-   const goldLight=new THREE.PointLight(0xffc968,2.4,35);goldLight.position.set(0,8,4);room3DScene.add(goldLight);
-   const blueLight=new THREE.PointLight(0x477bdb,1.8,28);blueLight.position.set(-7,4,-3);room3DScene.add(blueLight);
-   const floorMat=new THREE.MeshStandardMaterial({color:0x18243b,metalness:.72,roughness:.3});
-   const floor=new THREE.Mesh(new THREE.PlaneGeometry(34,30),floorMat);floor.rotation.x=-Math.PI/2;floor.position.set(0,-.08,-2);floor.receiveShadow=true;room3DScene.add(floor);
-   const back=new THREE.Mesh(new THREE.BoxGeometry(25,10,.45),new THREE.MeshStandardMaterial({color:0x20213d,metalness:.35,roughness:.62}));back.position.set(0,4.7,-8);back.receiveShadow=true;room3DScene.add(back);
-   const trimMat=new THREE.MeshStandardMaterial({color:0xd6a64c,metalness:.82,roughness:.22});
-   const darkMat=new THREE.MeshStandardMaterial({color:0x302347,metalness:.42,roughness:.42});
-   const columnGeo=new THREE.CylinderGeometry(.18,.27,8.4,20);
-   [-7.5,7.5].forEach(x=>{const col=new THREE.Mesh(columnGeo,trimMat);col.position.set(x,4,-5.5);col.castShadow=true;room3DScene.add(col);const cap=new THREE.Mesh(new THREE.CylinderGeometry(.42,.34,.22,24),darkMat);cap.position.set(x,7.95,-5.5);room3DScene.add(cap);});
-   const arch=new THREE.Mesh(new THREE.TorusGeometry(5.5,.16,14,72,Math.PI),trimMat);arch.position.set(0,4.9,-5.55);room3DScene.add(arch);
-   const innerArch=new THREE.Mesh(new THREE.TorusGeometry(4.9,.055,8,72,Math.PI),new THREE.MeshStandardMaterial({color:0xffe0a0,emissive:0x7a4310,metalness:.6,roughness:.3}));innerArch.position.set(0,4.85,-5.48);room3DScene.add(innerArch);
-   const skylineMat=new THREE.MeshStandardMaterial({color:0x283b61,metalness:.55,roughness:.4});
-   const towers=[[-5.7,2.7,.8,5.4],[-4.5,1.7,.7,3.4],[-3.1,2.1,.8,4.2],[3.2,2.2,.8,4.4],[4.7,1.6,.65,3.2],[5.8,3,.8,6]];
-   towers.forEach(([x,w,d,h],i)=>{const tower=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),skylineMat);tower.position.set(x,h/2+.2,-7.35);tower.castShadow=true;room3DScene.add(tower);const tip=new THREE.Mesh(new THREE.ConeGeometry(.22,.9,8),trimMat);tip.position.set(x,h+.65,-7.35);room3DScene.add(tip);});
-   const floorRing=new THREE.Mesh(new THREE.TorusGeometry(6.6,.045,8,96),trimMat);floorRing.rotation.x=Math.PI/2;floorRing.position.set(0,.02,-1.8);room3DScene.add(floorRing);
-   for(let i=0;i<7;i++){const line=new THREE.Mesh(new THREE.BoxGeometry(18,.018,.025),new THREE.MeshStandardMaterial({color:0x9e783d,metalness:.8,roughness:.3}));line.position.set(0,.015,-7+i*1.7);room3DScene.add(line);}
-   const resize=()=>{const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight);room3DCamera.aspect=w/h;room3DCamera.updateProjectionMatrix();room3DRenderer.setSize(w,h,false);};
-   window.addEventListener('resize',resize);if(window.ResizeObserver){new ResizeObserver(resize).observe(stage);}resize();
+   room3DScene=new THREE.Scene();
+   room3DScene.background=new THREE.Color(0x10091f);
+   room3DScene.fog=new THREE.Fog(0x10091f,24,55);
+   room3DCamera=new THREE.PerspectiveCamera(40,1,.1,100);
+   room3DCamera.position.set(0,7.1,19);
+   room3DCamera.lookAt(0,3.3,-2.8);
+   room3DRenderer=new THREE.WebGLRenderer({canvas,alpha:false,antialias:true});
+   room3DRenderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
+   room3DRenderer.shadowMap.enabled=true;
+   room3DRenderer.shadowMap.type=THREE.PCFSoftShadowMap;
+   room3DScene.add(new THREE.HemisphereLight(0xf4e9ff,0x1a0b2c,1.8));
+   const addLight=(color,intensity,distance,x,y,z)=>{const l=new THREE.PointLight(color,intensity,distance);l.position.set(x,y,z);room3DScene.add(l)};
+   addLight(0xffc85a,3.2,38,0,8,3);addLight(0xa94cff,2.2,30,-8,4,-3);addLight(0x6c7dff,1.8,30,8,4,-4);
+   const mat=(color,metalness=.35,roughness=.4,emissive=0)=>new THREE.MeshStandardMaterial({color,metalness,roughness,emissive});
+   const gold=mat(0xe8b84f,.86,.2,0x3b2100),brightGold=mat(0xffdf8a,.78,.18,0x7a4210);
+   const purple=mat(0x32134e,.55,.28,0x170326),velvet=mat(0x4d236b,.25,.72);
+   const floor=new THREE.Mesh(new THREE.PlaneGeometry(38,34),mat(0x241334,.72,.24));
+   floor.rotation.x=-Math.PI/2;floor.position.set(0,-.12,-2);floor.receiveShadow=true;room3DScene.add(floor);
+   const back=new THREE.Mesh(new THREE.BoxGeometry(26,11,.55),mat(0x170d2b,.55,.32));
+   back.position.set(0,4.8,-9);back.receiveShadow=true;room3DScene.add(back);
+   // Gold palace columns and layered royal arches
+   const columnGeo=new THREE.CylinderGeometry(.22,.34,8.3,24);
+   [-8,8].forEach(x=>{
+    const c=new THREE.Mesh(columnGeo,gold);c.position.set(x,4,-6.6);c.castShadow=true;room3DScene.add(c);
+    [0,7.9].forEach(y=>{const cap=new THREE.Mesh(new THREE.CylinderGeometry(.55,.42,.28,28),brightGold);cap.position.set(x,y,-6.6);room3DScene.add(cap)});
+    const base=new THREE.Mesh(new THREE.CylinderGeometry(.55,.62,.32,28),gold);base.position.set(x,.18,-6.6);room3DScene.add(base);
+   });
+   [5.65,5.15].forEach((r,i)=>{const a=new THREE.Mesh(new THREE.TorusGeometry(r,i===0?.19:.065,16,100,Math.PI),i===0?gold:brightGold);a.position.set(0,5.1,-6.55);room3DScene.add(a)});
+   const crownRing=new THREE.Mesh(new THREE.TorusGeometry(1.45,.11,12,64),brightGold);crownRing.position.set(0,7.15,-6.1);room3DScene.add(crownRing);
+   // Dubai skyline with a tall central Burj-style spire
+   const towerMat=mat(0x29345c,.65,.26,0x101c42);
+   const tower=(x,w,d,h,z)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),towerMat);m.position.set(x,h/2+.15,z);m.castShadow=true;room3DScene.add(m);return m};
+   [[-6.1,1.3,.7,4.2],[-4.6,1.05,.65,3.1],[-3.25,1.1,.7,4.6],[3.15,1.1,.7,4.1],[4.65,1.05,.65,3.4],[6.1,1.3,.7,5.0]].forEach(a=>tower(a[0],a[1],a[2],a[3],-8.1));
+   tower(0,.92,.72,5.6,-8.25);
+   const spire=new THREE.Mesh(new THREE.ConeGeometry(.24,3.5,10),brightGold);spire.position.set(0,8.45,-8.25);room3DScene.add(spire);
+   // Glowing floor medallion and concentric gold inlay
+   [3.2,4.45,6.25].forEach((r,i)=>{const ring=new THREE.Mesh(new THREE.TorusGeometry(r,.055,10,100),i===1?brightGold:gold);ring.rotation.x=Math.PI/2;ring.position.set(0,.025+i*.006,-1.7);room3DScene.add(ring)});
+   const medallion=new THREE.Mesh(new THREE.CircleGeometry(1.65,64),purple);medallion.rotation.x=-Math.PI/2;medallion.position.set(0,.005,-1.7);room3DScene.add(medallion);
+   // Palm trees with gold-lit trunks and fan leaves
+   [-7.1,7.1].forEach(x=>{
+    const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.13,.2,3.1,12),gold);trunk.position.set(x,1.55,-4.8);trunk.castShadow=true;room3DScene.add(trunk);
+    for(let j=0;j<7;j++){const leaf=new THREE.Mesh(new THREE.ConeGeometry(.19,2.15,7),mat(0x287b62,.2,.65));leaf.position.set(x+Math.cos(j*Math.PI/3.5)*.8,3.1+Math.sin(j*1.7)*.12,-4.8+Math.sin(j*Math.PI/3.5)*.8);leaf.rotation.z=Math.cos(j*Math.PI/3.5)*-.9;leaf.rotation.x=Math.sin(j*Math.PI/3.5)*.8;room3DScene.add(leaf)}
+   });
+   // Ceiling chandelier
+   const chandelier=new THREE.Mesh(new THREE.TorusGeometry(1.25,.09,12,64),brightGold);chandelier.position.set(0,8.1,-3.8);room3DScene.add(chandelier);
+   const crystal=new THREE.Mesh(new THREE.OctahedronGeometry(.48,1),mat(0xf6d98b,.65,.15,0x6b3d00));crystal.position.set(0,7.55,-3.8);room3DScene.add(crystal);
+   const resize=()=>{const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight);room3DCamera.aspect=w/h;room3DCamera.updateProjectionMatrix();room3DRenderer.setSize(w,h,false)};
+   window.addEventListener('resize',resize);
+   if(window.ResizeObserver)new ResizeObserver(resize).observe(stage);
+   resize();
   }
-  if(!room3DStarted){room3DStarted=true;const animate=()=>{requestAnimationFrame(animate);if(room3DRenderer&&room3DScene&&room3DCamera)room3DRenderer.render(room3DScene,room3DCamera);};animate();}
- }catch(e){console.warn('3D room scene could not start',e);}
+  if(!room3DStarted){
+   room3DStarted=true;
+   const animate=()=>{requestAnimationFrame(animate);if(room3DRenderer&&room3DScene&&room3DCamera)room3DRenderer.render(room3DScene,room3DCamera)};
+   animate();
+  }
+ }catch(e){console.warn('Royal Dubai 3D room could not start',e)}
 }
-
 function show(id,el){document.body.classList.toggle('room-fullscreen',id==='party');['home','inbox','center','settings','profileDetails','partySetup','trending','party','bag','wallet','profile','vip','reward','rank','games','store','medal','invite','agency','help','tasks','video','liveSetup'].forEach(x=>{const section=document.getElementById(x);if(section)section.classList.toggle('hidden',x!==id)});['profilePreferences','chatPreferences','roomsettings','gifts','hostpanel'].forEach(x=>{const panel=document.getElementById(x);if(panel)panel.classList.add('hidden')});document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));const navButton=el||document.querySelector('[data-nav="'+(id==='home'?'party':id)+'"]');if(navButton)navButton.classList.add('active');window.scrollTo({top:0,behavior:'instant'});if(id==='inbox'){loadAgencyGroups()}if(id==='party'){initRoom3D()}if(id==='profile'){refreshProfileStats();renderVipLevels()}if(id==='profileDetails'){const n=document.getElementById('profileName'),d=document.getElementById('profileDetailsName');if(n&&d)d.textContent=n.textContent;}if(id==='settings'){refreshSettingsInfo()}if(id==='vip'){renderVipMirror()}if(id==='wallet'){document.getElementById('walletbal').textContent=coins.toLocaleString();walletTab('coins')}}
 const defaultRoomSettings={theme:'royal',topic:'',privateRoom:false,approveSeats:true,allowMic:true,allowChat:true,allowGifts:true,roomNotifications:true,showMemberList:true,roomTextChat:true,roomGifts:true,muteNewMembers:false,roomSlowMode:false};
 let roomSettings={...defaultRoomSettings};
@@ -2124,4 +2155,11 @@ function agencyAction(action){const labels={hosts:'My Hosts: no live host list i
 #party .stage>*:not(#room3dCanvas){position:relative;z-index:1}
 #party .stage-head,#party .stage-foot{background:linear-gradient(90deg,rgba(13,17,36,.82),rgba(42,28,57,.62));border-radius:12px;padding:8px 10px}
 #party #seats{background:radial-gradient(ellipse at center,rgba(8,13,29,.12),rgba(8,13,29,.34));border-radius:16px;padding:8px 4px}
+
+/* MR DUBAI LIVE — Royal Dubai room polish */
+#party .stage{border:1px solid #e7bd65!important;background:radial-gradient(ellipse at 50% 0%,rgba(159,83,214,.30),transparent 58%),linear-gradient(180deg,#241035,#10091e)!important;box-shadow:inset 0 0 42px rgba(198,133,255,.16),0 14px 34px rgba(0,0,0,.65)!important}
+#party .stage-head,#party .stage-foot{border:1px solid rgba(232,184,79,.45)!important;background:linear-gradient(90deg,rgba(24,10,40,.9),rgba(66,28,82,.82))!important;color:#ffe7b0!important}
+#party #seats .seat{border:1px solid #f0c96e!important;background:radial-gradient(circle at 35% 18%,#fff0c9 0%,#d6a44b 24%,#6a367c 68%,#24112f 100%)!important;box-shadow:0 0 0 2px rgba(255,221,145,.18),0 5px 13px rgba(0,0,0,.5),inset 0 0 10px rgba(255,255,255,.25)!important;color:#fff7e6!important}
+#party #seats .seat small{color:#ffe2a0!important;text-shadow:0 1px 3px #170820!important}
+#party .mrd-action-row button{border:1px solid #e4b95e!important;background:linear-gradient(145deg,#51266e,#1a1028)!important;box-shadow:inset 0 1px rgba(255,255,255,.12),0 4px 12px rgba(0,0,0,.35)!important}
 </style>
