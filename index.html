@@ -763,7 +763,7 @@ body.room-fullscreen #party .room-bottom-menu button span{filter:drop-shadow(0 2
   position:relative!important;isolation:isolate!important;overflow:hidden!important;
   border:2px solid #f1cf79!important;border-radius:24px!important;
   background-color:#130b20!important;
-  background-image:linear-gradient(180deg,rgba(15,7,26,.10),rgba(7,8,20,.48)),url('/mr-dubai-live/assets/mr-dubai-royal-room-bg.svg?v=3')!important;
+  background-image:linear-gradient(180deg,rgba(15,7,26,.10),rgba(7,8,20,.48)),url('/mr-dubai-live/assets/mr-dubai-royal-room-bg.svg?v=4')!important;
   background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;
   box-shadow:inset 0 0 35px #e3b95a44,0 12px 32px #000c!important;
 }
@@ -1495,12 +1495,12 @@ function initRoom3D(){
  try{
   if(!room3DRenderer){
    room3DScene=new THREE.Scene();
-   room3DScene.background=new THREE.Color(0x10091f);
+   room3DScene.background=null;
    room3DScene.fog=new THREE.Fog(0x10091f,24,55);
    room3DCamera=new THREE.PerspectiveCamera(40,1,.1,100);
    room3DCamera.position.set(0,7.1,19);
    room3DCamera.lookAt(0,3.3,-2.8);
-   room3DRenderer=new THREE.WebGLRenderer({canvas,alpha:false,antialias:true});
+   room3DRenderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
    room3DRenderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
    room3DRenderer.shadowMap.enabled=true;
    room3DRenderer.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -2173,4 +2173,17 @@ function agencyAction(action){const labels={hosts:'My Hosts: no live host list i
 #party #seats .seat{border:1px solid #f0c96e!important;background:radial-gradient(circle at 35% 18%,#fff0c9 0%,#d6a44b 24%,#6a367c 68%,#24112f 100%)!important;box-shadow:0 0 0 2px rgba(255,221,145,.18),0 5px 13px rgba(0,0,0,.5),inset 0 0 10px rgba(255,255,255,.25)!important;color:#fff7e6!important}
 #party #seats .seat small{color:#ffe2a0!important;text-shadow:0 1px 3px #170820!important}
 #party .mrd-action-row button{border:1px solid #e4b95e!important;background:linear-gradient(145deg,#51266e,#1a1028)!important;box-shadow:inset 0 1px rgba(255,255,255,.12),0 4px 12px rgba(0,0,0,.35)!important}
+
+/* Royal Dubai visual refresh v4 — cache-busted portrait palace backdrop */
+#party .stage{
+ background-color:#10091d!important;
+ background-image:linear-gradient(180deg,rgba(12,5,22,.05),rgba(7,5,17,.18)),url('/mr-dubai-live/assets/mr-dubai-royal-room-bg.svg?v=4')!important;
+ background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;
+ border:2px solid #f1cf79!important;box-shadow:inset 0 0 36px #e3b95a44,0 12px 32px #000c!important;
+}
+#party .stage:before{content:none!important;display:none!important}
+#party #room3dCanvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:0!important;display:block!important;pointer-events:none!important;opacity:1!important}
+#party .stage-head,#party #seats,#party .stage-foot{position:relative!important;z-index:2!important}
+#party #seats{background:linear-gradient(180deg,rgba(14,7,27,.08),rgba(14,7,27,.24))!important}
+#party .stage-head,#party .stage-foot{background:linear-gradient(90deg,rgba(20,8,34,.86),rgba(65,26,83,.82))!important;border:1px solid rgba(244,210,128,.65)!important}
 </style>
